@@ -1,6 +1,6 @@
 /* Serenata Menu · service worker · Made by GE
    Guarda a página no aparelho para funcionar sem internet. Para publicar uma nova versão, mude VERSAO. */
-const VERSAO = "2.3.1";
+const VERSAO = "2.3.2";
 const CACHE = "serenata-menu-" + VERSAO;
 const FICHEIROS = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 

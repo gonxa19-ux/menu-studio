@@ -367,6 +367,8 @@ html.bloq body>*:not(#login){visibility:hidden!important}
 html.bloq body{opacity:1!important;background:#f4f1ec}
 html.bloq.carregar body{opacity:1!important}
 
+.lg-card .lg-logo{width:84px;height:84px;display:block;margin:0 auto;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+
 </style>
 </head>
 <body>
@@ -393,7 +395,7 @@ html.bloq.carregar body{opacity:1!important}
   <section class="exps" id="exps" hidden></section>
   <div class="bar" id="bar"></div>
   <p class="foot" id="foot"></p>
-  <p class="made">Versão 2.3.1 · Made by GE</p>
+  <p class="made">Versão 2.3.2 · Made by GE</p>
 </div>
 
 <div class="drinks" id="drinks" role="dialog" aria-modal="true" hidden>
@@ -1019,8 +1021,8 @@ function montar(){
   const l = document.createElement("div");
   l.id = "login"; l.className = "st-ov"; l.hidden = true;
   l.innerHTML = `<form class="lg-card" id="lgForm" autocomplete="off">
-    <img alt="" src="${document.querySelector(".banner img.logo").getAttribute("src")}">
-    <h2 id="lgT">Área reservada</h2><p class="sub" id="lgS">Entre para personalizar a app</p>
+    <svg class="lg-logo" viewBox="0 0 96 96" role="img" aria-label="Menu Studio"><circle cx="48" cy="48" r="48" fill="#1c1b1a"/><rect x="27" y="22" width="42" height="52" rx="6" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M36 38h24M36 49h24M36 60h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="62" r="11" fill="#bf3f2d"/><path d="M66 56v12M60 62h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    <h2 id="lgT">Menu Studio</h2><p class="sub" id="lgS">Entre para personalizar a app</p>
     <div id="lgSetup" hidden>
       <label>Linha pequena (ecrã de entrada)<input id="lgN1" type="text" autocomplete="off" value="Restaurante"></label>
       <label>Nome do restaurante<input id="lgN2" type="text" autocomplete="off"></label>
@@ -1068,7 +1070,7 @@ function prepararLogin(modo){
   $("lgU").value = ""; $("lgP").value = ""; $("lgP2").value = ""; $("lgErr").textContent = "";
   $("lgSetup").hidden = modo !== "criar"; $("lgRW").hidden = modo !== "criar";
   $("lgCancel").hidden = modo !== "definicoes";
-  $("lgT").textContent = modo === "criar" ? "Bem-vindo" : modo === "porta" ? "Entrar na app" : "Área reservada";
+  $("lgT").textContent = "Menu Studio";
   $("lgS").textContent = modo === "criar" ? "Entre para continuar"
     : modo === "porta" ? "Introduza o utilizador e a palavra-passe" : "Entre para personalizar a app";
   $("lgOk").textContent = modo === "criar" ? "Criar conta e entrar" : "Entrar";
