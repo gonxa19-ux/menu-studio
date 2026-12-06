@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
     private boolean lockNav = false;
-    private boolean hideBars = false;
+    private boolean hideBars = true; // the menu always uses the whole screen
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,7 +80,13 @@ public class MainActivity extends Activity {
         });
 
         web.addJavascriptInterface(new KioskBridge(), "AndroidKiosk");
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
         setContentView(web);
+        setSystemBarsHidden(true);
         web.loadUrl("file:///android_asset/www/index.html");
 
         String saved = getSharedPreferences(PREFS, MODE_PRIVATE).getString(KEY_CFG, null);
@@ -113,7 +119,7 @@ public class MainActivity extends Activity {
             if (opts == null) opts = new JSONObject();
 
             lockNav = on && opts.optBoolean("lockNav", true);
-            hideBars = on && opts.optBoolean("hideBars", true);
+            hideBars = true; // full screen always; kiosk mode only adds the lock
             boolean screenOn = on && opts.optBoolean("screenOn", true);
             boolean autostart = on && opts.optBoolean("autostart", true);
 

@@ -284,11 +284,18 @@ button{font:inherit;cursor:pointer}
   var PERSIST = ['hours', 'mode', 'sugPlan', 'trEdits', 'reviewed', 'themeO', 'accentO', 'typeO', 'bodyO', 'sizeO', 'logo', 'restName', 'restSub',
     'bgImg', 'overlay', 'dishEdits', 'extra', 'deleted', 'tabsCfg', 'tableNo', 'kiosk', 'kioskOpts', 'pinCode', 'callEnabled'];
 
+  // Fill the whole screen: the layout keeps a height of 800 and takes whatever width the tablet's shape gives
+  // (16:10 -> 1280, 16:9 -> 1422, 4:3 -> 1067). Narrow screens (4:3) keep a minimum width of 1180 and grow taller.
+  var MIN_W = 1180;
   function fit() {
     var st = document.getElementById('stage');
-    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
-    var x = (window.innerWidth - W * s) / 2, y = (window.innerHeight - H * s) / 2;
-    st.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    var vw = window.innerWidth || document.documentElement.clientWidth, vh = window.innerHeight || document.documentElement.clientHeight;
+    if (!vw || !vh) return;
+    var s = vh / H, w = vw / s, h = H;
+    if (w < MIN_W) { s = vw / MIN_W; w = MIN_W; h = vh / s; }
+    st.style.width = Math.round(w) + 'px';
+    st.style.height = Math.round(h) + 'px';
+    st.style.webkitTransform = st.style.transform = 'scale(' + s + ')';
   }
 
   // Shrink uploaded photos so they fit in the tablet's storage (max 1600 px, JPEG).
@@ -337,6 +344,8 @@ button{font:inherit;cursor:pointer}
     var props = JSON.parse(document.getElementById('carta-props').textContent);
     fit();
     window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
+    setTimeout(fit, 300);
     var inst = window.CartaRuntime.mount(tpl, stage, window.Component, props, {
       init: function (c) { var saved = load(); Object.keys(saved).forEach(function (k) { c.state[k] = saved[k]; }); },
       after: function (c) { save(c.state); applyKiosk(c.state); }
@@ -857,7 +866,7 @@ window.Component = class Component extends DCLogic {
 <body>
 <div id="stage"></div>
 <template id="carta-template">
-<div style="width: 1280px; height: 800px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: {{rootBg}}; color: {{t.text}}; font-family: {{fontBody}}">
+<div style="width: 100%; height: 100%; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: {{rootBg}}; color: {{t.text}}; font-family: {{fontBody}}">
 
   <header style="height: 76px; flex-shrink: 0; display: flex; align-items: center; gap: 20px; padding: 0 24px; border-bottom: 1px solid {{t.line}}">
     <div style="display: flex; align-items: center; gap: 12px; width: 196px">

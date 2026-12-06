@@ -1,6 +1,7 @@
 # Carta Digital — app Android para tablet
 
-Carta digital de restaurante para tablets Android (horizontal), com modo quiosque.
+Carta digital de restaurante para tablets Android (horizontal), em ecrã inteiro e com modo quiosque.
+A carta ajusta-se ao formato de cada tablet (16:10, 16:9 ou 4:3) sem faixas pretas.
 Funciona sem internet: a carta, as fotos, os tipos de letra e as definições ficam guardados no tablet.
 Compatível com Android 5.0 ou mais recente, incluindo tablets sem serviços Google e com o WebView desatualizado.
 
@@ -34,7 +35,7 @@ Ative em *Definições › Este tablet › Modo quiosque*. As opções fazem o s
 | Opção | O que acontece |
 | --- | --- |
 | Bloquear botões Voltar e Início | A app fixa-se no ecrã (*lock task*). O botão Voltar deixa de funcionar. |
-| Esconder barras do sistema | Esconde a barra de notificações e a de navegação. |
+| Esconder barras do sistema | A app já está sempre em ecrã inteiro; deslizar a partir da borda mostra as barras por instantes. |
 | Abrir a carta ao ligar o tablet | A app passa a poder ser o ecrã principal (*Home*). Na primeira vez escolha **Carta Digital** e **Sempre**. |
 | Manter o ecrã sempre ligado | O tablet não adormece. |
 | Voltar ao início após 2 min sem uso | Repõe a língua e a categoria e fecha as definições. |

@@ -17,6 +17,10 @@ root = re.sub(r'<sc-for\b', '<template data-sc="for"', root)
 root = re.sub(r'<sc-if\b', '<template data-sc="if"', root)
 root = root.replace('</sc-for>', '</template>').replace('</sc-if>', '</template>')
 
+# the root follows the stage size (set by shell.js to match the tablet's screen shape)
+assert root.count('<div style="width: 1280px; height: 800px; box-sizing: border-box;') == 1
+root = root.replace('<div style="width: 1280px; height: 800px; box-sizing: border-box;', '<div style="width: 100%; height: 100%; box-sizing: border-box;', 1)
+
 # 'inset: 0' needs Chrome 87; spell out the four sides
 root = re.sub(r'\binset:\s*0(?=[;"])', 'top: 0; right: 0; bottom: 0; left: 0', root)
 code = re.sub(r'\binset:\s*0(?=[;\'"])', 'top: 0; right: 0; bottom: 0; left: 0', code)
