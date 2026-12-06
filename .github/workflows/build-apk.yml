@@ -28,19 +28,21 @@ jobs:
           KS: ${{ secrets.CARTA_KEYSTORE_B64 }}
         run: |
           if [ -z "$KS" ]; then
-            echo "::error::Falta o segredo CARTA_KEYSTORE_B64 (Settings > Secrets and variables > Actions). Sem ele cada APK teria uma chave diferente e não instalaria por cima do anterior."
-            exit 1
+            echo "::warning::Falta o segredo CARTA_KEYSTORE_B64 (Settings > Secrets and variables > Actions). APK assinado com uma chave TEMPORÁRIA: a próxima versão não instala por cima desta."
+            echo "TEMP_KEY=1" >> "$GITHUB_ENV"
+          else
+            echo "$KS" | base64 -d > carta.jks
           fi
-          echo "$KS" | base64 -d > carta.jks
 
       - name: Compilar
         env:
           CARTA_KEYSTORE_PASSWORD: ${{ secrets.CARTA_KEYSTORE_PASSWORD }}
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: |
+          if [ "$TEMP_KEY" = "1" ]; then gradle assembleDebug --no-daemon --stacktrace; else gradle assembleRelease --no-daemon --stacktrace; fi
 
       - name: Preparar APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk CartaDigital.apk
+          if [ "$TEMP_KEY" = "1" ]; then cp app/build/outputs/apk/debug/app-debug.apk CartaDigital.apk; else cp app/build/outputs/apk/release/app-release.apk CartaDigital.apk; fi
           rm -f carta.jks
 
       - uses: actions/upload-artifact@v4
@@ -55,5 +57,5 @@ jobs:
           gh release create "carta-digital-v1.0.${{ github.run_number }}" CartaDigital.apk \
             --target "${{ github.sha }}" \
             --title "Carta Digital (APK) v1.0.${{ github.run_number }}" \
-            --notes "APK gerado automaticamente. Descarregue CartaDigital.apk no tablet Android e instale." \
+            --notes "$([ "$TEMP_KEY" = "1" ] && echo 'ATENÇÃO: assinatura temporária (faltam os segredos da chave). Desinstale a versão anterior antes de instalar.' || echo 'APK gerado automaticamente, assinado com a chave fixa. Instala por cima da versão anterior.')" \
             --latest=false
