@@ -37,9 +37,7 @@ for b, n in blob_names.items():
 assert '/_blob/' not in code and '/_blob/' not in root, 'unmapped blob url'
 
 # uploaded photos are shrunk before being stored on the tablet
-old = "r.onload = () => { this.setState({ [errKey]: '' }); done(r.result); };"
-assert code.count(old) == 1
-code = code.replace(old, "r.onload = () => { this.setState({ [errKey]: '' }); (window.CartaShrink ? window.CartaShrink(r.result, file.type) : Promise.resolve(r.result)).then(done); };")
+# (photos are shrunk by the component itself: readImg resizes on the tablet before storing)
 code = code.replace('class Component extends DCLogic', 'window.Component = class Component extends DCLogic', 1)
 
 import subprocess, tempfile

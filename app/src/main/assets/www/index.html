@@ -369,7 +369,7 @@ button{font:inherit;cursor:pointer}
 window.Component = class Component extends DCLogic {
     constructor(p) {
         super(p);
-        this.state = { tab: 'carta', cat: 'entradas', sel: 'polvo', lang: 'PT', diets: [], opt: 0, toast: '', battery: 1, charging: true, syncing: false, lastSync: new Date(), pinOpen: false, pin: '', pinErr: false, setOpen: false, setTab: 'pratos', mode: null, hours: { brunch: { from: '09:00', to: '12:00', on: true }, almoco: { from: '12:00', to: '17:00', on: true }, jantar: { from: '19:00', to: '23:00', on: true } }, sugPlan: null, sugSvc: 'almoco', trLang: 'EN', trFilter: 'all', trEdits: {}, reviewed: {}, themeO: null, accentO: null, typeO: null, bodyO: null, sizeO: 1, logo: '', logoErr: '', restName: 'Casa do Largo', restSub: 'Cozinha de autor', bgImg: '', bgErr: '', overlay: 0.82, dishEdits: {}, extra: [], deleted: [], xferPending: null, xferExportMsg: '', xferExportOk: true, xferImportMsg: '', xferImportOk: true, callOpen: false, call: null, tableNo: '12', callEnabled: false, kiosk: false, kioskOpts: { lockNav: true, autostart: true, screenOn: true, hideBars: true, idleReset: true }, pinCode: '1234', pinNew: '', pinNew2: '', pinSaveMsg: '', pinSaveOk: false, dishTab: 'carta', tabsCfg: null, catMsg: '', form: null, formErr: '', photoErr: '', confirmDel: '' };
+        this.state = { tab: 'carta', cat: 'entradas', sel: 'polvo', lang: 'PT', diets: [], opt: 0, toast: '', battery: 1, charging: true, syncing: false, lastSync: new Date(), pinOpen: false, pin: '', pinErr: false, setOpen: false, setTab: 'pratos', mode: null, hours: { brunch: { from: '09:00', to: '12:00', on: true }, almoco: { from: '12:00', to: '17:00', on: true }, jantar: { from: '19:00', to: '23:00', on: true } }, sugPlan: null, sugSvc: 'almoco', trLang: 'EN', trFilter: 'all', trEdits: {}, reviewed: {}, themeO: null, accentO: null, typeO: null, bodyO: null, sizeO: 1, logo: '', logoErr: '', restName: 'Casa do Largo', restSub: 'Cozinha de autor', bgImg: '', bgErr: '', overlay: 0.82, dishEdits: {}, extra: [], deleted: [], busyMsg: '', xferPending: null, xferExportMsg: '', xferExportOk: true, xferImportMsg: '', xferImportOk: true, callOpen: false, call: null, tableNo: '12', callEnabled: false, kiosk: false, kioskOpts: { lockNav: true, autostart: true, screenOn: true, hideBars: true, idleReset: true }, pinCode: '1234', pinNew: '', pinNew2: '', pinSaveMsg: '', pinSaveOk: false, dishTab: 'carta', tabsCfg: null, catMsg: '', form: null, formErr: '', photoErr: '', confirmDel: '' };
     }
     componentDidMount() {
         try {
@@ -657,7 +657,8 @@ window.Component = class Component extends DCLogic {
         const sizeChips = [[0.9, 'Pequeno'], [1, 'Normal'], [1.12, 'Grande'], [1.25, 'Muito grande']].map(([v, label]) => ({ label, style: chip(s.sizeO === v), pick: () => this.setState({ sizeO: v }) }));
         const overlayChips = [[0.6, 'Pouco'], [0.82, 'Médio'], [0.92, 'Muito']].map(([v, label]) => ({ label, style: chip(s.overlay === v).replace('height: 40px', 'height: 34px'), pick: () => this.setState({ overlay: v }) }));
         const MB = 1024 * 1024;
-        const readImg = (e, limit, types, errKey, done) => {
+        // Photos up to 10 MB are accepted; the tablet shrinks them before storing (dishes 1600 px, background 2560 px, logo 800 px).
+        const readImg = (e, limit, types, errKey, done, maxPx, keepPng) => {
             const file = e.target.files && e.target.files[0];
             e.target.value = '';
             if (!file)
@@ -665,9 +666,40 @@ window.Component = class Component extends DCLogic {
             if (!types.includes(file.type))
                 return this.setState({ [errKey]: 'Formato não suportado (' + (file.type || 'desconhecido') + '). Use ' + types.map((x) => x.split('/')[1].replace('svg+xml', 'SVG').toUpperCase()).join(', ') + '.' });
             if (file.size > limit * MB)
-                return this.setState({ [errKey]: 'A imagem tem ' + (file.size / MB).toFixed(1).replace('.', ',') + ' MB e o máximo é ' + limit + ' MB. Reduza-a e tente de novo.' });
+                return this.setState({ [errKey]: 'A imagem tem ' + (file.size / MB).toFixed(1).replace('.', ',') + ' MB e o máximo é ' + limit + ' MB.' });
+            this.setState({ [errKey]: '', busyMsg: 'A preparar a foto…' });
             const r = new FileReader();
-            r.onload = () => { this.setState({ [errKey]: '' }); (window.CartaShrink ? window.CartaShrink(r.result, file.type) : Promise.resolve(r.result)).then(done); };
+            r.onerror = () => this.setState({ busyMsg: '', [errKey]: 'Não foi possível ler a imagem.' });
+            r.onload = () => {
+                const src = r.result;
+                const finish = (url, w, h) => { this.setState({ busyMsg: '' }); done(url, w, h); };
+                if (file.type === 'image/svg+xml')
+                    return finish(src, 0, 0);
+                const im = new Image();
+                im.onload = () => {
+                    const w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, (maxPx || 1600) / Math.max(w, h));
+                    if (k === 1 && file.size < 400 * 1024)
+                        return finish(src, w, h);
+                    try {
+                        const png = keepPng && file.type === 'image/png';
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(w * k);
+                        c.height = Math.round(h * k);
+                        const ctx = c.getContext('2d');
+                        if (!png) {
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillRect(0, 0, c.width, c.height);
+                        }
+                        ctx.drawImage(im, 0, 0, c.width, c.height);
+                        finish(png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.82), w, h);
+                    }
+                    catch (err) {
+                        finish(src, w, h);
+                    }
+                };
+                im.onerror = () => this.setState({ busyMsg: '', [errKey]: 'Não foi possível abrir a imagem.' });
+                im.src = src;
+            };
             r.readAsDataURL(file);
         };
         const bgPreview = 'width: 200px; height: 125px; flex-shrink: 0; border-radius: 14px; border: 1px dashed ' + t.muted + '; display: flex; align-items: center; justify-content: center; font-size: 12px; color: ' + t.muted + '; background: ' + (s.bgImg ? 'url("' + s.bgImg + '") center / cover no-repeat' : t.surface);
@@ -923,7 +955,7 @@ window.Component = class Component extends DCLogic {
         return {
             t, accent, fontDisplay, fontBody, L, tabs, langs, cats, diets, items,
             catTitle: CATN[curCat] ? nameOf(CATN[curCat]) : '', svc, sug, empty: items.length === 0, sel,
-            toast: s.toast, C, callEnabled: s.callEnabled, callOpen: s.callOpen, callIdle: !cl, callActive: !!cl, callOptions, callBtn, callStatus,
+            toast: s.toast, busyMsg: s.busyMsg, C, callEnabled: s.callEnabled, callOpen: s.callOpen, callIdle: !cl, callActive: !!cl, callOptions, callBtn, callStatus,
             toggleCall: () => this.setState({ callOpen: !s.callOpen }), closeCall: () => this.setState({ callOpen: false }),
             cancelCall: () => { clearTimeout(this._c1); clearTimeout(this._c2); this.setState({ call: null, callOpen: false }); this.flash(C.cancelled); },
             secTransfer: s.setTab === 'transfer', xfer, exportCfg, shareCfg, onImportFile, applyImport, cancelImport: () => this.setState({ xferPending: null }),
@@ -952,15 +984,15 @@ window.Component = class Component extends DCLogic {
             trBar: 'height: 100%; border-radius: 999px; background: ' + accent + '; width: ' + Math.round(100 * doneCount / trList.length) + '%',
             themeCards, accentSw, typeChips, bodyChips, sizeChips, overlayChips, bgPreview, rootBg, scale: s.sizeO,
             logo: s.logo, noLogo: !s.logo, logoErr: s.logoErr, restName: s.restName, restSub: s.restSub, hasBg: !!s.bgImg, noBg: !s.bgImg, bgErr: s.bgErr,
-            onLogo: (e) => readImg(e, 1, ['image/png', 'image/svg+xml', 'image/jpeg', 'image/webp'], 'logoErr', (url) => this.setState({ logo: url })), clearLogo: () => this.setState({ logo: '' }),
-            onBg: (e) => readImg(e, 3, ['image/jpeg', 'image/png', 'image/webp'], 'bgErr', (url) => this.setState({ bgImg: url })), clearBg: () => this.setState({ bgImg: '' }),
+            onLogo: (e) => readImg(e, 10, ['image/png', 'image/svg+xml', 'image/jpeg', 'image/webp'], 'logoErr', (url) => this.setState({ logo: url }), 800, true), clearLogo: () => this.setState({ logo: '' }),
+            onBg: (e) => readImg(e, 10, ['image/jpeg', 'image/png', 'image/webp'], 'bgErr', (url) => this.setState({ bgImg: url }), 2560), clearBg: () => this.setState({ bgImg: '' }),
             fRestName: (e) => this.setState({ restName: e.target.value }), fRestSub: (e) => this.setState({ restSub: e.target.value }),
             secDishes: s.setTab === 'pratos', noForm: !s.form, hasForm: !!s.form, dishTabs, dishRows, form, formTabs, formCats, formSvc, formFlags, formAlg, formSwitches, formErr: s.formErr, photoErr: s.photoErr,
             newDish: () => this.setState({ formErr: '', photoErr: '', confirmDel: '', form: { isNew: true, id: 'n' + Date.now(), name: '', short: '', desc: '', price: '', tab: s.dishTab, cat: (TABCATS[s.dishTab] || [])[0], svc: ['almoco', 'jantar'], allergens: [], flags: [], sizes: [], chef: false, soldOut: false, photo: '', fit: 'cover' } }),
             cancelForm: () => this.setState({ form: null, formErr: '', photoErr: '', confirmDel: '' }),
             fName: (e) => setForm({ name: e.target.value }), fShort: (e) => setForm({ short: e.target.value }), fDesc: (e) => setForm({ desc: e.target.value }), fPrice: (e) => setForm({ price: e.target.value }),
             fTab: (e) => setForm({ tab: e.target.value, cat: (TABCATS[e.target.value] || [])[0] }), fCat: (e) => setForm({ cat: e.target.value }),
-            onPhoto: (e) => readImg(e, 2, ['image/jpeg', 'image/png', 'image/webp'], 'photoErr', (url) => { const im = new Image(); im.onload = () => setForm({ photo: url, fit: im.naturalHeight > im.naturalWidth * 1.05 ? 'contain' : 'cover' }); im.onerror = () => setForm({ photo: url }); im.src = url; }), clearPhoto: () => setForm({ photo: '' }),
+            onPhoto: (e) => readImg(e, 10, ['image/jpeg', 'image/png', 'image/webp'], 'photoErr', (url, w, h) => this.setState((st) => ({ form: Object.assign({}, st.form, { photo: url, fit: h > w * 1.05 ? 'contain' : 'cover' }) })), 1600),
             fitChips: [['cover', 'Preencher o espaço', 'M3 3h18v18H3zM3 9h18M3 15h18'], ['contain', 'Mostrar a foto inteira', 'M3 3h18v18H3zM8 7h8v10H8z']].map(([k, label, icon]) => ({ label, icon, on: (f.fit || 'cover') === k ? 'true' : 'false', style: chip((f.fit || 'cover') === k).replace('height: 40px', 'height: 36px').replace('font-size: 14px', 'font-size: 13px'), pick: () => setForm({ fit: k }) })),
             saveDish, deleteDish, formSizes, sizeKinds, servePresets, addSize: () => setForm({ sizes: fz.concat({ kind: f.tab === 'vinhos' ? (fz.length ? 'copo_vinho' : 'garrafa') : 'copo', cl: '', price: '' }) }),
             secCats: s.setTab === 'categorias', tabCfgRows, catMsg: s.catMsg || '', addTab: () => cfgSet((cfg) => { cfg.push({ id: 't' + Date.now(), n: { PT: 'Novo separador', EN: '', FR: '', ES: '' }, cats: [{ id: 'c' + Date.now(), n: { PT: 'Nova categoria', EN: '', FR: '', ES: '' }, brunch: false }] }); }),
@@ -1477,7 +1509,7 @@ window.Component = class Component extends DCLogic {
                       <button onClick="{{clearPhoto}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Remover</button>
                     </template>
                   </div>
-                  <span style="font-size: 12px; line-height: 1.45; color: {{t.muted}}">JPG, PNG ou WebP · máximo 2 MB. Fotos na vertical (garrafas, copos) ficam inteiras automaticamente.</span>
+                  <span style="font-size: 12px; line-height: 1.45; color: {{t.muted}}">JPG, PNG ou WebP até 10 MB: o tablet reduz a foto automaticamente. Fotos na vertical (garrafas, copos) ficam inteiras.</span>
                   <template data-sc="if" value="{{form.hasPhoto}}" hint-placeholder-val="{{true}}">
                     <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
                       <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}">COMO MOSTRAR A FOTO</span>
@@ -1826,7 +1858,7 @@ window.Component = class Component extends DCLogic {
                 <div style="display: flex; gap: 8px; align-items: center">
                   <label style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Carregar logótipo<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" onChange="{{onLogo}}" style="display: none"></label>
                   <template data-sc="if" value="{{logo}}" hint-placeholder-val="{{false}}"><button onClick="{{clearLogo}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Remover</button></template>
-                  <span style="font-size: 12px; color: {{t.muted}}">PNG transparente ou SVG · máximo 1 MB</span>
+                  <span style="font-size: 12px; color: {{t.muted}}">PNG transparente ou SVG · até 10 MB</span>
                 </div>
                 <template data-sc="if" value="{{logoErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #E5484D">{{logoErr}}</span></template>
                 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
@@ -1843,7 +1875,7 @@ window.Component = class Component extends DCLogic {
                   <label style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Carregar imagem<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{onBg}}" style="display: none"></label>
                   <template data-sc="if" value="{{hasBg}}" hint-placeholder-val="{{false}}"><button onClick="{{clearBg}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Remover</button></template>
                 </div>
-                <span style="font-size: 12px; color: {{t.muted}}">JPG, PNG ou WebP · máximo 3 MB · recomendado 2560 × 1600 px</span>
+                <span style="font-size: 12px; color: {{t.muted}}">JPG, PNG ou WebP · até 10 MB · o tablet reduz automaticamente</span>
                 <template data-sc="if" value="{{bgErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #E5484D">{{bgErr}}</span></template>
                 <div style="display: flex; gap: 8px; align-items: center">
                   <span style="font-size: 13px; color: {{t.muted}}; margin-right: 4px">Escurecer para leitura</span>
@@ -1890,6 +1922,12 @@ window.Component = class Component extends DCLogic {
 
         </div>
       </div>
+    </div>
+  </template>
+
+  <template data-sc="if" value="{{busyMsg}}" hint-placeholder-val="{{false}}">
+    <div role="status" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.35)">
+      <div style="padding: 16px 24px; border-radius: 999px; background: {{t.text}}; color: {{t.bg}}; font-size: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3)">{{busyMsg}}</div>
     </div>
   </template>
 

@@ -24,7 +24,7 @@ Guarde uma cópia da chave num sítio seguro: se se perder, a app terá de ser d
 
 Toque na engrenagem no canto inferior esquerdo. O PIN inicial é **1234** — mude-o em *Este tablet › PIN das definições*.
 
-- **Pratos**: criar, editar, eliminar, fotos (máx. 2 MB, reduzidas automaticamente), alergénios, formatos (garrafa/copo), esgotado.
+- **Pratos**: criar, editar, eliminar, fotos (até 10 MB, o tablet reduz automaticamente), alergénios, formatos (garrafa/copo), esgotado.
 - **Separadores e categorias**: criar separadores e categorias, com traduções.
 - **Horários da carta**, **Sugestão do dia**, **Traduções**, **Aparência** (temas Noite, Linho, Oliva, Revista e Galeria, logótipo, fundo, letras, tamanho do texto).
 - **Este tablet**: número da mesa, modo quiosque, PIN.
