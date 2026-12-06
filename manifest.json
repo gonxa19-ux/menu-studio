@@ -1,13 +1,13 @@
 {
-  "id": "./",
+  "id": "/menu-studio/",
   "name": "Menu Studio",
   "short_name": "Menu Studio",
-  "description": "Made by GE",
-  "version": "2.6.2",
+  "description": "Menu digital personalizável para restaurantes. Made by GE",
+  "version": "2.6.3",
   "author": "Gonçalo Esperança",
   "lang": "pt-PT",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/menu-studio/",
+  "scope": "/menu-studio/",
   "display": "fullscreen",
   "display_override": [
     "fullscreen",
@@ -22,22 +22,23 @@
   ],
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "/menu-studio/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "/menu-studio/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-512.png",
+      "src": "/menu-studio/icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "dir": "ltr"
 }

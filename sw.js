@@ -1,8 +1,8 @@
 /* Menu Studio · service worker · Made by GE
    Guarda a página no aparelho para funcionar sem internet. Para publicar uma nova versão, mude VERSAO. */
-const VERSAO = "2.6.2";
+const VERSAO = "2.6.3";
 const CACHE = "menu-studio-" + VERSAO;
-const FICHEIROS = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
+const FICHEIROS = ["./","index.html","manifest.json","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHEIROS)).then(() => self.skipWaiting()));
