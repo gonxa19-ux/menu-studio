@@ -28,6 +28,9 @@ Toque na engrenagem no canto inferior esquerdo. O PIN inicial é **1234** — mu
 - **Separadores e categorias**: criar separadores e categorias, com traduções.
 - **Horários da carta**, **Sugestão do dia**, **Traduções**, **Aparência** (temas Noite, Linho, Oliva, Revista e Galeria, logótipo, fundo, letras, tamanho do texto).
 - **Este tablet**: número da mesa, modo quiosque, PIN.
+- **Cópia e transferência**: gera um ficheiro com toda a configuração (pratos, fotos, categorias, traduções, horários,
+  aparência, PIN) para guardar ou enviar por Bluetooth, e carrega esse ficheiro noutro tablet para ficar igual.
+  O número da mesa de cada tablet mantém-se.
 
 ## Modo quiosque
 

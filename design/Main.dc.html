@@ -805,6 +805,52 @@ button{font:inherit;cursor:pointer}
             </div>
           </sc-if>
 
+          <sc-if value="{{secTransfer}}" hint-placeholder-val="{{false}}">
+            <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Cópia e transferência</h3>
+            <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">Guarde toda a configuração num ficheiro para a passar para outro tablet ou ter uma cópia de segurança: pratos, fotos, categorias, traduções, horários, aparência e PIN. O número da mesa de cada tablet não é alterado.</p>
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <div style="padding: 20px 22px; border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+                <div style="display: flex; align-items: center; gap: 14px">
+                  <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{t.bg}}; color: {{accent}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg></span>
+                  <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+                    <span style="font-size: 15px; font-weight: 600">Gerar ficheiro com a configuração deste tablet</span>
+                    <span style="font-size: 13px; color: {{t.muted}}">{{xfer.summary}}</span>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end">
+                    <button onClick="{{shareCfg}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"></path></svg>Partilhar (Bluetooth…)</button>
+                    <button onClick="{{exportCfg}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Guardar ficheiro</button>
+                  </div>
+                </div>
+                <sc-if value="{{xfer.exportMsg}}" hint-placeholder-val="{{false}}">
+                  <span role="status" style="font-size: 13px; color: {{xfer.exportColor}}">{{xfer.exportMsg}}</span>
+                </sc-if>
+              </div>
+              <div style="padding: 20px 22px; border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+                <div style="display: flex; align-items: center; gap: 14px">
+                  <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{t.bg}}; color: {{accent}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"></path></svg></span>
+                  <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+                    <span style="font-size: 15px; font-weight: 600">Carregar ficheiro de outro tablet</span>
+                    <span style="font-size: 13px; color: {{t.muted}}">Escolha o ficheiro gerado no outro tablet (recebido por Bluetooth, e-mail, pen…). Substitui a configuração deste tablet.</span>
+                  </div>
+                  <label style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Escolher ficheiro<input type="file" accept="application/json,.json,text/plain" onChange="{{onImportFile}}" style="display: none"></label>
+                </div>
+                <sc-if value="{{xfer.hasPending}}" hint-placeholder-val="{{false}}">
+                  <div style="padding: 14px 16px; border-radius: 12px; background: {{t.bg}}; border: 1px solid {{accent}}; display: flex; flex-direction: column; gap: 10px">
+                    <span style="font-size: 14px; font-weight: 600">{{xfer.pendingTitle}}</span>
+                    <span style="font-size: 13px; line-height: 1.5; color: {{t.muted}}">{{xfer.pendingSummary}}</span>
+                    <div style="display: flex; gap: 10px">
+                      <button onClick="{{applyImport}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Substituir e aplicar</button>
+                      <button onClick="{{cancelImport}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Cancelar</button>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{xfer.importMsg}}" hint-placeholder-val="{{false}}">
+                  <span role="status" style="font-size: 13px; color: {{xfer.importColor}}">{{xfer.importMsg}}</span>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
           <sc-if value="{{secLook}}" hint-placeholder-val="{{false}}">
             <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Aparência</h3>
             <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">Escolha o tema, a cor de destaque e o tipo de letra da carta.</p>
@@ -895,7 +941,7 @@ button{font:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { tab: 'carta', cat: 'entradas', sel: 'polvo', lang: 'PT', diets: [], opt: 0, toast: '', battery: 1, charging: true, syncing: false, lastSync: new Date(), pinOpen: false, pin: '', pinErr: false, setOpen: false, setTab: 'pratos', mode: null, hours: { brunch: { from: '09:00', to: '12:00', on: true }, almoco: { from: '12:00', to: '17:00', on: true }, jantar: { from: '19:00', to: '23:00', on: true } }, sugPlan: null, sugSvc: 'almoco', trLang: 'EN', trFilter: 'all', trEdits: {}, reviewed: {}, themeO: null, accentO: null, typeO: null, bodyO: null, sizeO: 1, logo: '', logoErr: '', restName: 'Casa do Largo', restSub: 'Cozinha de autor', bgImg: '', bgErr: '', overlay: 0.82, dishEdits: {}, extra: [], deleted: [], callOpen: false, call: null, tableNo: '12', callEnabled: false, kiosk: false, kioskOpts: { lockNav: true, autostart: true, screenOn: true, hideBars: true, idleReset: true }, pinCode: '1234', pinNew: '', pinNew2: '', pinSaveMsg: '', pinSaveOk: false, dishTab: 'carta', tabsCfg: null, catMsg: '', form: null, formErr: '', photoErr: '', confirmDel: '' };
+    this.state = { tab: 'carta', cat: 'entradas', sel: 'polvo', lang: 'PT', diets: [], opt: 0, toast: '', battery: 1, charging: true, syncing: false, lastSync: new Date(), pinOpen: false, pin: '', pinErr: false, setOpen: false, setTab: 'pratos', mode: null, hours: { brunch: { from: '09:00', to: '12:00', on: true }, almoco: { from: '12:00', to: '17:00', on: true }, jantar: { from: '19:00', to: '23:00', on: true } }, sugPlan: null, sugSvc: 'almoco', trLang: 'EN', trFilter: 'all', trEdits: {}, reviewed: {}, themeO: null, accentO: null, typeO: null, bodyO: null, sizeO: 1, logo: '', logoErr: '', restName: 'Casa do Largo', restSub: 'Cozinha de autor', bgImg: '', bgErr: '', overlay: 0.82, dishEdits: {}, extra: [], deleted: [], xferPending: null, xferExportMsg: '', xferExportOk: true, xferImportMsg: '', xferImportOk: true, callOpen: false, call: null, tableNo: '12', callEnabled: false, kiosk: false, kioskOpts: { lockNav: true, autostart: true, screenOn: true, hideBars: true, idleReset: true }, pinCode: '1234', pinNew: '', pinNew2: '', pinSaveMsg: '', pinSaveOk: false, dishTab: 'carta', tabsCfg: null, catMsg: '', form: null, formErr: '', photoErr: '', confirmDel: '' };
   }
   componentDidMount() {
     try {
@@ -1118,7 +1164,7 @@ class Component extends DCLogic {
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'del'].map((k) => ({ label: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'Apagar' : (k === 'C' ? 'Limpar' : k), press: press(k), style: keyStyle + (k === 'C' || k === 'del' ? '; font-size: 18px; color: ' + t.muted : '') }));
     const pinDots = [0, 1, 2, 3].map((i) => ({ style: 'width: 16px; height: 16px; border-radius: 999px; ' + (i < s.pin.length ? 'background: ' + accent : 'border: 2px solid ' + (s.pinErr ? '#E5484D' : t.line)) }));
     const svName = { brunch: 'Brunch', almoco: 'Almoço', jantar: 'Jantar' };
-    const setTabs = [['pratos', 'Pratos'], ['categorias', 'Separadores e categorias'], ['horarios', 'Horários da carta'], ['sugestao', 'Sugestão do dia'], ['traducoes', 'Traduções'], ['tablet', 'Este tablet'], ['aparencia', 'Aparência']].map(([k, label]) => ({ label, style: 'min-height: 48px; padding: 0 14px; border-radius: 12px; border: none; text-align: left; font-size: 15px; ' + (s.setTab === k ? 'background: ' + t.surface + '; color: ' + t.text + '; font-weight: 600; box-shadow: inset 3px 0 0 ' + accent : 'background: transparent; color: ' + t.muted), pick: () => this.setState({ setTab: k }) }));
+    const setTabs = [['pratos', 'Pratos'], ['categorias', 'Separadores e categorias'], ['horarios', 'Horários da carta'], ['sugestao', 'Sugestão do dia'], ['traducoes', 'Traduções'], ['tablet', 'Este tablet'], ['transfer', 'Cópia e transferência'], ['aparencia', 'Aparência']].map(([k, label]) => ({ label, style: 'min-height: 48px; padding: 0 14px; border-radius: 12px; border: none; text-align: left; font-size: 15px; ' + (s.setTab === k ? 'background: ' + t.surface + '; color: ' + t.text + '; font-weight: 600; box-shadow: inset 3px 0 0 ' + accent : 'background: transparent; color: ' + t.muted), pick: () => this.setState({ setTab: k }) }));
     const modeChips = [['auto', 'Automático (pela hora)'], ['brunch', 'Só brunch'], ['almoco', 'Só almoço'], ['jantar', 'Só jantar']].map(([k, label]) => ({ label, style: chip(modeNow === k), pick: () => this.setState({ mode: k }) }));
     const setHour = (k, field, v) => this.setState({ hours: Object.assign({}, s.hours, { [k]: Object.assign({}, s.hours[k], { [field]: v }) }) });
     const hourRows = order.map((k) => {
@@ -1301,12 +1347,95 @@ class Component extends DCLogic {
     const smallSw = (on) => 'width: 44px; height: 26px; flex-shrink: 0; border-radius: 999px; border: none; padding: 3px; display: flex; ' + (on ? 'justify-content: flex-end; background: ' + accent : 'justify-content: flex-start; background: ' + t.line);
     const kioskOpts = KOPTS.map(([k, label, hint]) => ({ label, hint, on: s.kioskOpts[k] ? 'true' : 'false', sw: smallSw(!!s.kioskOpts[k]), toggle: () => this.setState({ kioskOpts: Object.assign({}, s.kioskOpts, { [k]: !s.kioskOpts[k] }) }) }));
 
+    // ---------- export / import of the whole configuration ----------
+    const XFER_KEYS = ['hours', 'mode', 'sugPlan', 'trEdits', 'reviewed', 'themeO', 'accentO', 'typeO', 'bodyO', 'sizeO', 'logo', 'restName', 'restSub',
+      'bgImg', 'overlay', 'dishEdits', 'extra', 'deleted', 'tabsCfg', 'kiosk', 'kioskOpts', 'pinCode', 'callEnabled'];
+    const xferSummaryOf = (d) => {
+      const dishes = BASE.filter((x) => !(d.deleted || []).includes(x.id)).length + (d.extra || []).filter((x) => !(d.deleted || []).includes(x.id)).length;
+      const photos = (d.extra || []).filter((x) => x.photo).length + Object.keys(d.dishEdits || {}).filter((k) => (d.dishEdits[k] || {}).photo).length;
+      return dishes + ' pratos e bebidas · ' + photos + (photos === 1 ? ' foto carregada' : ' fotos carregadas') + ' · tema ' + (d.themeO || 'por omissão') + (d.logo ? ' · com logótipo' : '') + (d.bgImg ? ' · com imagem de fundo' : '');
+    };
+    const curData = {}; XFER_KEYS.forEach((k) => { if (s[k] !== undefined && s[k] !== null) curData[k] = s[k]; });
+    const buildFile = () => {
+      const payload = { app: 'carta-digital', format: 1, exportedAt: new Date().toISOString(), restaurant: s.restName, data: curData };
+      const json = JSON.stringify(payload);
+      const d = new Date();
+      const stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const slug = (s.restName || 'carta').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'carta';
+      return { json, name: 'carta-' + slug + '-' + stamp + '.json', kb: Math.max(1, Math.round(json.length / 1024)) };
+    };
+    const shareCfg = () => {
+      const { json, name, kb } = buildFile();
+      try {
+        if (window.AndroidFiles && window.AndroidFiles.share) {
+          window.AndroidFiles.share(name, json);
+          this.setState({ xferExportOk: true, xferExportMsg: 'Escolha Bluetooth (ou outra app) para enviar ' + name + ' (' + kb + ' KB). No outro tablet, carregue o ficheiro recebido em baixo.' });
+        } else if (navigator.canShare && navigator.canShare({ files: [new File([json], name, { type: 'application/json' })] })) {
+          navigator.share({ files: [new File([json], name, { type: 'application/json' })], title: name }).catch(() => {});
+        } else exportCfg();
+      } catch (e) { this.setState({ xferExportOk: false, xferExportMsg: 'Não foi possível partilhar: ' + e.message }); }
+    };
+    const exportCfg = () => {
+      const { json, name, kb } = buildFile();
+      try {
+        if (window.AndroidFiles && window.AndroidFiles.save) {
+          window.CartaFileSaved = (ok) => this.setState({ xferExportOk: !!ok, xferExportMsg: ok ? 'Ficheiro guardado: ' + name + ' (' + kb + ' KB).' : 'O ficheiro não foi guardado.' });
+          window.AndroidFiles.save(name, json);
+          this.setState({ xferExportOk: true, xferExportMsg: 'Escolha onde guardar o ficheiro…' });
+        } else {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+          a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          this.setState({ xferExportOk: true, xferExportMsg: 'Ficheiro criado: ' + name + ' (' + kb + ' KB).' });
+        }
+      } catch (e) { this.setState({ xferExportOk: false, xferExportMsg: 'Não foi possível exportar: ' + e.message }); }
+    };
+    const onImportFile = (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const o = JSON.parse(r.result);
+          if (!o || o.app !== 'carta-digital' || !o.data) throw new Error('não é um ficheiro da Carta Digital');
+          this.setState({ xferPending: o, xferImportMsg: '' });
+        } catch (err) { this.setState({ xferPending: null, xferImportOk: false, xferImportMsg: 'Ficheiro inválido: ' + err.message + '.' }); }
+      };
+      r.onerror = () => this.setState({ xferImportOk: false, xferImportMsg: 'Não foi possível ler o ficheiro.' });
+      r.readAsText(file);
+    };
+    const pend = s.xferPending;
+    const applyImport = () => {
+      if (!pend) return;
+      const patch = {};
+      XFER_KEYS.forEach((k) => { patch[k] = pend.data[k] !== undefined ? pend.data[k] : null; });
+      ['hours', 'kioskOpts'].forEach((k) => { if (!patch[k]) delete patch[k]; });
+      if (!patch.pinCode) delete patch.pinCode;
+      ['dishEdits', 'trEdits', 'reviewed'].forEach((k) => { if (!patch[k]) patch[k] = {}; });
+      ['extra', 'deleted'].forEach((k) => { if (!patch[k]) patch[k] = []; });
+      ['restName', 'restSub', 'logo', 'bgImg'].forEach((k) => { if (patch[k] === null) patch[k] = k === 'restName' ? 'Casa do Largo' : (k === 'restSub' ? 'Cozinha de autor' : ''); });
+      if (patch.overlay === null) patch.overlay = 0.82;
+      if (patch.sizeO === null) patch.sizeO = 1;
+      this.setState(Object.assign(patch, { xferPending: null, xferImportOk: true, xferImportMsg: 'Configuração importada. O número da mesa deste tablet manteve-se.', form: null }));
+      this.flash('Configuração importada');
+    };
+    const xfer = {
+      summary: xferSummaryOf(curData), exportMsg: s.xferExportMsg, exportColor: s.xferExportOk ? '#2F855A' : '#E5484D',
+      importMsg: s.xferImportMsg, importColor: s.xferImportOk ? '#2F855A' : '#E5484D', hasPending: !!pend,
+      pendingTitle: pend ? 'Ficheiro de "' + (pend.restaurant || 'restaurante') + '" · ' + (pend.exportedAt ? new Date(pend.exportedAt).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' }) : '') : '',
+      pendingSummary: pend ? xferSummaryOf(pend.data) + '. Tudo o que está neste tablet será substituído.' : ''
+    };
+
     return {
       t, accent, fontDisplay, fontBody, L, tabs, langs, cats, diets, items,
       catTitle: CATN[curCat] ? nameOf(CATN[curCat]) : '', svc, sug, empty: items.length === 0, sel,
       toast: s.toast, C, callEnabled: s.callEnabled, callOpen: s.callOpen, callIdle: !cl, callActive: !!cl, callOptions, callBtn, callStatus,
       toggleCall: () => this.setState({ callOpen: !s.callOpen }), closeCall: () => this.setState({ callOpen: false }),
       cancelCall: () => { clearTimeout(this._c1); clearTimeout(this._c2); this.setState({ call: null, callOpen: false }); this.flash(C.cancelled); },
+      secTransfer: s.setTab === 'transfer', xfer, exportCfg, shareCfg, onImportFile, applyImport, cancelImport: () => this.setState({ xferPending: null }),
       secTablet: s.setTab === 'tablet', tableNo: s.tableNo, fTable: (e) => this.setState({ tableNo: e.target.value.replace(/[^0-9A-Za-z-]/g, '').slice(0, 6) }),
       kiosk: s.kiosk, kioskTxt: s.kiosk ? 'true' : 'false', kioskOpts,
       kioskBorder: s.kiosk ? accent : t.line, kioskIconBg: s.kiosk ? accent : t.bg, kioskIconColor: s.kiosk ? t.onAccent : t.muted,

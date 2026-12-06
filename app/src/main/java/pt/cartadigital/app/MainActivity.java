@@ -25,12 +25,19 @@ import android.webkit.WebViewClient;
 
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+
 /** Shows the menu (assets/www/index.html) full screen and applies the kiosk options chosen in the settings. */
 public class MainActivity extends Activity {
 
     static final String PREFS = "kiosk";
     static final String KEY_CFG = "cfg";
     private static final int FILE_REQUEST = 42;
+    private static final int SAVE_REQUEST = 43;
+    private String pendingSave;
 
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
@@ -71,9 +78,11 @@ public class MainActivity extends Activity {
                 fileCallback = callback;
                 Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
                 pick.addCategory(Intent.CATEGORY_OPENABLE);
-                pick.setType("image/*");
+                boolean images = false;
+                for (String t : params.getAcceptTypes()) if (t != null && t.startsWith("image")) images = true;
+                pick.setType(images ? "image/*" : "*/*");
                 try {
-                    startActivityForResult(Intent.createChooser(pick, "Escolher imagem"), FILE_REQUEST);
+                    startActivityForResult(Intent.createChooser(pick, images ? "Escolher imagem" : "Escolher ficheiro"), FILE_REQUEST);
                 } catch (ActivityNotFoundException e) {
                     fileCallback = null;
                     return false;
@@ -83,6 +92,7 @@ public class MainActivity extends Activity {
         });
 
         web.addJavascriptInterface(new KioskBridge(), "AndroidKiosk");
+        web.addJavascriptInterface(new FilesBridge(), "AndroidFiles");
         if (Build.VERSION.SDK_INT >= 28) {
             WindowManager.LayoutParams lp = getWindow().getAttributes();
             lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
@@ -99,6 +109,19 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == SAVE_REQUEST) {
+            boolean ok = false;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null && pendingSave != null) {
+                try (OutputStream out = getContentResolver().openOutputStream(data.getData(), "wt")) {
+                    out.write(pendingSave.getBytes(StandardCharsets.UTF_8));
+                    ok = true;
+                } catch (Exception ignored) {
+                }
+            }
+            pendingSave = null;
+            web.evaluateJavascript("window.CartaFileSaved && window.CartaFileSaved(" + ok + ")", null);
+            return;
+        }
         if (requestCode != FILE_REQUEST || fileCallback == null) return;
         Uri[] result = null;
         if (resultCode == RESULT_OK && data != null && data.getData() != null) result = new Uri[]{data.getData()};
@@ -111,6 +134,52 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void apply(final String json) {
             runOnUiThread(() -> applyKiosk(json, true));
+        }
+    }
+
+    /** Export of the configuration: "save as" (Downloads, Drive, USB…) or share (Bluetooth, e-mail…). */
+    private class FilesBridge {
+        @JavascriptInterface
+        public void save(final String name, final String content) {
+            runOnUiThread(() -> {
+                pendingSave = content;
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("application/json");
+                i.putExtra(Intent.EXTRA_TITLE, name);
+                try {
+                    startActivityForResult(i, SAVE_REQUEST);
+                } catch (ActivityNotFoundException e) {
+                    pendingSave = null;
+                    web.evaluateJavascript("window.CartaFileSaved && window.CartaFileSaved(false)", null);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void share(final String name, final String content) {
+            runOnUiThread(() -> {
+                try {
+                    String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
+                    File dir = ShareProvider.dir(MainActivity.this);
+                    File[] old = dir.listFiles();
+                    if (old != null) for (File f : old) f.delete();
+                    File f = new File(dir, safe);
+                    try (FileOutputStream out = new FileOutputStream(f)) {
+                        out.write(content.getBytes(StandardCharsets.UTF_8));
+                    }
+                    Uri uri = Uri.parse("content://" + ShareProvider.AUTHORITY + "/" + safe);
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("text/plain"); // accepted by Bluetooth on every Android version
+                    send.putExtra(Intent.EXTRA_STREAM, uri);
+                    send.putExtra(Intent.EXTRA_SUBJECT, safe);
+                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    Intent chooser = Intent.createChooser(send, "Enviar configuração");
+                    chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(chooser);
+                } catch (Exception ignored) {
+                }
+            });
         }
     }
 

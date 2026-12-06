@@ -46,6 +46,13 @@
             </intent-filter>
         </receiver>
 
+        <!-- Gives Bluetooth / e-mail read access to the exported configuration file only. -->
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="pt.cartadigital.app.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <!-- Lets the app fully lock the tablet when it is set as device owner (see README). -->
         <receiver
             android:name=".AdminReceiver"
