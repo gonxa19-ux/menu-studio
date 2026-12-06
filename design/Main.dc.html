@@ -73,7 +73,7 @@ button{font:inherit;cursor:pointer}
         <sc-if value="{{sug.show}}" hint-placeholder-val="{{true}}">
           <button onClick="{{sug.pick}}" style="width: 100%; display: flex; gap: 16px; align-items: center; padding: 12px; margin-bottom: 22px; border-radius: 18px; border: 1px solid {{accent}}; background: {{t.surface}}; color: {{t.text}}; text-align: left">
             <div style="position: relative; width: 150px; height: 96px; flex-shrink: 0; border-radius: 12px; overflow: hidden; background: #2A241D">
-              <img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+              <img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{sug.fit}}">
             </div>
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
               <span style="font-size: 11px; font-weight: 600; letter-spacing: .08em; color: {{accent}}">{{sug.kicker}}</span>
@@ -94,7 +94,7 @@ button{font:inherit;cursor:pointer}
           <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
             <button onClick="{{it.pick}}" style="{{it.card}}">
               <div style="{{it.photo}}">
-                <img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+                <img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{it.fit}}">
                 <sc-if value="{{it.soldOut}}" hint-placeholder-val="{{false}}">
                   <span style="position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.sold}}</span>
                 </sc-if>
@@ -134,7 +134,7 @@ button{font:inherit;cursor:pointer}
 
     <section class="scroll" style="width: 400px; flex-shrink: 0; border-left: 1px solid {{t.line}}; background: {{t.surface}}; overflow-y: auto; display: flex; flex-direction: column">
       <div style="{{sel.hero}}">
-        <img src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+        <img src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{sel.fit}}">
       </div>
       <div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; zoom: {{scale}}">
         <div>
@@ -204,7 +204,7 @@ button{font:inherit;cursor:pointer}
       <div style="zoom: {{scale}}">
         <sc-if value="{{sug.show}}" hint-placeholder-val="{{true}}">
           <button onClick="{{sug.pick}}" style="width: 100%; display: flex; align-items: stretch; margin-bottom: 36px; padding: 0; border: none; border-radius: 4px; overflow: hidden; background: {{t.surface}}; color: {{t.text}}; text-align: left; box-shadow: 0 1px 0 {{t.line}}">
-            <div style="position: relative; width: 56%; height: 300px; flex-shrink: 0; background: #2A241D"><img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+            <div style="position: relative; width: 56%; height: 300px; flex-shrink: 0; background: #2A241D"><img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{sug.fit}}"></div>
             <div style="flex: 1; padding: 34px 36px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
               <span style="font-size: 12px; font-weight: 600; letter-spacing: .14em; color: {{accent}}">{{sug.kicker}}</span>
               <span style="font-family: {{fontDisplay}}; font-size: 40px; line-height: 1.05; font-weight: 600">{{sug.name}}</span>
@@ -224,7 +224,7 @@ button{font:inherit;cursor:pointer}
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px">
           <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
             <button onClick="{{it.pick}}" style="{{it.mag}}">
-              <div style="position: relative; width: 132px; height: 100px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: #2A241D"><img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+              <div style="position: relative; width: 132px; height: 100px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: #2A241D"><img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{it.fit}}"></div>
               <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
                 <div style="display: flex; align-items: baseline; gap: 10px">
                   <span style="font-family: {{fontDisplay}}; font-size: 21px; font-weight: 600; line-height: 1.2">{{it.name}}</span>
@@ -271,7 +271,7 @@ button{font:inherit;cursor:pointer}
         </div>
         <sc-if value="{{sug.show}}" hint-placeholder-val="{{true}}">
           <button onClick="{{sug.pick}}" style="position: relative; display: block; width: 100%; height: 230px; margin-bottom: 16px; padding: 0; border: none; border-radius: 20px; overflow: hidden; background: #2A241D; color: #FFFFFF; text-align: left">
-            <img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+            <img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{sug.fit}}">
             <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%)"></div>
             <div style="position: absolute; left: 28px; top: 0; bottom: 0; width: 46%; display: flex; flex-direction: column; justify-content: center; gap: 8px">
               <span style="font-size: 11px; font-weight: 600; letter-spacing: .14em; color: {{accent}}">{{sug.kicker}}</span>
@@ -285,7 +285,7 @@ button{font:inherit;cursor:pointer}
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
           <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
             <button onClick="{{it.pick}}" style="{{it.gal}}">
-              <img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+              <img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{it.fit}}">
               <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.85) 100%)"></div>
                 <sc-if value="{{it.chef}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: {{accent}}; color: {{t.onAccent}}; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.chef}}</span></sc-if>
                 <sc-if value="{{it.soldOut}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.sold}}</span></sc-if>
@@ -363,7 +363,7 @@ button{font:inherit;cursor:pointer}
     <div style="position: absolute; inset: 0; background: rgba(0,0,0,.62); display: flex; align-items: center; justify-content: center">
       <button onClick="{{closeDetail}}" aria-label="Fechar" style="position: absolute; inset: 0; border: none; background: transparent"></button>
       <div style="position: relative; width: 1040px; height: 620px; display: flex; border-radius: 24px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: 0 40px 80px rgba(0,0,0,.45)">
-        <div style="position: relative; width: 52%; flex-shrink: 0; background: #2A241D"><img src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+        <div style="position: relative; width: 52%; flex-shrink: 0; background: #2A241D"><img src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{sel.fit}}"></div>
         <div class="scroll" style="flex: 1; min-width: 0; overflow-y: auto; padding: 34px 34px 30px; display: flex; flex-direction: column; gap: 14px">
           <div style="display: flex; justify-content: space-between; align-items: center">
             <sc-if value="{{sel.noSizes}}" hint-placeholder-val="{{true}}"><span style="font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600; color: {{accent}}">{{sel.priceTxt}}</span></sc-if>
@@ -478,7 +478,7 @@ button{font:inherit;cursor:pointer}
               </div>
               <sc-for list="{{dishRows}}" as="r" hint-placeholder-count="6">
                 <div style="{{r.box}}">
-                  <div style="position: relative; width: 76px; height: 56px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                  <div style="position: relative; width: 76px; height: 56px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{r.fit}}"></div>
                   <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
                     <span style="font-size: 15px; font-weight: 600">{{r.name}}</span>
                     <span style="font-size: 13px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.short}}</span>
@@ -503,7 +503,7 @@ button{font:inherit;cursor:pointer}
                 <div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px">
                   <div style="position: relative; width: 300px; height: 190px; border-radius: 16px; overflow: hidden; background: {{t.surface}}; border: 1px dashed {{t.muted}}; display: flex; align-items: center; justify-content: center; color: {{t.muted}}; font-size: 13px">
                     <sc-if value="{{form.hasPhoto}}" hint-placeholder-val="{{true}}">
-                      <img src="{{form.photo}}" alt="Foto do prato" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+                      <img src="{{form.photo}}" alt="Foto do prato" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{form.fit}}">
                     </sc-if>
                     <sc-if value="{{form.noPhoto}}" hint-placeholder-val="{{false}}">
                       <span>Sem foto</span>
@@ -515,7 +515,17 @@ button{font:inherit;cursor:pointer}
                       <button onClick="{{clearPhoto}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Remover</button>
                     </sc-if>
                   </div>
-                  <span style="font-size: 12px; line-height: 1.45; color: {{t.muted}}">JPG, PNG ou WebP · máximo 2 MB · recomendado 1600 × 1000 px (horizontal)</span>
+                  <span style="font-size: 12px; line-height: 1.45; color: {{t.muted}}">JPG, PNG ou WebP · máximo 2 MB. Fotos na vertical (garrafas, copos) ficam inteiras automaticamente.</span>
+                  <sc-if value="{{form.hasPhoto}}" hint-placeholder-val="{{true}}">
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+                      <span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}">COMO MOSTRAR A FOTO</span>
+                      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                        <sc-for list="{{fitChips}}" as="fc" hint-placeholder-count="2">
+                          <button onClick="{{fc.pick}}" aria-pressed="{{fc.on}}" style="{{fc.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{fc.icon}}"></path></svg>{{fc.label}}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
                   <sc-if value="{{photoErr}}" hint-placeholder-val="{{false}}">
                     <span role="alert" style="font-size: 13px; line-height: 1.4; color: #E5484D">{{photoErr}}</span>
                   </sc-if>
@@ -689,7 +699,7 @@ button{font:inherit;cursor:pointer}
               <sc-for list="{{sugRows}}" as="r" hint-placeholder-count="7">
                 <div style="{{r.box}}">
                   <span style="width: 150px; font-size: 14px; font-weight: 600; text-transform: capitalize">{{r.day}}</span>
-                  <div style="position: relative; width: 72px; height: 46px; flex-shrink: 0; border-radius: 8px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                  <div style="position: relative; width: 72px; height: 46px; flex-shrink: 0; border-radius: 8px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{r.fit}}"></div>
                   <select value="{{r.value}}" onChange="{{r.onChange}}" aria-label="Prato de {{r.day}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; flex: 1; height: 44px">
                     <sc-for list="{{r.options}}" as="o" hint-placeholder-count="5">
                       <option value="{{o.id}}">{{o.name}}</option>
@@ -720,7 +730,7 @@ button{font:inherit;cursor:pointer}
             <div style="height: 6px; border-radius: 999px; background: {{t.surface}}; overflow: hidden; margin-bottom: 8px"><div style="{{trBar}}"></div></div>
             <sc-for list="{{trRows}}" as="r" hint-placeholder-count="5">
               <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.4fr) 150px; gap: 18px; align-items: start; padding: 16px 0; border-bottom: 1px solid {{t.line}}">
-                <div style="position: relative; width: 72px; height: 54px; border-radius: 10px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                <div style="position: relative; width: 72px; height: 54px; border-radius: 10px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{r.fit}}"></div>
                 <div style="display: flex; flex-direction: column; gap: 4px">
                   <span style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}">PORTUGUÊS</span>
                   <span style="font-size: 15px; font-weight: 600">{{r.ptName}}</span>
@@ -1065,7 +1075,7 @@ class Component extends DCLogic {
     const diets = ['veg', 'vegan', 'gf', 'lf'].map((f) => { const on = s.diets.includes(f); return { label: L[f], style: 'height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; ' + (on ? 'border: 1px solid ' + accent + '; background: ' + accent + '; color: ' + t.onAccent : 'border: 1px solid ' + t.line + '; background: transparent; color: ' + t.text), pick: () => this.setState({ diets: on ? s.diets.filter((x) => x !== f) : s.diets.concat(f) }) }; });
 
     const list = avail.filter((d) => d.cat === curCat && passes(d));
-    const items = list.map((d) => ({ sizes: sizesOf(d), hasSizes: !!(d.sizes && d.sizes.length), noSizes: !(d.sizes && d.sizes.length), soldOut: !!d.soldOut, name: tr(d).name, short: tr(d).short, priceTxt: eur(d.price), chef: !!d.chef, tags: d.flags.map((f) => L[f]).slice(0, 3), photo: tile(d.hue) + '; overflow: hidden', img: IMG[d.id] || '', galSub: (d.sizes && d.sizes.length) ? sizesOf(d).map((z) => z.label + ' ' + z.cl).join(' · ') : tr(d).short, galPrice: (d.sizes && d.sizes.length > 1) ? sizesOf(d).map((z) => z.price).join(' / ') : eur(d.price), gal: (d.soldOut ? 'opacity: .55; ' : '') + 'position: relative; display: block; width: 100%; height: 240px; padding: 0; border: none; border-radius: 18px; overflow: hidden; text-align: left; color: #FFFFFF; background: hsl(' + d.hue + ', 24%, 22%)', mag: (d.soldOut ? 'opacity: .55; ' : '') + 'display: flex; gap: 18px; align-items: flex-start; width: 100%; padding: 20px 0; border: none; border-bottom: 1px solid ' + t.line + '; background: transparent; color: ' + t.text + '; text-align: left', card: (d.soldOut ? 'opacity: .55; ' : '') + 'padding: 0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; color: ' + t.text + '; background: ' + t.surface + '; border: 1px solid ' + (curSel === d.id ? accent : t.line) + (curSel === d.id ? '; box-shadow: 0 0 0 2px ' + accent : ''), pick: () => this.setState({ sel: d.id, opt: 0, detail: true }) }));
+    const items = list.map((d) => ({ fit: d.fit || 'cover', sizes: sizesOf(d), hasSizes: !!(d.sizes && d.sizes.length), noSizes: !(d.sizes && d.sizes.length), soldOut: !!d.soldOut, name: tr(d).name, short: tr(d).short, priceTxt: eur(d.price), chef: !!d.chef, tags: d.flags.map((f) => L[f]).slice(0, 3), photo: tile(d.hue) + '; overflow: hidden', img: IMG[d.id] || '', galSub: (d.sizes && d.sizes.length) ? sizesOf(d).map((z) => z.label + ' ' + z.cl).join(' · ') : tr(d).short, galPrice: (d.sizes && d.sizes.length > 1) ? sizesOf(d).map((z) => z.price).join(' / ') : eur(d.price), gal: (d.soldOut ? 'opacity: .55; ' : '') + 'position: relative; display: block; width: 100%; height: 240px; padding: 0; border: none; border-radius: 18px; overflow: hidden; text-align: left; color: #FFFFFF; background: hsl(' + d.hue + ', 24%, 22%)', mag: (d.soldOut ? 'opacity: .55; ' : '') + 'display: flex; gap: 18px; align-items: flex-start; width: 100%; padding: 20px 0; border: none; border-bottom: 1px solid ' + t.line + '; background: transparent; color: ' + t.text + '; text-align: left', card: (d.soldOut ? 'opacity: .55; ' : '') + 'padding: 0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; color: ' + t.text + '; background: ' + t.surface + '; border: 1px solid ' + (curSel === d.id ? accent : t.line) + (curSel === d.id ? '; box-shadow: 0 0 0 2px ' + accent : ''), pick: () => this.setState({ sel: d.id, opt: 0, detail: true }) }));
 
     const ci = (x, y, r) => 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
     const ALG = {
@@ -1090,8 +1100,8 @@ class Component extends DCLogic {
     const SUG0 = { brunch: ['ovos', 'panquecas', 'abacate', 'granola', 'ovos', 'panquecas', 'abacate'], almoco: ['bochecha', 'robalo', 'risotto', 'caril', 'polvo', 'burrata', 'bochecha'], jantar: ['vitela', 'lingueirao', 'polvo', 'robalo', 'bochecha', 'risotto', 'lingueirao'] };
     const SUG = s.sugPlan || SUG0;
     const sgd = DATA.find((d) => d.id === SUG[service][new Date().getDay()]) || avail[0];
-    const sug = { show: curTab === 'carta' && !!sgd && svcOf(sgd).includes(service), kicker: L.sug + ' · ' + weekday.toUpperCase(), name: tr(sgd).name, short: tr(sgd).short, price: eur(sgd.price), img: IMG[sgd.id] || '', cta: L.see, pick: () => this.setState({ cat: sgd.cat, sel: sgd.id, opt: 0, detail: true }) };
-    const sel = { priceTxt: eur(sd.price), noSizes: !(sd.sizes && sd.sizes.length), sizes: sizesOf(sd), hasSizes: !!(sd.sizes && sd.sizes.length), soldOut: !!sd.soldOut, name: tr(sd).name, desc: tr(sd).desc, hero: tile(sd.hue, true) + '; overflow: hidden', img: IMG[sd.id] || '', allergens: sd.allergens.map(alg), hasAllergens: sd.allergens.length > 0, pairing: sd.pairing || '', hasPairing: !!sd.pairing, hasOptions: !!sd.options, optTitle: sd.optTitle || '', options: (sd.options || []).map((o, i) => ({ label: o, style: 'height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13px; ' + (s.opt === i ? 'border: 1px solid ' + accent + '; background: transparent; color: ' + t.text + '; font-weight: 600' : 'border: 1px solid ' + t.line + '; background: transparent; color: ' + t.muted), pick: () => this.setState({ opt: i }) })) };
+    const sug = { fit: (sgd && sgd.fit) || 'cover', show: curTab === 'carta' && !!sgd && svcOf(sgd).includes(service), kicker: L.sug + ' · ' + weekday.toUpperCase(), name: tr(sgd).name, short: tr(sgd).short, price: eur(sgd.price), img: IMG[sgd.id] || '', cta: L.see, pick: () => this.setState({ cat: sgd.cat, sel: sgd.id, opt: 0, detail: true }) };
+    const sel = { fit: sd.fit || 'cover', priceTxt: eur(sd.price), noSizes: !(sd.sizes && sd.sizes.length), sizes: sizesOf(sd), hasSizes: !!(sd.sizes && sd.sizes.length), soldOut: !!sd.soldOut, name: tr(sd).name, desc: tr(sd).desc, hero: tile(sd.hue, true) + '; overflow: hidden', img: IMG[sd.id] || '', allergens: sd.allergens.map(alg), hasAllergens: sd.allergens.length > 0, pairing: sd.pairing || '', hasPairing: !!sd.pairing, hasOptions: !!sd.options, optTitle: sd.optTitle || '', options: (sd.options || []).map((o, i) => ({ label: o, style: 'height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13px; ' + (s.opt === i ? 'border: 1px solid ' + accent + '; background: transparent; color: ' + t.text + '; font-weight: 600' : 'border: 1px solid ' + t.line + '; background: transparent; color: ' + t.muted), pick: () => this.setState({ opt: i }) })) };
 
     // ---------- settings (behind PIN) ----------
     const PIN = s.pinCode;
@@ -1127,7 +1137,7 @@ class Component extends DCLogic {
     const sugRows = [1, 2, 3, 4, 5, 6, 0].map((di) => {
       const v = plan[s.sugSvc][di];
       const dname = new Date(2026, 10, 1 + di).toLocaleDateString('pt-PT', { weekday: 'long' });
-      return { day: dname, value: v, img: IMG[v] || '', options: sugOptions, today: di === todayIdx,
+      return { fit: ((DATA.find((x) => x.id === v) || {}).fit) || 'cover', day: dname, value: v, img: IMG[v] || '', options: sugOptions, today: di === todayIdx,
         box: 'display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; background: ' + t.surface + '; border: 1px solid ' + (di === todayIdx ? accent : t.line),
         onChange: (e) => { const np = { brunch: plan.brunch.slice(), almoco: plan.almoco.slice(), jantar: plan.jantar.slice() }; np[s.sugSvc][di] = e.target.value; this.setState({ sugPlan: np }); } };
     });
@@ -1141,7 +1151,7 @@ class Component extends DCLogic {
     const BADGE = { auto: ['Tradução automática', '#B7791F'], reviewed: ['Revista', '#2F855A'], edited: ['Corrigida à mão', '#2B6CB0'], missing: ['Por traduzir', '#718096'] };
     const trRows = trList.filter((d) => s.trFilter === 'all' || (s.trFilter === 'todo' ? ['auto', 'missing'].includes(statusOf(d.id)) : ['reviewed', 'edited'].includes(statusOf(d.id)))).map((d) => {
       const st = statusOf(d.id); const v = trOf(d.id, s.trLang) || [d.name, d.short];
-      return { img: IMG[d.id] || '', ptName: d.name, ptShort: d.short, name: v[0], short: v[1], badge: BADGE[st][0],
+      return { fit: d.fit || 'cover', img: IMG[d.id] || '', ptName: d.name, ptShort: d.short, name: v[0], short: v[1], badge: BADGE[st][0],
         badgeStyle: 'font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; color: #FFFFFF; background: ' + BADGE[st][1],
         canApprove: st === 'auto', edited: st === 'edited',
         onName: (e) => setEdit(d.id, 0, e.target.value), onShort: (e) => setEdit(d.id, 1, e.target.value),
@@ -1183,16 +1193,16 @@ class Component extends DCLogic {
       else this.setState({ dishEdits: Object.assign({}, s.dishEdits, { [id]: Object.assign({}, s.dishEdits[id] || {}, o) }) });
     };
     const dishTabs = TCFG.map((tb) => tb.id).map((k) => ({ label: TABLAB[k] + ' · ' + DATA.filter((d) => d.tab === k).length, style: chip(s.dishTab === k), pick: () => this.setState({ dishTab: k }) }));
-    const dishRows = DATA.filter((d) => d.tab === s.dishTab).map((d) => ({ img: IMG[d.id] || '', name: d.name, short: d.short, cat: CATLAB[d.cat] || d.cat, price: eur(d.price),
+    const dishRows = DATA.filter((d) => d.tab === s.dishTab).map((d) => ({ fit: d.fit || 'cover', img: IMG[d.id] || '', name: d.name, short: d.short, cat: CATLAB[d.cat] || d.cat, price: eur(d.price),
       avail: d.soldOut ? 'Esgotado' : 'Disponível', availColor: d.soldOut ? '#E5484D' : t.muted, on: d.soldOut ? 'false' : 'true',
       sw: swStyle(!d.soldOut), knob, toggle: () => patchDish(d.id, { soldOut: !d.soldOut }),
       box: 'display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid ' + t.line,
-      edit: () => this.setState({ formErr: '', photoErr: '', confirmDel: '', form: { isNew: false, id: d.id, name: d.name, short: d.short || '', desc: d.desc || '', price: String(d.price).replace('.', ','), tab: d.tab, cat: d.cat, svc: svcOf(d).slice(), allergens: d.allergens.slice(), flags: d.flags.slice(), sizes: (d.sizes || []).map((z) => ({ kind: z.kind, cl: String(z.cl).replace('.', ','), price: String(z.price).replace('.', ',') })), chef: !!d.chef, soldOut: !!d.soldOut, photo: IMG[d.id] || '' } }) }));
-    const f = s.form || { name: '', short: '', desc: '', price: '', tab: 'carta', cat: 'entradas', svc: [], allergens: [], flags: [], sizes: [], chef: false, soldOut: false, photo: '', isNew: true };
+      edit: () => this.setState({ formErr: '', photoErr: '', confirmDel: '', form: { isNew: false, id: d.id, name: d.name, short: d.short || '', desc: d.desc || '', price: String(d.price).replace('.', ','), tab: d.tab, cat: d.cat, svc: svcOf(d).slice(), allergens: d.allergens.slice(), flags: d.flags.slice(), sizes: (d.sizes || []).map((z) => ({ kind: z.kind, cl: String(z.cl).replace('.', ','), price: String(z.price).replace('.', ',') })), chef: !!d.chef, soldOut: !!d.soldOut, photo: IMG[d.id] || '', fit: d.fit || 'cover' } }) }));
+    const f = s.form || { name: '', short: '', desc: '', price: '', tab: 'carta', cat: 'entradas', svc: [], allergens: [], flags: [], sizes: [], chef: false, soldOut: false, photo: '', fit: 'cover', isNew: true };
     const setForm = (o) => this.setState({ form: Object.assign({}, s.form, o) });
     const toggleIn = (arr, v) => arr.includes(v) ? arr.filter((x) => x !== v) : arr.concat(v);
     const isBrunchCat = (c) => !!(CATN[c] && CATN[c].brunch);
-    const form = { title: f.isNew ? 'Novo prato' : 'Editar · ' + f.name, name: f.name, short: f.short, desc: f.desc, price: f.price, tab: f.tab, cat: f.cat, photo: f.photo, hasPhoto: !!f.photo, noPhoto: !f.photo,
+    const form = { fit: f.fit || 'cover', title: f.isNew ? 'Novo prato' : 'Editar · ' + f.name, name: f.name, short: f.short, desc: f.desc, price: f.price, tab: f.tab, cat: f.cat, photo: f.photo, hasPhoto: !!f.photo, noPhoto: !f.photo,
       isDrink: f.tab !== 'carta', showSvc: f.tab === 'carta' && !isBrunchCat(f.cat), canDelete: !f.isNew, priceLabel: (f.sizes || []).length ? 'Preço base (€) — usa o 1.º formato' : 'Preço (€) *',
       delLabel: s.confirmDel === f.id ? 'Confirmar eliminação' : 'Eliminar prato', delBg: s.confirmDel === f.id ? '#E5484D' : 'transparent', delColor: s.confirmDel === f.id ? '#FFFFFF' : '#E5484D' };
     const formTabs = TCFG.map((tb) => ({ id: tb.id, name: tb.n.PT }));
@@ -1226,7 +1236,7 @@ class Component extends DCLogic {
       if (sizes.some((z) => !(z.cl > 0) || !(z.price >= 0))) return this.setState({ formErr: 'Cada formato precisa da quantidade em cl e do preço, por exemplo 75 e 28,00.' });
       const price = sizes.length ? sizes[0].price : num(f.price);
       if (!(price >= 0)) return this.setState({ formErr: 'Indique um preço válido, por exemplo 12,50.' });
-      const o = { sizes, name: f.name.trim(), short: f.short.trim(), desc: f.desc.trim() || f.short.trim(), price, tab: f.tab, cat: f.cat, allergens: f.allergens, flags: f.flags, chef: f.chef, soldOut: f.soldOut, photo: f.photo,
+      const o = { sizes, name: f.name.trim(), short: f.short.trim(), desc: f.desc.trim() || f.short.trim(), price, tab: f.tab, cat: f.cat, allergens: f.allergens, flags: f.flags, chef: f.chef, soldOut: f.soldOut, photo: f.photo, fit: f.fit || 'cover',
         svc: f.tab !== 'carta' ? ['brunch', 'almoco', 'jantar'] : (isBrunchCat(f.cat) ? ['brunch'] : (f.svc.length ? f.svc : ['almoco', 'jantar'])) };
       if (f.isNew) this.setState({ extra: s.extra.concat(Object.assign({ id: f.id, hue: 30, custom: true }, o)), form: null, formErr: '', dishTab: f.tab });
       else { patchDish(f.id, o); this.setState({ form: null, formErr: '' }); }
@@ -1324,11 +1334,12 @@ class Component extends DCLogic {
       onBg: (e) => readImg(e, 3, ['image/jpeg', 'image/png', 'image/webp'], 'bgErr', (url) => this.setState({ bgImg: url })), clearBg: () => this.setState({ bgImg: '' }),
       fRestName: (e) => this.setState({ restName: e.target.value }), fRestSub: (e) => this.setState({ restSub: e.target.value }),
       secDishes: s.setTab === 'pratos', noForm: !s.form, hasForm: !!s.form, dishTabs, dishRows, form, formTabs, formCats, formSvc, formFlags, formAlg, formSwitches, formErr: s.formErr, photoErr: s.photoErr,
-      newDish: () => this.setState({ formErr: '', photoErr: '', confirmDel: '', form: { isNew: true, id: 'n' + Date.now(), name: '', short: '', desc: '', price: '', tab: s.dishTab, cat: (TABCATS[s.dishTab] || [])[0], svc: ['almoco', 'jantar'], allergens: [], flags: [], sizes: [], chef: false, soldOut: false, photo: '' } }),
+      newDish: () => this.setState({ formErr: '', photoErr: '', confirmDel: '', form: { isNew: true, id: 'n' + Date.now(), name: '', short: '', desc: '', price: '', tab: s.dishTab, cat: (TABCATS[s.dishTab] || [])[0], svc: ['almoco', 'jantar'], allergens: [], flags: [], sizes: [], chef: false, soldOut: false, photo: '', fit: 'cover' } }),
       cancelForm: () => this.setState({ form: null, formErr: '', photoErr: '', confirmDel: '' }),
       fName: (e) => setForm({ name: e.target.value }), fShort: (e) => setForm({ short: e.target.value }), fDesc: (e) => setForm({ desc: e.target.value }), fPrice: (e) => setForm({ price: e.target.value }),
       fTab: (e) => setForm({ tab: e.target.value, cat: (TABCATS[e.target.value] || [])[0] }), fCat: (e) => setForm({ cat: e.target.value }),
-      onPhoto: (e) => readImg(e, 2, ['image/jpeg', 'image/png', 'image/webp'], 'photoErr', (url) => setForm({ photo: url })), clearPhoto: () => setForm({ photo: '' }),
+      onPhoto: (e) => readImg(e, 2, ['image/jpeg', 'image/png', 'image/webp'], 'photoErr', (url) => { const im = new Image(); im.onload = () => setForm({ photo: url, fit: im.naturalHeight > im.naturalWidth * 1.05 ? 'contain' : 'cover' }); im.onerror = () => setForm({ photo: url }); im.src = url; }), clearPhoto: () => setForm({ photo: '' }),
+      fitChips: [['cover', 'Preencher o espaço', 'M3 3h18v18H3zM3 9h18M3 15h18'], ['contain', 'Mostrar a foto inteira', 'M3 3h18v18H3zM8 7h8v10H8z']].map(([k, label, icon]) => ({ label, icon, on: (f.fit || 'cover') === k ? 'true' : 'false', style: chip((f.fit || 'cover') === k).replace('height: 40px', 'height: 36px').replace('font-size: 14px', 'font-size: 13px'), pick: () => setForm({ fit: k }) })),
       saveDish, deleteDish, formSizes, sizeKinds, servePresets, addSize: () => setForm({ sizes: fz.concat({ kind: f.tab === 'vinhos' ? (fz.length ? 'copo_vinho' : 'garrafa') : 'copo', cl: '', price: '' }) }),
       secCats: s.setTab === 'categorias', tabCfgRows, catMsg: s.catMsg || '', addTab: () => cfgSet((cfg) => { cfg.push({ id: 't' + Date.now(), n: { PT: 'Novo separador', EN: '', FR: '', ES: '' }, cats: [{ id: 'c' + Date.now(), n: { PT: 'Nova categoria', EN: '', FR: '', ES: '' }, brunch: false }] }); }),
       batteryPct: pct + '%', charging: s.charging, batteryLabel: R[4] + ' ' + pct + '%',

@@ -16,8 +16,9 @@ Cada alteração enviada para este ramo gera um APK novo automaticamente (GitHub
 2. Abra o ficheiro descarregado. Se o Android pedir, autorize "Instalar apps desconhecidas" para o browser.
 3. Abra a app **Carta Digital**.
 
-O APK é assinado com uma chave de desenvolvimento: serve para instalar e testar diretamente nos tablets.
-Para publicar na Google Play é preciso criar uma chave de assinatura própria.
+O APK é assinado sempre com a mesma chave (guardada nos segredos do GitHub `CARTA_KEYSTORE_B64` e
+`CARTA_KEYSTORE_PASSWORD`), por isso cada versão nova instala-se por cima da anterior sem perder as definições.
+Guarde uma cópia da chave num sítio seguro: se se perder, a app terá de ser desinstalada e instalada de novo.
 
 ## Definições
 

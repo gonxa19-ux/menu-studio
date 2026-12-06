@@ -23,11 +23,25 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Chave de assinatura
+        env:
+          KS: ${{ secrets.CARTA_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then
+            echo "::error::Falta o segredo CARTA_KEYSTORE_B64 (Settings > Secrets and variables > Actions). Sem ele cada APK teria uma chave diferente e não instalaria por cima do anterior."
+            exit 1
+          fi
+          echo "$KS" | base64 -d > carta.jks
+
       - name: Compilar
-        run: gradle assembleDebug --no-daemon --stacktrace
+        env:
+          CARTA_KEYSTORE_PASSWORD: ${{ secrets.CARTA_KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Preparar APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk CartaDigital.apk
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk CartaDigital.apk
+          rm -f carta.jks
 
       - uses: actions/upload-artifact@v4
         with:

@@ -14,9 +14,24 @@ android {
         versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
     }
 
+    // Every version must be signed with the same key, otherwise Android refuses to install it over the previous one.
+    // The key lives in GitHub secrets (CARTA_KEYSTORE_B64 / CARTA_KEYSTORE_PASSWORD); the workflow writes it to carta.jks.
+    def ksFile = rootProject.file('carta.jks')
+    signingConfigs {
+        carta {
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword System.getenv('CARTA_KEYSTORE_PASSWORD')
+                keyAlias 'carta'
+                keyPassword System.getenv('CARTA_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            if (ksFile.exists()) signingConfig signingConfigs.carta
         }
     }
 
