@@ -2,14 +2,14 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<title>Serenata Menu</title>
+<title>Menu Studio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#bf3f2d">
 <meta name="description" content="Made by GE">
 <meta name="author" content="Gonçalo Esperança">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Serenata Menu">
+<meta name="apple-mobile-web-app-title" content="Menu Studio">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -107,6 +107,39 @@ html.narrow .drinks-btn{top:16px;right:70px;width:42px;height:42px}
 .d-tab{font:inherit;font-weight:500;font-size:1.02rem;letter-spacing:.04em;text-transform:uppercase;color:#1b1a18;background:rgba(255,250,240,.55);border:2px solid transparent;border-radius:999px;padding:10px 22px;min-height:48px;cursor:pointer}
 .d-tab[aria-selected="true"]{background:#fffaf0;border-color:#1b1a18;font-weight:600}
 .d-tab:focus-visible,.d-back:focus-visible{outline:3px solid #1b1a18;outline-offset:2px}
+.d-main{display:grid;grid-template-columns:200px minmax(0,1.05fr) minmax(0,1fr);gap:0;background:#fffaf0;border-radius:18px;overflow:hidden;height:calc(100vh - 230px);min-height:340px}
+.d-rail{background:#efe6d6;display:flex;flex-direction:column;overflow:auto;padding:8px 0}
+.d-cat{appearance:none;border:0;background:transparent;text-align:left;font:inherit;font-weight:500;font-size:1.02rem;color:#3b362f;padding:15px 18px;min-height:54px;cursor:pointer;border-left:5px solid transparent;-webkit-tap-highlight-color:transparent}
+.d-cat[aria-current="true"]{background:#fffaf0;border-left-color:var(--red);font-weight:600;color:#1b1a18}
+.d-list{overflow:auto;padding:6px 8px 14px;border-right:1px solid #e6dccb}
+.d-sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 12px 8px;font-family:var(--font-serif);font-weight:600;font-size:1.35rem;text-transform:uppercase;letter-spacing:.04em}
+.d-sechead small{font-family:var(--font-sans);font-weight:300;font-size:.8rem;text-transform:none;letter-spacing:0}
+.d-sechead b{font-family:var(--font-sans);font-weight:500;font-size:1.05rem}
+.d-item{appearance:none;width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:#1b1a18;background:transparent;border:0;border-radius:12px;padding:12px 12px;min-height:54px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.d-item+.d-item{margin-top:2px}
+.d-item .n{flex:1;min-width:0;font-size:1.08rem}
+.d-item .n small{display:block;font-weight:300;font-size:.78rem;opacity:.8}
+.d-item .ps{display:flex;gap:12px;flex:none}
+.d-item .p{font-size:1.05rem;text-align:right}
+.d-item .p small,.d-precos small{display:block;font-size:.7rem;font-weight:300;opacity:.75}
+.d-item[aria-pressed="true"]{background:var(--red);color:#fff}
+.d-th{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none}
+.d-view{display:flex;flex-direction:column;overflow:auto;background:#fbf4e6}
+.d-pic{flex:1 1 auto;min-height:180px;background:#e9dfcd;display:grid;place-items:center;overflow:hidden}
+.d-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.d-pic.vazio{background:radial-gradient(circle at 50% 40%,#fffaf0,#e6d9c3)}
+.d-pic img.d-wm{width:130px;height:130px;border-radius:50%;opacity:.22;object-fit:contain}
+.d-info{padding:16px 22px 20px}
+.d-info h3{margin:0;font-family:var(--font-serif);font-weight:600;font-size:1.7rem;line-height:1.1;letter-spacing:.02em}
+.d-sub{margin:4px 0 0;font-size:.85rem;font-weight:300}
+.d-info .d-desc{margin:10px 0 0;font-size:1.02rem;line-height:1.4}
+.d-precos{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:1.3rem;font-weight:500;color:var(--red)}
+html.narrow .d-main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 250px)}
+html.narrow .d-rail{flex-direction:row;overflow-x:auto;padding:0}
+html.narrow .d-cat{white-space:nowrap;border-left:0;border-bottom:4px solid transparent;padding:12px 16px}
+html.narrow .d-cat[aria-current="true"]{border-bottom-color:var(--red)}
+html.narrow .d-view{display:none}
+html.narrow .d-list{border-right:0}
 .d-card{background:#fffaf0;border-radius:18px;padding:22px 22px 0}
 .d-cols{column-gap:46px}
 .d-sec{break-inside:avoid;margin:0 0 26px}
@@ -363,11 +396,41 @@ html.passante .banner h1,html.passante .dayline,html.passante .dayline b,html.pa
 .cols.com-fundo{border-radius:18px;padding:18px 10px}
 
 /* Bloqueio: enquanto não houver login, só o ecrã de login é visível */
-html.bloq body>*:not(#login){visibility:hidden!important}
+html.bloq body>*:not(#login):not(#kioPin){visibility:hidden!important}
 html.bloq body{opacity:1!important;background:#f4f1ec}
 html.bloq.carregar body{opacity:1!important}
 
 .lg-card .lg-logo{width:84px;height:84px;display:block;margin:0 auto;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+
+/* Bloqueio de saída */
+#kioPin{position:fixed;inset:0;z-index:9800;display:grid;place-items:center;background:rgba(20,18,16,.92);font-family:var(--font-sans)}
+#kioPin[hidden]{display:none!important}
+.kio-card{width:min(340px,92vw);background:#fff;border-radius:22px;padding:24px 22px;text-align:center;color:#1c1b1a}
+.kio-card h2{margin:0 0 8px;font-family:var(--font-serif);font-weight:500;font-size:1.6rem;text-transform:uppercase;letter-spacing:.04em}
+#kioDots{font-size:1.6rem;letter-spacing:.35em;min-height:2.2rem;color:var(--red)}
+#kioErr{min-height:1.3em;margin:4px 0 8px;color:#b3261e;font-size:.92rem}
+.kio-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kio-pad button{appearance:none;border:1.5px solid #d9d1c6;background:#faf7f2;border-radius:14px;min-height:62px;font:inherit;font-size:1.5rem;color:#1c1b1a;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kio-pad button:active{background:#eee6da}
+.kio-pad button.ok{background:var(--red);border-color:var(--red);color:#fff;font-size:1.1rem}
+.kio-x{margin-top:12px;appearance:none;border:0;background:none;color:#6b655e;font:inherit;padding:10px;cursor:pointer}
+html.kiosk body:not(#studio){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+html.kiosk input,html.kiosk textarea{-webkit-user-select:text;user-select:text}
+
+/* Bateria */
+#bat{position:fixed;z-index:110;display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.18);color:#fff;font:500 .72rem/1 var(--font-sans);opacity:.45;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.4);
+  margin:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+#bat[hidden]{display:none!important}
+#bat[data-pos="br"]{right:0;bottom:0}
+#bat[data-pos="bl"]{left:0;bottom:0}
+#bat[data-pos="tr"]{right:0;top:0}
+#bat[data-pos="tl"]{left:0;top:0}
+#bat .bi{position:relative;width:20px;height:10px;border:1.5px solid currentColor;border-radius:3px}
+#bat .bi::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:currentColor;border-radius:0 1px 1px 0}
+#bat .bi i{position:absolute;left:1px;top:1px;bottom:1px;width:calc((100% - 2px)*var(--fill,1));background:currentColor;border-radius:1px}
+#bat em{display:none;font-style:normal;font-size:.7rem}
+#bat.carga em{display:inline}
+#bat.baixa{opacity:.85;color:#ffb4a8}
 
 </style>
 </head>
@@ -395,7 +458,7 @@ html.bloq.carregar body{opacity:1!important}
   <section class="exps" id="exps" hidden></section>
   <div class="bar" id="bar"></div>
   <p class="foot" id="foot"></p>
-  <p class="made">Versão 2.3.2 · Made by GE</p>
+  <p class="made">Versão 2.6.2 · Made by GE</p>
 </div>
 
 <div class="drinks" id="drinks" role="dialog" aria-modal="true" hidden>
@@ -406,7 +469,7 @@ html.bloq.carregar body{opacity:1!important}
       <div></div>
     </div>
     <div class="d-tabs" id="dTabs" role="tablist"></div>
-    <div class="d-card"><div class="d-cols" id="dPanel"></div></div>
+    <div class="d-main"><nav class="d-rail" id="dRail" aria-label="Secções"></nav><div class="d-list" id="dList"></div><aside class="d-view" id="dView" aria-live="polite"></aside></div>
     <p class="d-foot" id="dFoot"></p>
   </div>
 </div>
@@ -767,7 +830,7 @@ saver.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){
 const BEBIDAS = [{"t": "Para começar", "sections": [{"t": "Águas & Refrigerantes", "items": [{"n": "Água sem gás", "s": "", "p": [["25cl", "1,50"], ["1L", "4"]], "d": ""}, {"n": "Água com gás", "s": "", "p": [["25cl", "1,50"], ["1L", "4"]], "d": ""}, {"n": "Água Tónica", "s": "20cl", "p": [["", "4"]], "d": ""}, {"n": "Ginger Ale", "s": "20cl", "p": [["", "4"]], "d": ""}, {"n": "Coca-Cola, Coca-Cola Zero, Sprite, Fanta, Fuze Tea", "s": "33cl", "p": [["", "4,50"]], "d": ""}, {"n": "Sumo de Laranja Natural", "s": "", "p": [["", "6"]], "d": ""}]}, {"t": "Cervejas & Sidras", "items": [{"n": "Imperial", "s": "20cl", "p": [["", "3,50"]], "d": ""}, {"n": "Caneca", "s": "50cl", "p": [["", "6"]], "d": ""}, {"n": "Cerveja sem álcool", "s": "33cl", "p": [["", "3,50"]], "d": ""}, {"n": "Cerveja Garrafa | Sagres", "s": "33cl", "p": [["", "4"]], "d": ""}, {"n": "Cidra Garrafa | Bandida do Pomar", "s": "33cl", "p": [["", "5"]], "d": ""}, {"n": "Kopparberg", "s": "50cl", "p": [["", "7"]], "d": ""}, {"n": "Magners", "s": "52cl", "p": [["", "7"]], "d": ""}]}, {"t": "Os Clássicos", "items": [{"n": "Porto Branco | Branco Seco | Tawny | Ruby", "s": "", "p": [["", "6,50"]], "d": ""}, {"n": "Porto 10 anos", "s": "", "p": [["", "8"]], "d": ""}, {"n": "Porto 20 anos", "s": "", "p": [["", "10"]], "d": ""}, {"n": "Porto LBV", "s": "", "p": [["", "12"]], "d": ""}, {"n": "Ricard", "s": "", "p": [["", "6"]], "d": ""}, {"n": "Pernod", "s": "", "p": [["", "6"]], "d": ""}, {"n": "Martini Extra Dry | Bianco | Rosso", "s": "", "p": [["", "6,50"]], "d": ""}, {"n": "PIMM'S Nº1", "s": "", "p": [["", "7,50"]], "d": ""}, {"n": "Campari", "s": "", "p": [["", "8"]], "d": ""}]}, {"t": "Sangrias", "sz": "1,5L", "items": [{"n": "Branca | Tinta | Rosé", "s": "", "p": [["", "19"]], "d": ""}, {"n": "Espumante", "s": "", "p": [["", "20"]], "d": ""}]}]}, {"t": "Espirituosas", "sections": [{"t": "Gin Tónico", "items": [{"n": "Gordon's", "s": "", "p": [["", "9"]], "d": ""}, {"n": "Sul", "s": "", "p": [["", "13"]], "d": ""}, {"n": "Gordon's Pink", "s": "", "p": [["", "10"]], "d": ""}, {"n": "Mare", "s": "", "p": [["", "13"]], "d": ""}, {"n": "Tanqueray Ten", "s": "", "p": [["", "11"]], "d": ""}, {"n": "Bulldog", "s": "", "p": [["", "12"]], "d": ""}, {"n": "Bombay Sapphire", "s": "", "p": [["", "11"]], "d": ""}, {"n": "Hendrick's", "s": "", "p": [["", "13,50"]], "d": ""}, {"n": "G'Vine", "s": "", "p": [["", "14"]], "d": ""}, {"n": "Martin Miller's", "s": "", "p": [["", "12"]], "d": ""}]}, {"t": "Vodka", "items": [{"n": "Smirnoff", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Absolut", "s": "", "p": [["", "9"]], "d": ""}, {"n": "Grey Goose", "s": "", "p": [["", "14"]], "d": ""}]}, {"t": "Whisky", "items": [{"n": "Famous Grouse", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "J&B", "s": "", "p": [["", "9"]], "d": ""}, {"n": "J&B 15 anos", "s": "", "p": [["", "12"]], "d": ""}, {"n": "Jameson", "s": "", "p": [["", "9,50"]], "d": ""}, {"n": "Jack Daniel's", "s": "", "p": [["", "10,50"]], "d": ""}, {"n": "Bushmills", "s": "", "p": [["", "9,50"]], "d": ""}, {"n": "Glenfiddich 12 anos", "s": "", "p": [["", "12,50"]], "d": ""}]}, {"t": "Aguardente", "items": [{"n": "Macieira", "s": "", "p": [["", "7"]], "d": ""}, {"n": "Medronho", "s": "", "p": [["", "7,50"]], "d": ""}, {"n": "CRF", "s": "", "p": [["", "8"]], "d": ""}, {"n": "Antiqua", "s": "", "p": [["", "9"]], "d": ""}]}, {"t": "Licores", "items": [{"n": "Amarguinha", "s": "", "p": [["", "7"]], "d": ""}, {"n": "Licor Beirão", "s": "", "p": [["", "7"]], "d": ""}, {"n": "Tia Maria", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Amaretto", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Baileys", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Cointreau", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Malibu", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Drambuie", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Frangelico", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Grand Marnier", "s": "", "p": [["", "8,50"]], "d": ""}]}, {"t": "Rum", "items": [{"n": "Bacardi Carta Blanca", "s": "", "p": [["", "8,50"]], "d": ""}, {"n": "Captain Morgan Dark Rum", "s": "", "p": [["", "10"]], "d": ""}, {"n": "Captain Morgan Spiced", "s": "", "p": [["", "10"]], "d": ""}, {"n": "Havana Club 3 anos", "s": "", "p": [["", "10"]], "d": ""}, {"n": "Havana Club 7 anos", "s": "", "p": [["", "12"]], "d": ""}, {"n": "Havana Club Especial", "s": "", "p": [["", "11"]], "d": ""}]}, {"t": "Cognac", "items": [{"n": "Rémy Martin", "s": "", "p": [["", "12"]], "d": ""}, {"n": "Hennessy Very Special", "s": "", "p": [["", "12,50"]], "d": ""}]}, {"t": "Tequila", "items": [{"n": "Sierra", "s": "", "p": [["", "8"]], "d": ""}]}]}, {"t": "Cocktails", "sections": [{"t": "Cocktails", "pr": "9,50", "items": [{"n": "Tequila Sunrise", "s": "", "p": [], "d": "Tequila, triple sec, sumo de laranja, grenadine"}, {"n": "Mai Tai", "s": "", "p": [], "d": "Rum branco, rum escuro, xarope de orgeat, sumo de lima, xarope de açúcar"}, {"n": "Margarita", "s": "", "p": [], "d": "Tequila, Cointreau, sumo de limão, xarope de açúcar"}, {"n": "Cosmopolitan", "s": "", "p": [], "d": "Sumo de lima, vodka, xarope de arando"}, {"n": "Caipirinha", "s": "", "p": [], "d": "Cachaça, lima, açúcar"}, {"n": "Expresso Martini", "s": "", "p": [], "d": "Xarope de açúcar, vodka, café, xarope de baunilha, Tia Maria"}, {"n": "Dry Martini", "s": "", "p": [], "d": "Gin, vermute seco, azeitona verde"}, {"n": "Black Russian", "s": "", "p": [], "d": "Vodka, licor de café"}, {"n": "Piña Colada", "s": "", "p": [], "d": "Rum, batida de coco, sumo de ananás"}, {"n": "Sex on the Beach", "s": "", "p": [], "d": "Vodka, licor de pêssego, sumo de laranja, grenadine"}, {"n": "Aperol Spritz", "s": "", "p": [], "d": "Prosecco, Aperol, água com gás"}, {"n": "Long Island Ice Tea", "s": "", "p": [], "d": "Vodka, gin, rum, tequila, triple sec, sumo de limão, cola"}, {"n": "Limoncello Spritz", "s": "", "p": [], "d": "Limoncello, prosecco, água com gás, sumo de limão"}, {"n": "Mojito", "s": "", "p": [], "d": "Rum, lima, açúcar, hortelã, água com gás"}, {"n": "French Mojito", "s": "", "p": [], "d": "Rum branco, puré de framboesas, espumante"}, {"n": "Negroni", "s": "", "p": [], "d": "Gin, Campari, vermute"}, {"n": "Pornstar Martini", "s": "", "p": [], "d": "Vodka, puré de maracujá, sumo de limão, licor de maracujá, shot de espumante (servido à parte)"}]}, {"t": "Cocktails sem álcool", "pr": "7,50", "items": [{"n": "Virgin Piña Colada", "s": "", "p": [], "d": "Sumo de ananás, puré de coco"}, {"n": "Virgin Mojito", "s": "", "p": [], "d": "Sumo de limão, xarope de açúcar, ginger ale, hortelã"}, {"n": "Virgin Mimosa", "s": "", "p": [], "d": "Sumo de laranja, sumo de maçã, cranberry e cidra de maçã"}]}]}];
 const TRB = {"Cervejas & Clássicos": {"en": "Beers & Classics", "es": "Cervezas & Clásicos", "fr": "Bières & Classiques", "de": "Biere & Klassiker", "it": "Birre & Classici"}, "Cervejas & Sidras": {"en": "Beers & Ciders", "es": "Cervezas & Sidras", "fr": "Bières & Cidres", "de": "Biere & Apfelweine", "it": "Birre & Sidri"}, "Imperial": {"en": "Draft beer", "es": "Cerveza de barril", "fr": "Bière pression", "de": "Fassbier", "it": "Birra alla spina"}, "Caneca": {"en": "Pint", "es": "Pinta", "fr": "Pinte", "de": "Pint", "it": "Pinta"}, "Cerveja sem álcool": {"en": "Alcohol-free beer", "es": "Cerveza sin alcohol", "fr": "Bière sans alcool", "de": "Alkoholfreies Bier", "it": "Birra analcolica"}, "Cerveja Garrafa | Sagres": {"en": "Bottled beer | Sagres", "es": "Cerveza de botella | Sagres", "fr": "Bière en bouteille | Sagres", "de": "Flaschenbier | Sagres", "it": "Birra in bottiglia | Sagres"}, "Cerveja Importada | Heineken": {"en": "Imported beer | Heineken", "es": "Cerveza importada | Heineken", "fr": "Bière importée | Heineken", "de": "Importiertes Bier | Heineken", "it": "Birra importata | Heineken"}, "Cidra Garrafa | Bandida do Pomar": {"en": "Bottled cider | Bandida do Pomar", "es": "Sidra de botella | Bandida do Pomar", "fr": "Cidre en bouteille | Bandida do Pomar", "de": "Flaschenapfelwein | Bandida do Pomar", "it": "Sidro in bottiglia | Bandida do Pomar"}, "Refrigerantes & Águas": {"en": "Soft drinks & Waters", "es": "Refrescos & Aguas", "fr": "Sodas & Eaux", "de": "Erfrischungsgetränke & Wasser", "it": "Bibite & Acque"}, "Água Tónica": {"en": "Tonic water", "es": "Agua tónica", "fr": "Eau tonique", "de": "Tonic Water", "it": "Acqua tonica"}, "Sumo de Laranja Natural": {"en": "Fresh orange juice", "es": "Zumo de naranja natural", "fr": "Jus d'orange frais", "de": "Frisch gepresster Orangensaft", "it": "Succo d'arancia naturale"}, "Água sem gás": {"en": "Still water", "es": "Agua sin gas", "fr": "Eau plate", "de": "Stilles Wasser", "it": "Acqua naturale"}, "Água com gás": {"en": "Sparkling water", "es": "Agua con gas", "fr": "Eau gazeuse", "de": "Sprudelwasser", "it": "Acqua frizzante"}, "Os Clássicos": {"en": "The Classics", "es": "Los clásicos", "fr": "Les classiques", "de": "Die Klassiker", "it": "I classici"}, "Porto Branco | Branco Seco | Tawny | Ruby": {"en": "White Port | Dry White | Tawny | Ruby", "es": "Oporto Blanco | Blanco Seco | Tawny | Ruby", "fr": "Porto Blanc | Blanc Sec | Tawny | Ruby", "de": "Weißer Port | Trockener Weißer | Tawny | Ruby", "it": "Porto Bianco | Bianco Secco | Tawny | Ruby"}, "Porto 10 anos": {"en": "Port 10 years", "es": "Oporto 10 años", "fr": "Porto 10 ans", "de": "Port 10 Jahre", "it": "Porto 10 anni"}, "Porto 20 anos": {"en": "Port 20 years", "es": "Oporto 20 años", "fr": "Porto 20 ans", "de": "Port 20 Jahre", "it": "Porto 20 anni"}, "Sangrias": {"en": "Sangrias", "es": "Sangrías", "fr": "Sangrias", "de": "Sangrias", "it": "Sangrie"}, "Branca | Tinta | Rosé": {"en": "White | Red | Rosé", "es": "Blanca | Tinta | Rosé", "fr": "Blanche | Rouge | Rosé", "de": "Weiß | Rot | Rosé", "it": "Bianca | Rossa | Rosé"}, "Espumante": {"en": "Sparkling wine", "es": "Espumoso", "fr": "Vin mousseux", "de": "Schaumwein", "it": "Spumante"}, "Gin & Destilados": {"en": "Gin & Spirits", "es": "Gin & Destilados", "fr": "Gin & Spiritueux", "de": "Gin & Spirituosen", "it": "Gin & Distillati"}, "Gin Tónico": {"en": "Gin & Tonic", "es": "Gin Tonic", "fr": "Gin Tonic", "de": "Gin Tonic", "it": "Gin Tonic"}, "Vodka": {"en": "Vodka", "es": "Vodka", "fr": "Vodka", "de": "Wodka", "it": "Vodka"}, "Whisky": {"en": "Whisky", "es": "Whisky", "fr": "Whisky", "de": "Whisky", "it": "Whisky"}, "J&B 15 anos": {"en": "J&B 15 years", "es": "J&B 15 años", "fr": "J&B 15 ans", "de": "J&B 15 Jahre", "it": "J&B 15 anni"}, "Glenfiddich 12 anos": {"en": "Glenfiddich 12 years", "es": "Glenfiddich 12 años", "fr": "Glenfiddich 12 ans", "de": "Glenfiddich 12 Jahre", "it": "Glenfiddich 12 anni"}, "Aguardente": {"en": "Aguardente (Portuguese brandy)", "es": "Aguardente (aguardiente portugués)", "fr": "Aguardente (eau-de-vie portugaise)", "de": "Aguardente (portugiesischer Branntwein)", "it": "Aguardente (acquavite portoghese)"}, "Licores": {"en": "Liqueurs", "es": "Licores", "fr": "Liqueurs", "de": "Liköre", "it": "Liquori"}, "Rum": {"en": "Rum", "es": "Ron", "fr": "Rhum", "de": "Rum", "it": "Rum"}, "Havana Club 3 anos": {"en": "Havana Club 3 years", "es": "Havana Club 3 años", "fr": "Havana Club 3 ans", "de": "Havana Club 3 Jahre", "it": "Havana Club 3 anni"}, "Havana Club 7 anos": {"en": "Havana Club 7 years", "es": "Havana Club 7 años", "fr": "Havana Club 7 ans", "de": "Havana Club 7 Jahre", "it": "Havana Club 7 anni"}, "Cognac": {"en": "Cognac", "es": "Cognac", "fr": "Cognac", "de": "Cognac", "it": "Cognac"}, "Tequila": {"en": "Tequila", "es": "Tequila", "fr": "Tequila", "de": "Tequila", "it": "Tequila"}, "Cocktails": {"en": "Cocktails", "es": "Cócteles", "fr": "Cocktails", "de": "Cocktails", "it": "Cocktail"}, "Tequila, triple sec, sumo de laranja, grenadine": {"en": "Tequila, triple sec, orange juice, grenadine", "es": "Tequila, triple sec, zumo de naranja, granadina", "fr": "Tequila, triple sec, jus d'orange, grenadine", "de": "Tequila, Triple Sec, Orangensaft, Grenadine", "it": "Tequila, triple sec, succo d'arancia, granatina"}, "Rum branco, rum escuro, xarope de orgeat, sumo de lima, xarope de açúcar": {"en": "White rum, dark rum, orgeat syrup, lime juice, sugar syrup", "es": "Ron blanco, ron oscuro, sirope de orgeat, zumo de lima, almíbar", "fr": "Rhum blanc, rhum brun, sirop d'orgeat, jus de citron vert, sirop de sucre", "de": "Weißer Rum, dunkler Rum, Orgeatsirup, Limettensaft, Zuckersirup", "it": "Rum bianco, rum scuro, sciroppo di orgeat, succo di lime, sciroppo di zucchero"}, "Tequila, Cointreau, sumo de limão, xarope de açúcar": {"en": "Tequila, Cointreau, lemon juice, sugar syrup", "es": "Tequila, Cointreau, zumo de limón, almíbar", "fr": "Tequila, Cointreau, jus de citron, sirop de sucre", "de": "Tequila, Cointreau, Zitronensaft, Zuckersirup", "it": "Tequila, Cointreau, succo di limone, sciroppo di zucchero"}, "Sumo de lima, vodka, xarope de arando": {"en": "Lime juice, vodka, cranberry syrup", "es": "Zumo de lima, vodka, sirope de arándano rojo", "fr": "Jus de citron vert, vodka, sirop de canneberge", "de": "Limettensaft, Wodka, Cranberrysirup", "it": "Succo di lime, vodka, sciroppo di mirtillo rosso"}, "Cachaça, lima, açúcar": {"en": "Cachaça, lime, sugar", "es": "Cachaça, lima, azúcar", "fr": "Cachaça, citron vert, sucre", "de": "Cachaça, Limette, Zucker", "it": "Cachaça, lime, zucchero"}, "Xarope de açúcar, vodka, café, xarope de baunilha, Tia Maria": {"en": "Sugar syrup, vodka, coffee, vanilla syrup, Tia Maria", "es": "Almíbar, vodka, café, sirope de vainilla, Tia Maria", "fr": "Sirop de sucre, vodka, café, sirop de vanille, Tia Maria", "de": "Zuckersirup, Wodka, Kaffee, Vanillesirup, Tia Maria", "it": "Sciroppo di zucchero, vodka, caffè, sciroppo di vaniglia, Tia Maria"}, "Gin, vermute seco, azeitona verde": {"en": "Gin, dry vermouth, green olive", "es": "Gin, vermut seco, aceituna verde", "fr": "Gin, vermouth sec, olive verte", "de": "Gin, trockener Wermut, grüne Olive", "it": "Gin, vermut secco, oliva verde"}, "Vodka, licor de café": {"en": "Vodka, coffee liqueur", "es": "Vodka, licor de café", "fr": "Vodka, liqueur de café", "de": "Wodka, Kaffeelikör", "it": "Vodka, liquore al caffè"}, "Rum, batida de coco, sumo de ananás": {"en": "Rum, coconut liqueur, pineapple juice", "es": "Ron, licor de coco, zumo de piña", "fr": "Rhum, liqueur de coco, jus d'ananas", "de": "Rum, Kokoslikör, Ananassaft", "it": "Rum, liquore al cocco, succo d'ananas"}, "Vodka, licor de pêssego, sumo de laranja, grenadine": {"en": "Vodka, peach liqueur, orange juice, grenadine", "es": "Vodka, licor de melocotón, zumo de naranja, granadina", "fr": "Vodka, liqueur de pêche, jus d'orange, grenadine", "de": "Wodka, Pfirsichlikör, Orangensaft, Grenadine", "it": "Vodka, liquore alla pesca, succo d'arancia, granatina"}, "Prosecco, Aperol, água com gás": {"en": "Prosecco, Aperol, soda water", "es": "Prosecco, Aperol, agua con gas", "fr": "Prosecco, Aperol, eau gazeuse", "de": "Prosecco, Aperol, Sprudelwasser", "it": "Prosecco, Aperol, acqua frizzante"}, "Vodka, gin, rum, tequila, triple sec, sumo de limão, cola": {"en": "Vodka, gin, rum, tequila, triple sec, lemon juice, cola", "es": "Vodka, gin, ron, tequila, triple sec, zumo de limón, cola", "fr": "Vodka, gin, rhum, tequila, triple sec, jus de citron, cola", "de": "Wodka, Gin, Rum, Tequila, Triple Sec, Zitronensaft, Cola", "it": "Vodka, gin, rum, tequila, triple sec, succo di limone, cola"}, "Limoncello, prosecco, água com gás, sumo de limão": {"en": "Limoncello, prosecco, soda water, lemon juice", "es": "Limoncello, prosecco, agua con gas, zumo de limón", "fr": "Limoncello, prosecco, eau gazeuse, jus de citron", "de": "Limoncello, Prosecco, Sprudelwasser, Zitronensaft", "it": "Limoncello, prosecco, acqua frizzante, succo di limone"}, "Rum, lima, açúcar, hortelã, água com gás": {"en": "Rum, lime, sugar, mint, soda water", "es": "Ron, lima, azúcar, menta, agua con gas", "fr": "Rhum, citron vert, sucre, menthe, eau gazeuse", "de": "Rum, Limette, Zucker, Minze, Sprudelwasser", "it": "Rum, lime, zucchero, menta, acqua frizzante"}, "Rum branco, puré de framboesas, espumante": {"en": "White rum, raspberry purée, sparkling wine", "es": "Ron blanco, puré de frambuesas, espumoso", "fr": "Rhum blanc, purée de framboises, vin mousseux", "de": "Weißer Rum, Himbeerpüree, Schaumwein", "it": "Rum bianco, purè di lamponi, spumante"}, "Gin, Campari, vermute": {"en": "Gin, Campari, vermouth", "es": "Gin, Campari, vermut", "fr": "Gin, Campari, vermouth", "de": "Gin, Campari, Wermut", "it": "Gin, Campari, vermut"}, "Vodka, puré de maracujá, sumo de limão, licor de maracujá, shot de espumante (servido à parte)": {"en": "Vodka, passion fruit purée, lemon juice, passion fruit liqueur, sparkling wine shot (served separately)", "es": "Vodka, puré de maracuyá, zumo de limón, licor de maracuyá, shot de espumoso (servido aparte)", "fr": "Vodka, purée de fruit de la passion, jus de citron, liqueur de fruit de la passion, shot de vin mousseux (servi à part)", "de": "Wodka, Maracujapüree, Zitronensaft, Maracujalikör, Schaumwein-Shot (separat serviert)", "it": "Vodka, purè di frutto della passione, succo di limone, liquore al frutto della passione, shot di spumante (servito a parte)"}, "Cocktails sem álcool": {"en": "Mocktails (alcohol-free)", "es": "Cócteles sin alcohol", "fr": "Cocktails sans alcool", "de": "Alkoholfreie Cocktails", "it": "Cocktail analcolici"}, "Sumo de ananás, puré de coco": {"en": "Pineapple juice, coconut purée", "es": "Zumo de piña, puré de coco", "fr": "Jus d'ananas, purée de coco", "de": "Ananassaft, Kokospüree", "it": "Succo d'ananas, purè di cocco"}, "Sumo de limão, xarope de açúcar, ginger ale, hortelã": {"en": "Lemon juice, sugar syrup, ginger ale, mint", "es": "Zumo de limón, almíbar, ginger ale, menta", "fr": "Jus de citron, sirop de sucre, ginger ale, menthe", "de": "Zitronensaft, Zuckersirup, Ginger Ale, Minze", "it": "Succo di limone, sciroppo di zucchero, ginger ale, menta"}, "Sumo de laranja, sumo de maçã, cranberry e cidra de maçã": {"en": "Orange juice, apple juice, cranberry and apple cider", "es": "Zumo de naranja, zumo de manzana, cranberry y sidra de manzana", "fr": "Jus d'orange, jus de pomme, cranberry et cidre de pomme", "de": "Orangensaft, Apfelsaft, Cranberry und Apfelcider", "it": "Succo d'arancia, succo di mela, cranberry e sidro di mele"}, "Bebidas": {"en": "Drinks", "es": "Bebidas", "fr": "Boissons", "de": "Getränke", "it": "Bevande"}, "Voltar ao menu do jantar": {"en": "Back to the dinner menu", "es": "Volver al menú de la cena", "fr": "Retour au menu du dîner", "de": "Zurück zur Abendkarte", "it": "Torna al menu della cena"}, "Preços com IVA incluído à taxa legal em vigor. Este estabelecimento possui informação sobre alergénicos. Nenhum prato, produto alimentar ou bebida, incluindo o couvert, pode ser cobrado se não for solicitado pelo cliente ou por este inutilizado. Gratificação opcional de 5% será adicionada à sua conta.": {"en": "VAT included. This establishment has allergens information. No course, food or drink, including couvert, may be charged if not requested by the customer or if unutilized. Optional 5% tip will be added to your bill.", "es": "Precios con IVA incluido a la tasa legal vigente. Este establecimiento dispone de información sobre alérgenos. Ningún plato, producto alimenticio o bebida, incluido el cubierto, podrá ser cobrado si no ha sido solicitado por el cliente o si este lo ha dejado sin utilizar. Se añadirá a su cuenta una propina opcional del 5 %.", "fr": "Prix TVA incluse au taux légal en vigueur. Cet établissement dispose d'informations sur les allergènes. Aucun plat, produit alimentaire ou boisson, y compris le couvert, ne peut être facturé s'il n'a pas été demandé par le client ou s'il a été refusé par celui-ci. Un pourboire facultatif de 5 % sera ajouté à votre addition.", "de": "Preise inklusive Mehrwertsteuer zum gesetzlich geltenden Satz. Dieses Lokal hält Informationen zu Allergenen bereit. Kein Gericht, Lebensmittel oder Getränk, einschließlich des Couverts, darf berechnet werden, wenn es vom Gast nicht bestellt oder von diesem unberührt zurückgegeben wurde. Ein freiwilliges Trinkgeld von 5 % wird Ihrer Rechnung hinzugefügt.", "it": "Prezzi comprensivi di IVA all'aliquota di legge in vigore. Questo locale dispone di informazioni sugli allergeni. Nessun piatto, prodotto alimentare o bevanda, compreso il coperto, può essere addebitato se non è stato richiesto dal cliente o se da questi non è stato utilizzato. Una mancia facoltativa del 5% sarà aggiunta al conto."}, "Águas & Refrigerantes": {"en": "Waters & Soft drinks", "es": "Aguas & Refrescos", "fr": "Eaux & Sodas", "de": "Wasser & Erfrischungsgetränke", "it": "Acque & Bibite"}, "Para começar": {"en": "To start", "es": "Para empezar", "fr": "Pour commencer", "de": "Zum Start", "it": "Per iniziare"}, "Espirituosas": {"en": "Spirits", "es": "Espirituosas", "fr": "Spiritueux", "de": "Spirituosen", "it": "Superalcolici"}};
 const tb = s => lingua === "pt" ? s : ((TRB[s] || {})[lingua] || s);
-let tabB = 0;
+let tabB = 0, secB = 0, itemB = 0;
 const precoB = v => { const [a,b] = v.split(","); return esc(a) + (b ? "<sup>"+esc(b)+"</sup>" : "") + "€"; };
 function renderBebidas(){
   $("dTitle").textContent = tb("Bebidas");
@@ -776,18 +839,26 @@ function renderBebidas(){
   $("drinks").setAttribute("aria-label", tb("Bebidas"));
   $("dFoot").textContent = tb("Preços com IVA incluído à taxa legal em vigor. Este estabelecimento possui informação sobre alergénicos. Nenhum prato, produto alimentar ou bebida, incluindo o couvert, pode ser cobrado se não for solicitado pelo cliente ou por este inutilizado. Gratificação opcional de 5% será adicionada à sua conta.");
   $("dTabs").innerHTML = BEBIDAS.map((t,i) => `<button class="d-tab" role="tab" data-t="${i}" aria-selected="${i===tabB}">${esc(tb(t.t))}</button>`).join("");
-  $("dPanel").innerHTML = BEBIDAS[tabB].sections.map(sec => {
-    const head = `<h3><span>${esc(tb(sec.t))}</span>${sec.sz?`<small>${esc(sec.sz)}</small>`:""}${sec.pr?`<span class="dots"></span><span class="p">${precoB(sec.pr)}</span>`:""}</h3>`;
-    const rows = sec.items.map(i => i.d
-      ? `<div class="d-cock"><p class="n">${esc(i.n)}</p><p class="d-desc">${esc(tb(i.d))}</p></div>`
-      : `<div class="d-row"><span class="n">${esc(tb(i.n))}${i.s?`<small>${esc(i.s)}</small>`:""}</span><span class="dots"></span>${i.p.map(([l,v]) => `<span class="p">${l?`<small>${esc(l)}</small>`:""}${precoB(v)}</span>`).join("")}</div>`).join("");
-    return `<section class="d-sec">${head}${rows}</section>`;
-  }).join("");
+  const T = BEBIDAS[tabB]; if(secB >= T.sections.length) secB = 0;
+  $("dRail").innerHTML = T.sections.map((sec,i) => `<button type="button" class="d-cat" data-s="${i}" aria-current="${i===secB}">${esc(tb(sec.t))}</button>`).join("");
+  const S = T.sections[secB]; if(!S){ $("dList").innerHTML = ""; $("dView").innerHTML = ""; return; }
+  if(itemB >= S.items.length) itemB = 0;
+  const cab = (S.sz || S.pr) ? `<div class="d-sechead"><span>${esc(tb(S.t))}${S.sz?` <small>${esc(S.sz)}</small>`:""}</span>${S.pr?`<b>${precoB(S.pr)}</b>`:""}</div>` : `<div class="d-sechead"><span>${esc(tb(S.t))}</span></div>`;
+  $("dList").innerHTML = cab + S.items.map((i,k) => `<button type="button" class="d-item" data-i="${k}" aria-pressed="${k===itemB}">`
+      + (i.img ? `<img class="d-th" alt="" src="${i.img}">` : "")
+      + `<span class="n">${esc(tb(i.n))}${i.s?`<small>${esc(i.s)}</small>`:""}</span>`
+      + (i.p && i.p.some(x=>x[1]) ? `<span class="ps">${i.p.filter(x=>x[1]).map(([l,v]) => `<span class="p">${l?`<small>${esc(l)}</small>`:""}${precoB(v)}</span>`).join("")}</span>` : "")
+      + `</button>`).join("");
+  const it = S.items[itemB];
+  $("dView").innerHTML = !it ? "" : `<div class="d-pic${it.img?"":" vazio"}">${it.img ? `<img alt="" src="${it.img}">` : `<img class="d-wm" alt="" src="${document.querySelector(".banner img.logo").getAttribute("src")}">`}</div>`
+      + `<div class="d-info"><h3>${esc(tb(it.n))}</h3>${it.s?`<p class="d-sub">${esc(it.s)}</p>`:""}${it.d&&it.d.trim()?`<p class="d-desc">${esc(tb(it.d))}</p>`:""}`
+      + (it.p && it.p.some(x=>x[1]) ? `<div class="d-precos">${it.p.filter(x=>x[1]).map(([l,v]) => `<span>${l?`<small>${esc(l)}</small>`:""}${precoB(v)}</span>`).join("")}</div>` : (S.pr?`<div class="d-precos"><span>${S.sz?`<small>${esc(S.sz)}</small>`:""}${precoB(S.pr)}</span></div>`:""))
+      + `</div>`;
 }
 /* Em testes: as bebidas só abrem com 5 toques seguidos no ícone (2,5 s entre toques) */
 let bebLib = false, tB = 0, tBt = 0;
 $("drinksBtn").classList.add("locked"); $("drinksBtn").setAttribute("aria-disabled","true");
-function abrirBebidas(){ tabB = 0; renderBebidas(); $("drinks").hidden = false; $("drinks").scrollTop = 0; $("dBack").focus(); }
+function abrirBebidas(){ tabB = 0; secB = 0; itemB = 0; renderBebidas(); $("drinks").hidden = false; $("drinks").scrollTop = 0; $("dBack").focus(); }
 $("drinksBtn").addEventListener("click", () => {
   if(bebLib){ abrirBebidas(); return; }
   const agora = Date.now();
@@ -796,7 +867,9 @@ $("drinksBtn").addEventListener("click", () => {
 });
 function relock(){ bebLib = false; tB = 0; $("drinksBtn").classList.add("locked"); $("drinksBtn").setAttribute("aria-disabled","true"); }
 $("dBack").addEventListener("click", () => { $("drinks").hidden = true; $("drinksBtn").focus(); });
-$("dTabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if(!b) return; tabB = +b.dataset.t; renderBebidas(); $("drinks").scrollTop = 0; });
+$("dTabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if(!b) return; tabB = +b.dataset.t; secB = 0; itemB = 0; renderBebidas(); $("drinks").scrollTop = 0; });
+$("dRail").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if(!b) return; secB = +b.dataset.s; itemB = 0; renderBebidas(); });
+$("dList").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if(!b) return; itemB = +b.dataset.i; renderBebidas(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("drinks").hidden){ $("drinks").hidden = true; } });
 
 /* Rodar o ecrã: bloqueia a orientação (app instalada em Android) ou roda a página por CSS */
@@ -875,7 +948,7 @@ const Store = {
 };
 
 /* ---------- Estado visual ---------- */
-const V0 = {cor:"#bf3f2d", logo:null, saver:[], fundo:null, fundoOp:88, cBan:"", imgBan:null, cBar:"", imgBar:null, fTit:"", fTitP:"", fTxt:"", fontes:[]};
+const V0 = {cor:"#bf3f2d", logo:null, saver:[], fundo:null, fundoOp:88, bat:true, batPos:"br", cBan:"", imgBan:null, cBar:"", imgBar:null, fTit:"", fTitP:"", fTxt:"", fontes:[]};
 let V = JSON.parse(JSON.stringify(V0));
 const ORIG = {};   /* valores de origem (logótipo) */
 let tShow = null, iShow = 0;
@@ -893,6 +966,7 @@ function aplicarVisual(){
   const fb = faixa(V.cBan,V.imgBan), fr = faixa(V.cBar,V.imgBar);
   fb ? R.setProperty("--ban-bg",fb) : R.removeProperty("--ban-bg");
   fr ? R.setProperty("--bar-bg",fr) : R.removeProperty("--bar-bg");
+  batAplicar();
   const mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.content = cor;
 
   /* logótipo */
@@ -1035,6 +1109,20 @@ function montar(){
   </form>`;
   document.body.appendChild(l);
 
+  const bt = document.createElement("div");
+  bt.id = "bat"; bt.hidden = true; bt.setAttribute("aria-hidden","true");
+  bt.innerHTML = '<span class="bi"><i></i></span><b></b><em>⚡</em>';
+  document.body.appendChild(bt);
+
+  const kp = document.createElement("div");
+  kp.id = "kioPin"; kp.hidden = true;
+  kp.innerHTML = `<div class="kio-card"><h2>Código para sair</h2><div id="kioDots" aria-live="polite"></div><p id="kioErr" role="alert"></p>
+    <div class="kio-pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join("")}<button type="button" data-k="x" aria-label="Apagar">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="ok" class="ok">OK</button></div>
+    <button type="button" class="kio-x" id="kioX">Cancelar</button></div>`;
+  document.body.appendChild(kp);
+  kp.addEventListener("click",e=>{ const b = e.target.closest("[data-k]"); if(b) kioTecla(b.dataset.k); });
+  $("kioX").addEventListener("click",()=>{ kp.hidden = true; kioAcao = null; kioBuf = ""; });
+
   const s = document.createElement("div");
   s.id = "studio"; s.className = "st-ov"; s.hidden = true;
   s.innerHTML = `<div class="st-top"><h2>Definições</h2><span class="saved" id="stSaved" aria-live="polite">Guardado ✓</span>
@@ -1171,11 +1259,12 @@ async function autoPreencher(get,set){
 
 /* Redimensionar imagens */
 const LIMITE_FAIXA = 250*1024;  /* tamanho máximo guardado de cada faixa (bytes) */
-async function lerFaixa(file){
+async function lerFaixa(file,limite,maxd){
+  limite = limite || LIMITE_FAIXA;
   if(file.size > 6*1024*1024){ aviso("Imagem demasiado grande (máx. 6 MB). Escolha uma mais pequena."); return null; }
-  for(const [max,q] of [[1400,.7],[1400,.5],[1000,.5],[800,.4],[600,.35]]){
+  for(const [max,q] of [[maxd||1400,.7],[maxd||1400,.5],[Math.min(1000,maxd||1000),.5],[800,.4],[600,.35]]){
     const d = await lerImagem(file,max,false,q);
-    if(d.length*0.75 <= LIMITE_FAIXA) return d;
+    if(d.length*0.75 <= limite) return d;
   }
   aviso("Não consegui reduzir a imagem o suficiente. Escolha outra mais simples."); return null;
 }
@@ -1244,6 +1333,9 @@ function secAparencia(){
     <div class="st-row"><label class="f" style="flex:0 0 auto"><span>Cor</span>${(()=>{const i=reg({get:()=>V.cor,set:v=>{V.cor=v;guardar(true)}});return `<input type="color" data-f="${i}" data-evt="input" value="${A(V.cor)}">`})()}</label>
     ${btn("Repor cor original",()=>{V.cor=V0.cor;guardar(true);return true;},"ghost sm")}</div></div>
 
+  <div class="st-card"><h3>Bateria do tablet</h3><p class="help">Mostra a percentagem da bateria, de forma muito discreta e meio transparente, num canto do ecrã. Só funciona no Chrome em Android (tablets); no computador e em alguns aparelhos não aparece.</p>
+    ${chk("Mostrar a bateria",()=>V.bat !== false,v=>{V.bat = v;guardar(true)})}
+    ${selecao("Canto",[["br","Baixo à direita"],["bl","Baixo à esquerda"],["tr","Cima à direita"],["tl","Cima à esquerda"]],()=>V.batPos||"br",v=>{V.batPos=v;guardar(true)})}</div>
   <div class="st-card"><h3>Faixa do título</h3><p class="help">Barra de cima, onde está o título e o logótipo. Mude a cor ou use uma imagem (fica ligeiramente escurecida para o texto ler-se bem). As imagens são reduzidas automaticamente para poupar espaço.</p>
     <div class="st-row"><label class="f" style="flex:0 0 auto"><span>Cor</span>${(()=>{const i=reg({get:()=>V.cBan||V.cor,set:v=>{V.cBan=v;V.imgBan=null;guardar(true)}});return `<input type="color" data-f="${i}" data-evt="input" value="${A(V.cBan||V.cor)}">`})()}</label>
     ${ficheiro(V.imgBan?"Trocar imagem":"Usar uma imagem","image/*",async fs=>{const d=await lerFaixa(fs[0]);if(d){V.imgBan=d;guardar(true);desenhar(true);}})}
@@ -1414,6 +1506,7 @@ function secBebidas(){
       const nomeK = {get:()=>it.n,set:v=>{it.n=v;}};
       const dK = {get:()=>it.d,set:v=>{it.d=v;}};
       return `<div class="item-ed">${campoTb("Nome",nomeK)}
+        <div class="st-row" style="margin-bottom:6px">${it.img?`<div class="thumb"><img alt="" src="${it.img}"></div>`:""}${ficheiro(it.img?"Trocar foto":"Foto da bebida","image/*",async fs=>{const d=await lerFaixa(fs[0],150*1024,900);if(d){it.img=d;guardar(false);desenhar(true);}})}${it.img?btn("Tirar foto",()=>{delete it.img;guardar(false);return true;},"ghost sm"):""}</div>
         ${fld("Detalhe pequeno (ex.: 20cl)",()=>it.s||"",v=>{it.s=v;guardar(false)},{wide:true})}
         ${it.d!==undefined && it.d!=="" ? campoTb("Descrição / ingredientes",dK,{area:true}) : btn("+ Descrição",()=>{it.d=" ";guardar(false);return true;},"ghost sm")}
         <h4>Preços</h4>${preco}${btn("+ Preço",()=>{(it.p=it.p||[]).push(["",""]);guardar(false);return true;},"ghost sm")}
@@ -1435,7 +1528,7 @@ function secBebidas(){
 /* 6. Acesso */
 let authAtual = null;
 function secSeguranca(){
-  let u = "", p1 = "", p2 = "";
+  let u = "", p1 = "", p2 = "", k1 = "", k2 = "";
   return `<div class="st-card"><h3>Utilizador e palavra-passe</h3><p class="help">Quem tiver estes dados pode alterar a app. A palavra-passe fica guardada neste tablet de forma cifrada. Escolha pelo menos 4 caracteres.</p>
     ${fld("Novo utilizador",()=>u,v=>{u=v.trim()},{evt:"input"})}
     <label class="f w"><span>Nova palavra-passe</span>${(()=>{const i=reg({get:()=>p1,set:v=>{p1=v}});return `<input type="password" autocomplete="new-password" data-f="${i}" data-evt="input">`})()}</label>
@@ -1449,7 +1542,97 @@ function secSeguranca(){
     <div class="st-card"><h3>Entrada na app</h3><p class="help">Por defeito, a app pede o utilizador e a palavra-passe uma só vez neste tablet. Ative a opção abaixo se quiser que peça sempre que a app abrir.</p>
     ${chk("Pedir utilizador e palavra-passe sempre que a app abrir",()=>!!(authAtual&&authAtual.pedir),v=>{ setPedir(v); if(authAtual) authAtual.pedir = v; })}
     <div style="margin-top:10px">${btn("Bloquear a app neste tablet agora",()=>{ marcarAtivo(false); sair(); prepararLogin("porta"); return false; },"ghost")}</div></div>
+    <div class="st-card"><h3>Bloqueio de saída (modo quiosque)</h3><p class="help">Para o cliente não sair da app nem mexer no tablet: quando ativo, ao carregar em “voltar” ou tentar fechar, a app pede um código. Só com o código certo é possível sair. Também mantém o ecrã ligado e em ecrã inteiro. <b>Estado: ${kioLigado()?"ATIVO":"desligado"}</b></p>
+    <label class="f w"><span>Código de saída (4 a 8 números)</span>${(()=>{const i=reg({get:()=>k1,set:v=>{k1=v.replace(/\D/g,"")}});return `<input type="password" inputmode="numeric" maxlength="8" autocomplete="off" data-f="${i}" data-evt="input">`})()}</label>
+    <label class="f w"><span>Repetir código</span>${(()=>{const i=reg({get:()=>k2,set:v=>{k2=v.replace(/\D/g,"")}});return `<input type="password" inputmode="numeric" maxlength="8" autocomplete="off" data-f="${i}" data-evt="input">`})()}</label>
+    <div class="st-row">${btn("Guardar código e ativar",async()=>{
+      if(k1.length < 4){ aviso("O código precisa de pelo menos 4 números."); return false; }
+      if(k1 !== k2){ aviso("Os códigos não são iguais."); return false; }
+      await kioDefinir(k1); const o = kioGet(); o.on = true; kioSave(o); kioAplicar(); aviso("Bloqueio de saída ativo."); return true;
+    })}${btn("Desativar bloqueio",()=>{ if(!kioGet()){ return false; } kioPedir(()=>{ const o = kioGet(); o.on = false; kioSave(o); kioAplicar(); aviso("Bloqueio desativado."); desenhar(true); }); return false; },"ghost")}</div>
+    <p class="help" style="margin-top:12px"><b>Importante:</b> uma app não consegue bloquear sozinha o botão Início nem as apps recentes do Android. Para bloqueio total, use também “Fixar ecrã” do Android (Definições > Segurança > Fixar janelas; depois abrir as apps recentes, tocar no ícone da app e escolher “Fixar”). Numa Samsung, o modo quiosque do Knox faz o mesmo. Para desafixar é preciso o padrão ou PIN do tablet.</p></div>
     <div class="st-card"><h3>Sessão</h3><p class="help">A sessão fecha sozinha ao fim de 5 minutos sem tocar. Falhar 5 vezes bloqueia o acesso durante 30 segundos.</p>${btn("Terminar sessão agora",()=>{sair();return false;},"ghost")}</div>`;
+}
+
+/* ===== Bateria do tablet (discreta, num canto) ===== */
+let batObj = null;
+function batAplicar(){
+  const el = $("bat"); if(!el) return;
+  const on = V.bat !== false;
+  el.hidden = !on || !batObj;
+  el.dataset.pos = V.batPos || "br";
+  if(on && !batObj) batIniciar();
+}
+function batAtualizar(){
+  const el = $("bat"); if(!el || !batObj) return;
+  const n = Math.round(batObj.level*100);
+  el.style.setProperty("--fill", batObj.level);
+  el.classList.toggle("baixa", n <= 20 && !batObj.charging);
+  el.classList.toggle("carga", !!batObj.charging);
+  el.querySelector("b").textContent = n+"%";
+  el.setAttribute("title","Bateria "+n+"%"+(batObj.charging?" (a carregar)":""));
+}
+async function batIniciar(){
+  if(batObj || !navigator.getBattery) return;
+  try{
+    batObj = await navigator.getBattery();
+    ["levelchange","chargingchange"].forEach(t=>batObj.addEventListener(t,batAtualizar));
+    batAtualizar(); batAplicar();
+  }catch(e){ batObj = null; }
+}
+
+/* ===== Bloqueio de saída (modo quiosque) ===== */
+const KIO_KEY = "studio-kiosk";
+let kioLivre = false, kioInst = false, kioWL = null, kioAcao = null, kioBuf = "";
+function kioGet(){ try{ return JSON.parse(localStorage.getItem(KIO_KEY)||"null"); }catch(e){ return null; } }
+function kioSave(o){ try{ localStorage.setItem(KIO_KEY,JSON.stringify(o)); }catch(e){} }
+async function kioDefinir(pin){
+  const salt = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(16).padStart(2,"0")).join("");
+  const o = kioGet() || {}; o.salt = salt; o.h = await hashPw(pin,salt); kioSave(o);
+}
+async function kioVerificar(pin){ const o = kioGet(); return !!(o && o.h && await hashPw(pin,o.salt) === o.h); }
+function kioLigado(){ const o = kioGet(); return !!(o && o.on && o.h); }
+function kioPedir(acao){
+  kioAcao = acao; kioBuf = ""; kioDesenhar();
+  $("kioPin").hidden = false; $("kioErr").textContent = "";
+}
+function kioDesenhar(){ $("kioDots").textContent = "●".repeat(kioBuf.length) + "○".repeat(Math.max(0,4-kioBuf.length)); }
+async function kioTecla(k){
+  if(k === "x"){ kioBuf = kioBuf.slice(0,-1); }
+  else if(k === "ok"){
+    if(await kioVerificar(kioBuf)){ $("kioPin").hidden = true; const a = kioAcao; kioAcao = null; kioBuf = ""; a && a(); return; }
+    kioBuf = ""; $("kioErr").textContent = "Código incorreto."; }
+  else if(kioBuf.length < 8){ kioBuf += k; $("kioErr").textContent = ""; }
+  kioDesenhar();
+}
+function kioSairApp(){
+  kioLivre = true;
+  try{ document.exitFullscreen && document.fullscreenElement && document.exitFullscreen(); }catch(e){}
+  const n = Math.max(1, history.length);
+  try{ history.go(-n); }catch(e){}
+  try{ window.close(); }catch(e){}
+  setTimeout(()=>{ kioLivre = false; kioTrap(); },15000);   /* se ficou na app, volta a bloquear */
+}
+function kioTrap(){ try{ history.pushState({kio:1},""); history.pushState({kio:2},""); }catch(e){} }
+async function kioWake(){ try{ if(navigator.wakeLock && !kioWL) kioWL = await navigator.wakeLock.request("screen"); kioWL && kioWL.addEventListener("release",()=>{ kioWL = null; }); }catch(e){ kioWL = null; } }
+function kioFS(){ const d = document.documentElement; try{ if(!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({navigationUI:"hide"}).catch(()=>{}); }catch(e){} }
+function kioInstalar(){
+  if(kioInst) return; kioInst = true;
+  kioTrap();
+  window.addEventListener("popstate",()=>{
+    if(!kioLigado() || kioLivre) return;
+    kioTrap(); kioPedir(kioSairApp);
+  });
+  window.addEventListener("beforeunload",e=>{ if(kioLigado() && !kioLivre){ e.preventDefault(); e.returnValue = ""; } });
+  document.addEventListener("contextmenu",e=>{ if(kioLigado() && !/INPUT|TEXTAREA/.test(e.target.tagName)) e.preventDefault(); });
+  document.addEventListener("pointerdown",()=>{ if(kioLigado() && !kioLivre){ kioFS(); kioWake(); } },true);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden && kioLigado()) kioWake(); });
+  document.addEventListener("fullscreenchange",()=>{ document.documentElement.classList.toggle("kioFS",!!document.fullscreenElement); });
+}
+function kioAplicar(){
+  const on = kioLigado();
+  document.documentElement.classList.toggle("kiosk",on);
+  if(on) kioInstalar();
 }
 
 /* 7. Cópia de segurança */
@@ -1474,7 +1657,8 @@ function secCopia(){
 
 /* ---------- Arranque ---------- */
 async function arrancar(){
-  montar();
+  try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
+  montar(); kioAplicar();
   let a = await getAuth();
   if(!a){ await setAuth("test","test",true); a = await getAuth(); }
   if(a.pv !== 2){ a.pv = 2; a.pedir = true; try{ localStorage.setItem(AUTH_KEY,JSON.stringify(a)); }catch(e){} }

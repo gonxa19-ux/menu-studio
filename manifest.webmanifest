@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "Serenata Menu",
-  "short_name": "Serenata",
+  "name": "Menu Studio",
+  "short_name": "Menu Studio",
   "description": "Made by GE",
-  "version": "2.3.2",
+  "version": "2.6.2",
   "author": "Gonçalo Esperança",
   "lang": "pt-PT",
   "start_url": "./",

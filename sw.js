@@ -1,14 +1,14 @@
-/* Serenata Menu · service worker · Made by GE
+/* Menu Studio · service worker · Made by GE
    Guarda a página no aparelho para funcionar sem internet. Para publicar uma nova versão, mude VERSAO. */
-const VERSAO = "2.3.2";
-const CACHE = "serenata-menu-" + VERSAO;
+const VERSAO = "2.6.2";
+const CACHE = "menu-studio-" + VERSAO;
 const FICHEIROS = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHEIROS)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("serenata-menu-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("menu-studio-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;

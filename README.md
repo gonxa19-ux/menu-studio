@@ -1,4 +1,4 @@
-# Menu Studio (versão 2.3.1) · Made by GE
+# Menu Studio (versão 2.6.2) · Made by GE
 
 Menu digital para tablet, personalizável dentro da própria app.
 
@@ -25,13 +25,22 @@ Toda a leitura e escrita passa por `Store` em `index.html`. Para sincronizar ent
 `Store` por um que fale com um serviço online.
 
 
-## Novidades 2.3.1
+## Novidades 2.6.2
 - **Alergénios por prato** (14 da UE, 6 línguas): botão "Alergénios" no rodapé; o cliente marca os que quer evitar e os pratos ficam assinalados. Definições > Set menu > prato.
 - **Períodos** (almoço/jantar/fim de semana): cada período tem dias, horas, preço, horário e menu próprios; a app escolhe pela hora de Lisboa. Fora de qualquer horário usa o primeiro período.
 - **Destaques**: faixa por baixo dos dias e etiqueta no screensaver, com datas, dias e página associada (roda a cada 7 s). Definições > Destaques.
 
-## Novidades 2.3.1
+## Novidades 2.6.2
 - Faixa do título e barra do preço: cor própria ou imagem (reduzida automaticamente a ≤250 KB, com véu escuro para o texto ler-se). Definições > Aparência.
 
-## 2.3.1
+## 2.6.2
 - O login aparece sempre que a app abre (pode desligar em Definições > Acesso).
+
+## 2.6.2
+- Bloqueio de saída (modo quiosque): código para sair da app (botão voltar), ecrã inteiro e ecrã sempre ligado. Definições > Acesso.
+
+## 2.6.2
+- Carta de bebidas redesenhada: separadores no topo, lista de secções à esquerda, bebidas ao centro e foto grande com descrição e preços à direita. Foto por bebida em Definições > Bebidas (≤150 KB).
+
+## 2.6.2
+- Bateria do tablet: percentagem discreta e semitransparente num canto (Definições > Aparência). Só no Chrome em Android.
