@@ -1,0 +1,45 @@
+name: Gerar APK
+
+on:
+  push:
+    branches: [carta-digital-android]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Compilar
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Preparar APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk CartaDigital.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CartaDigital-apk
+          path: CartaDigital.apk
+
+      - name: Publicar versão para descarregar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "carta-digital-v1.0.${{ github.run_number }}" CartaDigital.apk \
+            --target "${{ github.sha }}" \
+            --title "Carta Digital (APK) v1.0.${{ github.run_number }}" \
+            --notes "APK gerado automaticamente. Descarregue CartaDigital.apk no tablet Android e instale." \
+            --latest=false

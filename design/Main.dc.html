@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Carta digital na mesa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;family=Playfair+Display:wght@500;600&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+.scroll::-webkit-scrollbar{width:0;height:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: {{rootBg}}; color: {{t.text}}; font-family: {{fontBody}}">
+
+  <header style="height: 76px; flex-shrink: 0; display: flex; align-items: center; gap: 20px; padding: 0 24px; border-bottom: 1px solid {{t.line}}">
+    <div style="display: flex; align-items: center; gap: 12px; width: 196px">
+      <sc-if value="{{logo}}" hint-placeholder-val="{{false}}">
+        <img src="{{logo}}" alt="{{restName}}" style="width: 48px; height: 48px; object-fit: contain; border-radius: 10px">
+      </sc-if>
+      <sc-if value="{{noLogo}}" hint-placeholder-val="{{true}}">
+      <div style="width: 40px; height: 40px; border-radius: 12px; background: {{accent}}; display: flex; align-items: center; justify-content: center; color: {{t.onAccent}}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"></path></svg>
+      </div>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; line-height: 1.15">
+        <span style="font-family: {{fontDisplay}}; font-size: 19px; font-weight: 600">{{restName}}</span>
+        <span style="font-size: 12px; color: {{t.muted}}">{{restSub}}</span>
+      </div>
+    </div>
+    <nav style="display: flex; gap: 6px; flex: 1; justify-content: center">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+        <button onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}}</button>
+      </sc-for>
+    </nav>
+    <div style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: {{t.surface}}">
+      <sc-for list="{{langs}}" as="lg" hint-placeholder-count="5">
+        <button onClick="{{lg.pick}}" aria-label="{{lg.name}}" style="{{lg.style}}"><span aria-hidden="true" style="{{lg.flag}}"></span>{{lg.code}}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <sc-if value="{{layClassic}}" hint-placeholder-val="{{true}}">
+  <div style="flex: 1; display: flex; min-height: 0">
+    <aside class="scroll" style="width: 220px; flex-shrink: 0; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; border-right: 1px solid {{t.line}}">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 14px; border-radius: 14px; background: {{t.surface}}">
+        <span style="width: 36px; height: 36px; border-radius: 999px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{t.onAccent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{svc.icon}}"></path></svg></span>
+        <div style="display: flex; flex-direction: column; line-height: 1.25">
+          <span style="font-size: 15px; font-weight: 600">{{svc.name}}</span>
+          <span style="font-size: 12px; color: {{t.muted}}">{{svc.hours}}</span>
+        </div>
+      </div>
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.pick}}" style="{{c.style}}">
+          <span>{{c.label}}</span>
+          <span style="font-size: 12px; opacity: .7">{{c.count}}</span>
+        </button>
+      </sc-for>
+      <div style="margin-top: auto; padding: 14px 12px; border-radius: 14px; background: {{t.surface}}; font-size: 13px; line-height: 1.45; color: {{t.muted}}">
+        {{L.allergyNote}}
+      </div>
+    </aside>
+
+    <main style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+      <div class="scroll" style="flex: 1; overflow-y: auto; padding: 20px 20px 24px">
+        <div style="zoom: {{scale}}">
+        <sc-if value="{{sug.show}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{sug.pick}}" style="width: 100%; display: flex; gap: 16px; align-items: center; padding: 12px; margin-bottom: 22px; border-radius: 18px; border: 1px solid {{accent}}; background: {{t.surface}}; color: {{t.text}}; text-align: left">
+            <div style="position: relative; width: 150px; height: 96px; flex-shrink: 0; border-radius: 12px; overflow: hidden; background: #2A241D">
+              <img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+            </div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: .08em; color: {{accent}}">{{sug.kicker}}</span>
+              <span style="font-family: {{fontDisplay}}; font-size: 22px; font-weight: 600; line-height: 1.2">{{sug.name}}</span>
+              <span style="font-size: 13px; line-height: 1.4; color: {{t.muted}}">{{sug.short}}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-right: 6px">
+              <span style="font-size: 18px; font-weight: 600; white-space: nowrap">{{sug.price}}</span>
+              <span style="font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px; background: {{accent}}; color: {{t.onAccent}}; white-space: nowrap">{{sug.cta}}</span>
+            </div>
+          </button>
+        </sc-if>
+        <h2 style="margin: 4px 0 14px; font-family: {{fontDisplay}}; font-size: 30px; font-weight: 600; letter-spacing: -0.01em">{{catTitle}}</h2>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+          <p style="color: {{t.muted}}; font-size: 15px">{{L.empty}}</p>
+        </sc-if>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+          <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+            <button onClick="{{it.pick}}" style="{{it.card}}">
+              <div style="{{it.photo}}">
+                <img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+                <sc-if value="{{it.soldOut}}" hint-placeholder-val="{{false}}">
+                  <span style="position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.sold}}</span>
+                </sc-if>
+                <sc-if value="{{it.chef}}" hint-placeholder-val="{{false}}">
+                  <span style="position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px; background: {{accent}}; color: {{t.onAccent}}; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.chef}}</span>
+                </sc-if>
+              </div>
+              <div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; text-align: left">
+                <div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline">
+                  <span style="font-family: {{fontDisplay}}; font-size: 17px; font-weight: 600; line-height: 1.25">{{it.name}}</span>
+                  <sc-if value="{{it.noSizes}}" hint-placeholder-val="{{true}}"><span style="font-size: 15px; font-weight: 600; white-space: nowrap">{{it.priceTxt}}</span></sc-if>
+                </div>
+                <span style="font-size: 13px; line-height: 1.4; color: {{t.muted}}">{{it.short}}</span>
+                <sc-if value="{{it.hasSizes}}" hint-placeholder-val="{{false}}">
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <sc-for list="{{it.sizes}}" as="sz" hint-placeholder-count="2">
+                      <span role="img" aria-label="{{sz.aria}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 10px; background: {{t.bg}}; font-size: 13px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sz.icon}}"></path></svg>
+                        <span style="color: {{t.muted}}">{{sz.cl}}</span>
+                        <span style="font-weight: 600">{{sz.price}}</span>
+                      </span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px">
+                  <sc-for list="{{it.tags}}" as="tg" hint-placeholder-count="2">
+                    <span style="font-size: 11px; padding: 3px 8px; border-radius: 6px; border: 1px solid {{t.line}}; color: {{t.muted}}">{{tg}}</span>
+                  </sc-for>
+                </div>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="scroll" style="width: 400px; flex-shrink: 0; border-left: 1px solid {{t.line}}; background: {{t.surface}}; overflow-y: auto; display: flex; flex-direction: column">
+      <div style="{{sel.hero}}">
+        <img src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+      </div>
+      <div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; zoom: {{scale}}">
+        <div>
+          <sc-if value="{{sel.soldOut}}" hint-placeholder-val="{{false}}">
+            <div style="display: inline-block; margin-bottom: 8px; padding: 4px 10px; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.sold}}</div>
+          </sc-if>
+          <h3 style="margin: 0; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600; line-height: 1.15">{{sel.name}}</h3>
+          <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: {{t.muted}}">{{sel.desc}}</p>
+        </div>
+        <sc-if value="{{sel.hasAllergens}}" hint-placeholder-val="{{true}}">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: {{t.muted}}; margin-bottom: 6px">{{L.allergens}}</div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <sc-for list="{{sel.allergens}}" as="al" hint-placeholder-count="2">
+                <div style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 5px">
+                  <span role="img" aria-label="{{al.label}}" style="{{al.circle}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{al.path}}"></path></svg></span>
+                  <span style="font-size: 11px; line-height: 1.2; text-align: center; color: {{t.muted}}">{{al.label}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{sel.hasOptions}}" hint-placeholder-val="{{false}}">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: {{t.muted}}; margin-bottom: 6px">{{sel.optTitle}}</div>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{sel.options}}" as="op" hint-placeholder-count="3">
+                <button onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{sel.hasSizes}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{sel.sizes}}" as="sz" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: {{t.bg}}">
+                <span style="width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; border: 1px solid {{t.line}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sz.icon}}"></path></svg></span>
+                <div style="flex: 1; display: flex; flex-direction: column; line-height: 1.25">
+                  <span style="font-size: 14px; font-weight: 600">{{sz.label}}</span>
+                  <span style="font-size: 12px; color: {{t.muted}}">{{sz.cl}}</span>
+                </div>
+                <span style="font-size: 16px; font-weight: 600">{{sz.price}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{sel.hasPairing}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid {{t.line}}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0zM12 13v8M8.5 21h7"></path></svg>
+            <div style="font-size: 13px; line-height: 1.4"><span style="color: {{t.muted}}">{{L.pairing}}</span><br>{{sel.pairing}}</div>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{layMag}}" hint-placeholder-val="{{false}}">
+  <div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+    <div class="scroll" style="display: flex; align-items: center; gap: 8px; padding: 14px 40px; border-bottom: 1px solid {{t.line}}; overflow-x: auto; flex-shrink: 0">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.pick}}" style="{{c.pillStyle}}">{{c.label}}</button>
+      </sc-for>
+      <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13px; color: {{t.muted}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{svc.icon}}"></path></svg>{{svc.name}} · {{svc.hours}}</span>
+    </div>
+    <div class="scroll" style="flex: 1; overflow-y: auto; padding: 28px 48px 40px">
+      <div style="zoom: {{scale}}">
+        <sc-if value="{{sug.show}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{sug.pick}}" style="width: 100%; display: flex; align-items: stretch; margin-bottom: 36px; padding: 0; border: none; border-radius: 4px; overflow: hidden; background: {{t.surface}}; color: {{t.text}}; text-align: left; box-shadow: 0 1px 0 {{t.line}}">
+            <div style="position: relative; width: 56%; height: 300px; flex-shrink: 0; background: #2A241D"><img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+            <div style="flex: 1; padding: 34px 36px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+              <span style="font-size: 12px; font-weight: 600; letter-spacing: .14em; color: {{accent}}">{{sug.kicker}}</span>
+              <span style="font-family: {{fontDisplay}}; font-size: 40px; line-height: 1.05; font-weight: 600">{{sug.name}}</span>
+              <span style="font-size: 15px; line-height: 1.55; color: {{t.muted}}">{{sug.short}}</span>
+              <div style="display: flex; align-items: center; gap: 16px; margin-top: 6px">
+                <span style="font-family: {{fontDisplay}}; font-size: 24px; font-weight: 600">{{sug.price}}</span>
+                <span style="font-size: 13px; font-weight: 600; letter-spacing: .06em; border-bottom: 2px solid {{accent}}; padding-bottom: 2px">{{sug.cta}} →</span>
+              </div>
+            </div>
+          </button>
+        </sc-if>
+        <div style="display: flex; align-items: baseline; gap: 18px; margin-bottom: 6px">
+          <h2 style="margin: 0; font-family: {{fontDisplay}}; font-size: 44px; font-weight: 600; letter-spacing: -0.01em">{{catTitle}}</h2>
+          <div style="flex: 1; height: 1px; background: {{t.text}}; opacity: .25"></div>
+        </div>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="color: {{t.muted}}; font-size: 15px">{{L.empty}}</p></sc-if>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px">
+          <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+            <button onClick="{{it.pick}}" style="{{it.mag}}">
+              <div style="position: relative; width: 132px; height: 100px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: #2A241D"><img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                <div style="display: flex; align-items: baseline; gap: 10px">
+                  <span style="font-family: {{fontDisplay}}; font-size: 21px; font-weight: 600; line-height: 1.2">{{it.name}}</span>
+                  <span style="flex: 1; border-bottom: 1px dotted {{t.muted}}; opacity: .6; transform: translateY(-4px)"></span>
+                  <sc-if value="{{it.noSizes}}" hint-placeholder-val="{{true}}"><span style="font-family: {{fontDisplay}}; font-size: 19px; font-weight: 600; white-space: nowrap">{{it.priceTxt}}</span></sc-if>
+                </div>
+                <span style="font-size: 14px; line-height: 1.45; color: {{t.muted}}">{{it.short}}</span>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+                  <sc-if value="{{it.chef}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 600; letter-spacing: .08em; color: {{accent}}">{{L.chef}}</span></sc-if>
+                  <sc-if value="{{it.soldOut}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #C53030">{{L.sold}}</span></sc-if>
+                  <sc-for list="{{it.tags}}" as="tg" hint-placeholder-count="2"><span style="font-size: 12px; font-style: italic; color: {{t.muted}}">{{tg}}</span></sc-for>
+                </div>
+                  <sc-if value="{{it.hasSizes}}" hint-placeholder-val="{{false}}">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                      <sc-for list="{{it.sizes}}" as="sz" hint-placeholder-count="2">
+                        <span role="img" aria-label="{{sz.aria}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 10px; border: 1px solid {{t.line}}; font-size: 13px">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sz.icon}}"></path></svg>
+                          <span style="color: {{t.muted}}">{{sz.cl}}</span><span style="font-weight: 600">{{sz.price}}</span>
+                        </span>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{layGal}}" hint-placeholder-val="{{false}}">
+  <div style="flex: 1; display: flex; min-height: 0">
+    <nav class="scroll" style="width: 112px; flex-shrink: 0; padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; border-right: 1px solid {{t.line}}">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.pick}}" style="{{c.railStyle}}"><span>{{c.label}}</span><span style="font-size: 11px; opacity: .7">{{c.count}}</span></button>
+      </sc-for>
+    </nav>
+    <div class="scroll" style="flex: 1; min-width: 0; overflow-y: auto; padding: 22px 24px 32px">
+      <div style="zoom: {{scale}}">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px">
+          <h2 style="margin: 0; font-family: {{fontDisplay}}; font-size: 34px; font-weight: 600; letter-spacing: -0.02em">{{catTitle}}</h2>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid {{t.line}}; font-size: 12px; color: {{t.muted}}">{{svc.name}} · {{svc.hours}}</span>
+        </div>
+        <sc-if value="{{sug.show}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{sug.pick}}" style="position: relative; display: block; width: 100%; height: 230px; margin-bottom: 16px; padding: 0; border: none; border-radius: 20px; overflow: hidden; background: #2A241D; color: #FFFFFF; text-align: left">
+            <img src="{{sug.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+            <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%)"></div>
+            <div style="position: absolute; left: 28px; top: 0; bottom: 0; width: 46%; display: flex; flex-direction: column; justify-content: center; gap: 8px">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: .14em; color: {{accent}}">{{sug.kicker}}</span>
+              <span style="font-family: {{fontDisplay}}; font-size: 32px; font-weight: 600; line-height: 1.1">{{sug.name}}</span>
+              <span style="font-size: 14px; opacity: .85">{{sug.short}}</span>
+              <span style="font-size: 18px; font-weight: 600">{{sug.price}}</span>
+            </div>
+          </button>
+        </sc-if>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="color: {{t.muted}}; font-size: 15px">{{L.empty}}</p></sc-if>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+          <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+            <button onClick="{{it.pick}}" style="{{it.gal}}">
+              <img src="{{it.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.85) 100%)"></div>
+                <sc-if value="{{it.chef}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: {{accent}}; color: {{t.onAccent}}; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.chef}}</span></sc-if>
+                <sc-if value="{{it.soldOut}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.sold}}</span></sc-if>
+              <div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 4px">
+                <span style="font-family: {{fontDisplay}}; font-size: 19px; font-weight: 600; line-height: 1.2">{{it.name}}</span>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
+                  <span style="font-size: 12px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.galSub}}</span>
+                  <span style="font-size: 16px; font-weight: 600; white-space: nowrap">{{it.galPrice}}</span>
+                </div>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <footer style="height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 18px; padding: 0 20px; border-top: 1px solid {{t.line}}; background: {{t.surface}}; font-size: 13px; color: {{t.muted}}">
+    
+    <button onClick="{{openPin}}" aria-label="Definições" style="width: 44px; height: 36px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+    </button>
+    <button onClick="{{refresh}}" style="height: 36px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{spinStyle}}"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg>
+      {{refreshLabel}}
+    </button>
+    <div role="img" aria-label="{{batteryLabel}}" style="display: flex; align-items: center; gap: 8px; color: {{t.text}}">
+      <div style="width: 30px; height: 15px; box-sizing: border-box; border: 1.5px solid {{t.muted}}; border-radius: 4px; padding: 2px; position: relative">
+        <div style="{{batteryFill}}"></div>
+        <div style="position: absolute; right: -5px; top: 3px; width: 3px; height: 6px; border-radius: 0 2px 2px 0; background: {{t.muted}}"></div>
+      </div>
+      <sc-if value="{{charging}}" hint-placeholder-val="{{true}}">
+        <svg width="12" height="14" viewBox="0 0 12 16" fill="{{accent}}" aria-hidden="true"><path d="M7 0 0 9h5l-1 7 7-9H6z"></path></svg>
+      </sc-if>
+      
+    </div>
+    <sc-if value="{{kiosk}}" hint-placeholder-val="{{false}}">
+      <span role="img" aria-label="Modo quiosque ativo" style="display: flex; align-items: center; color: {{t.muted}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+    </sc-if>
+    <sc-if value="{{callEnabled}}" hint-placeholder-val="{{true}}">
+      <button onClick="{{toggleCall}}" aria-haspopup="dialog" style="{{callBtn.style}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{callBtn.icon}}"></path></svg>
+        {{callBtn.label}}
+      </button>
+    </sc-if>
+  </footer>
+
+  <sc-if value="{{callOpen}}" hint-placeholder-val="{{false}}">
+    <button onClick="{{closeCall}}" aria-label="Fechar" style="position: absolute; inset: 0; border: none; background: rgba(0,0,0,.35)"></button>
+    <div role="dialog" aria-label="{{C.title}}" style="position: absolute; right: 16px; bottom: 60px; width: 340px; padding: 18px; border-radius: 22px; background: {{t.bg}}; border: 1px solid {{t.line}}; box-shadow: 0 24px 50px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 10px">
+      <sc-if value="{{callIdle}}" hint-placeholder-val="{{true}}">
+        <div style="font-family: {{fontDisplay}}; font-size: 20px; font-weight: 600; padding: 2px 4px 6px">{{C.title}}</div>
+        <sc-for list="{{callOptions}}" as="o" hint-placeholder-count="3">
+          <button onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 16px; border-radius: 16px; border: 1px solid {{t.line}}; background: {{t.surface}}; color: {{t.text}}; text-align: left; font-size: 15px; font-weight: 500">
+            <span style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{t.onAccent}}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span>
+            {{o.label}}
+          </button>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{callActive}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 6px 4px">
+          <span style="{{callStatus.dot}}"></span>
+          <div style="display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 16px; font-weight: 600">{{callStatus.title}}</span>
+            <span style="font-size: 13px; color: {{t.muted}}">{{callStatus.sub}}</span>
+          </div>
+        </div>
+        <button onClick="{{cancelCall}}" style="height: 48px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500">{{C.cancel}}</button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{detailModal}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,.62); display: flex; align-items: center; justify-content: center">
+      <button onClick="{{closeDetail}}" aria-label="Fechar" style="position: absolute; inset: 0; border: none; background: transparent"></button>
+      <div style="position: relative; width: 1040px; height: 620px; display: flex; border-radius: 24px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: 0 40px 80px rgba(0,0,0,.45)">
+        <div style="position: relative; width: 52%; flex-shrink: 0; background: #2A241D"><img src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+        <div class="scroll" style="flex: 1; min-width: 0; overflow-y: auto; padding: 34px 34px 30px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <sc-if value="{{sel.noSizes}}" hint-placeholder-val="{{true}}"><span style="font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600; color: {{accent}}">{{sel.priceTxt}}</span></sc-if>
+            <button onClick="{{closeDetail}}" aria-label="Fechar" style="margin-left: auto; width: 44px; height: 44px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+                <div style="padding: 0; display: flex; flex-direction: column; gap: 16px; zoom: {{scale}}">
+                  <div>
+                    <sc-if value="{{sel.soldOut}}" hint-placeholder-val="{{false}}">
+                      <div style="display: inline-block; margin-bottom: 8px; padding: 4px 10px; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.sold}}</div>
+                    </sc-if>
+                    <h3 style="margin: 0; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600; line-height: 1.15">{{sel.name}}</h3>
+                    <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: {{t.muted}}">{{sel.desc}}</p>
+                  </div>
+                  <sc-if value="{{sel.hasAllergens}}" hint-placeholder-val="{{true}}">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: {{t.muted}}; margin-bottom: 6px">{{L.allergens}}</div>
+                      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                        <sc-for list="{{sel.allergens}}" as="al" hint-placeholder-count="2">
+                          <div style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 5px">
+                            <span role="img" aria-label="{{al.label}}" style="{{al.circle}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{al.path}}"></path></svg></span>
+                            <span style="font-size: 11px; line-height: 1.2; text-align: center; color: {{t.muted}}">{{al.label}}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{sel.hasOptions}}" hint-placeholder-val="{{false}}">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: {{t.muted}}; margin-bottom: 6px">{{sel.optTitle}}</div>
+                      <div style="display: flex; gap: 6px">
+                        <sc-for list="{{sel.options}}" as="op" hint-placeholder-count="3">
+                          <button onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{sel.hasSizes}}" hint-placeholder-val="{{false}}">
+                    <div style="display: flex; flex-direction: column; gap: 8px">
+                      <sc-for list="{{sel.sizes}}" as="sz" hint-placeholder-count="2">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: {{t.bg}}">
+                          <span style="width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; border: 1px solid {{t.line}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sz.icon}}"></path></svg></span>
+                          <div style="flex: 1; display: flex; flex-direction: column; line-height: 1.25">
+                            <span style="font-size: 14px; font-weight: 600">{{sz.label}}</span>
+                            <span style="font-size: 12px; color: {{t.muted}}">{{sz.cl}}</span>
+                          </div>
+                          <span style="font-size: 16px; font-weight: 600">{{sz.price}}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{sel.hasPairing}}" hint-placeholder-val="{{true}}">
+                    <div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid {{t.line}}">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0zM12 13v8M8.5 21h7"></path></svg>
+                      <div style="font-size: 13px; line-height: 1.4"><span style="color: {{t.muted}}">{{L.pairing}}</span><br>{{sel.pairing}}</div>
+                    </div>
+                  </sc-if>
+                </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{pinOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center">
+      <div style="width: 340px; padding: 28px 28px 18px; border-radius: 24px; background: {{t.bg}}; border: 1px solid {{t.line}}; box-shadow: 0 30px 60px rgba(0,0,0,.4); display: flex; flex-direction: column; align-items: center; gap: 16px">
+        <div style="font-family: {{fontDisplay}}; font-size: 22px; font-weight: 600">Acesso às definições</div>
+        <div style="display: flex; gap: 14px">
+          <sc-for list="{{pinDots}}" as="pd" hint-placeholder-count="4">
+            <span style="{{pd.style}}"></span>
+          </sc-for>
+        </div>
+        <div style="min-height: 18px; font-size: 13px; color: {{pinMsgColor}}">{{pinMsg}}</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%">
+          <sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+            <button onClick="{{k.press}}" aria-label="{{k.aria}}" style="{{k.style}}">{{k.label}}</button>
+          </sc-for>
+        </div>
+        <button onClick="{{closePin}}" style="height: 44px; padding: 0 20px; border: none; background: transparent; color: {{t.muted}}; font-size: 14px">Cancelar</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{setOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; background: {{t.bg}}; display: flex; flex-direction: column">
+      <div style="height: 72px; flex-shrink: 0; display: flex; align-items: center; gap: 16px; padding: 0 24px; border-bottom: 1px solid {{t.line}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+        <span style="font-family: {{fontDisplay}}; font-size: 24px; font-weight: 600">Definições</span>
+        <span style="font-size: 13px; color: {{t.muted}}">As alterações aparecem logo na carta</span>
+        <button onClick="{{closeSettings}}" style="margin-left: auto; height: 44px; padding: 0 22px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600">Guardar e voltar à carta</button>
+      </div>
+      <div style="flex: 1; display: flex; min-height: 0">
+        <nav style="width: 220px; flex-shrink: 0; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid {{t.line}}">
+          <sc-for list="{{setTabs}}" as="st" hint-placeholder-count="4">
+            <button onClick="{{st.pick}}" style="{{st.style}}">{{st.label}}</button>
+          </sc-for>
+        </nav>
+        <div class="scroll" style="flex: 1; min-width: 0; overflow-y: auto; padding: 28px 36px 40px">
+
+          <sc-if value="{{secDishes}}" hint-placeholder-val="{{false}}">
+            <sc-if value="{{noForm}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; align-items: flex-start; gap: 16px">
+                <div style="flex: 1">
+                  <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Pratos</h3>
+                  <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">Crie, edite ou elimine pratos e bebidas. Marque um prato como esgotado e ele aparece assinalado na carta de imediato.</p>
+                </div>
+                <button onClick="{{newDish}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Novo prato</button>
+              </div>
+              <div style="display: flex; gap: 8px; margin-bottom: 10px">
+                <sc-for list="{{dishTabs}}" as="m" hint-placeholder-count="3">
+                  <button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+                </sc-for>
+              </div>
+              <sc-for list="{{dishRows}}" as="r" hint-placeholder-count="6">
+                <div style="{{r.box}}">
+                  <div style="position: relative; width: 76px; height: 56px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                    <span style="font-size: 15px; font-weight: 600">{{r.name}}</span>
+                    <span style="font-size: 13px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.short}}</span>
+                  </div>
+                  <span style="width: 170px; font-size: 13px; color: {{t.muted}}">{{r.cat}}</span>
+                  <span style="width: 80px; font-size: 15px; font-weight: 600; text-align: right">{{r.price}}</span>
+                  <div style="width: 150px; display: flex; align-items: center; justify-content: flex-end; gap: 10px">
+                    <span style="font-size: 12px; color: {{r.availColor}}">{{r.avail}}</span>
+                    <button onClick="{{r.toggle}}" role="switch" aria-checked="{{r.on}}" aria-label="Disponível: {{r.name}}" style="{{r.sw}}"><span style="{{r.knob}}"></span></button>
+                  </div>
+                  <button onClick="{{r.edit}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Editar</button>
+                </div>
+              </sc-for>
+            </sc-if>
+
+            <sc-if value="{{hasForm}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px">
+                <button onClick="{{cancelForm}}" aria-label="Voltar à lista de pratos" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+                <h3 style="margin: 0; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">{{form.title}}</h3>
+              </div>
+              <div style="display: flex; gap: 28px; align-items: flex-start">
+                <div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px">
+                  <div style="position: relative; width: 300px; height: 190px; border-radius: 16px; overflow: hidden; background: {{t.surface}}; border: 1px dashed {{t.muted}}; display: flex; align-items: center; justify-content: center; color: {{t.muted}}; font-size: 13px">
+                    <sc-if value="{{form.hasPhoto}}" hint-placeholder-val="{{true}}">
+                      <img src="{{form.photo}}" alt="Foto do prato" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+                    </sc-if>
+                    <sc-if value="{{form.noPhoto}}" hint-placeholder-val="{{false}}">
+                      <span>Sem foto</span>
+                    </sc-if>
+                  </div>
+                  <div style="display: flex; gap: 8px">
+                    <label style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Carregar foto<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{onPhoto}}" style="display: none"></label>
+                    <sc-if value="{{form.hasPhoto}}" hint-placeholder-val="{{true}}">
+                      <button onClick="{{clearPhoto}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Remover</button>
+                    </sc-if>
+                  </div>
+                  <span style="font-size: 12px; line-height: 1.45; color: {{t.muted}}">JPG, PNG ou WebP · máximo 2 MB · recomendado 1600 × 1000 px (horizontal)</span>
+                  <sc-if value="{{photoErr}}" hint-placeholder-val="{{false}}">
+                    <span role="alert" style="font-size: 13px; line-height: 1.4; color: #E5484D">{{photoErr}}</span>
+                  </sc-if>
+                </div>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.muted}}">Nome do prato (português) *<input value="{{form.name}}" onChange="{{fName}}" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; font-weight: 600"></label>
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.muted}}">Descrição curta (aparece no cartão)<input value="{{form.short}}" onChange="{{fShort}}" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}"></label>
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.muted}}">Descrição completa (aparece na ficha)<textarea value="{{form.desc}}" onChange="{{fDesc}}" rows="3" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; height: 76px; padding: 10px 12px; resize: none; line-height: 1.45"></textarea></label>
+                  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+                    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.muted}}">{{form.priceLabel}}<input value="{{form.price}}" onChange="{{fPrice}}" inputMode="decimal" placeholder="0,00" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}"></label>
+                    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.muted}}">Separador<select value="{{form.tab}}" onChange="{{fTab}}" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}">
+                      <sc-for list="{{formTabs}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+                    </select></label>
+                    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.muted}}">Categoria<select value="{{form.cat}}" onChange="{{fCat}}" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}">
+                      <sc-for list="{{formCats}}" as="o" hint-placeholder-count="5"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+                    </select></label>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">FORMATOS E PREÇOS (opcional — por exemplo garrafa e copo)</div>
+                    <sc-if value="{{form.isDrink}}" hint-placeholder-val="{{false}}">
+                      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+                        <span style="font-size: 13px; color: {{t.muted}}; margin-right: 4px">Mostrar na carta</span>
+                        <sc-for list="{{servePresets}}" as="sp" hint-placeholder-count="3">
+                          <button onClick="{{sp.pick}}" aria-pressed="{{sp.on}}" style="{{sp.style}}"><sc-for list="{{sp.icons}}" as="ic" hint-placeholder-count="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic}}"></path></svg></sc-for>{{sp.label}}</button>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <div style="display: flex; flex-direction: column; gap: 8px">
+                      <sc-for list="{{formSizes}}" as="z" hint-placeholder-count="2">
+                        <div style="display: flex; align-items: center; gap: 10px">
+                          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; border: 1px solid {{t.line}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{z.icon}}"></path></svg></span>
+                          <select value="{{z.kind}}" onChange="{{z.onKind}}" aria-label="Formato" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; width: 190px">
+                            <sc-for list="{{sizeKinds}}" as="o" hint-placeholder-count="7"><option value="{{o.id}}">{{o.name}}</option></sc-for>
+                          </select>
+                          <input value="{{z.cl}}" onChange="{{z.onCl}}" inputMode="decimal" aria-label="Quantidade em cl" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; width: 90px; text-align: right"><span style="font-size: 13px; color: {{t.muted}}">cl</span>
+                          <input value="{{z.price}}" onChange="{{z.onPrice}}" inputMode="decimal" aria-label="Preço" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; width: 100px; text-align: right"><span style="font-size: 13px; color: {{t.muted}}">€</span>
+                          <button onClick="{{z.remove}}" aria-label="Remover formato" style="width: 40px; height: 40px; border-radius: 999px; border: none; background: transparent; color: {{t.muted}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+                        </div>
+                      </sc-for>
+                      <div><button onClick="{{addSize}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar formato</button></div>
+                    </div>
+                  </div>
+                  <sc-if value="{{form.showSvc}}" hint-placeholder-val="{{true}}">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">DISPONÍVEL EM</div>
+                      <div style="display: flex; gap: 8px">
+                        <sc-for list="{{formSvc}}" as="m" hint-placeholder-count="3">
+                          <button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <div>
+                    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">ETIQUETAS</div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                      <sc-for list="{{formFlags}}" as="m" hint-placeholder-count="4">
+                        <button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">ALERGÉNIOS</div>
+                    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px">
+                      <sc-for list="{{formAlg}}" as="a" hint-placeholder-count="14">
+                        <button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="padding: 6px 2px; border: none; background: transparent; color: {{t.text}}; display: flex; flex-direction: column; align-items: center; gap: 5px">
+                          <span style="{{a.circle}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{a.stroke}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.path}}"></path></svg></span>
+                          <span style="font-size: 11px; line-height: 1.2; text-align: center; color: {{a.labelColor}}">{{a.label}}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 28px">
+                    <sc-for list="{{formSwitches}}" as="w" hint-placeholder-count="2">
+                      <div style="display: flex; align-items: center; gap: 12px">
+                        <button onClick="{{w.toggle}}" role="switch" aria-checked="{{w.on}}" aria-label="{{w.label}}" style="{{w.sw}}"><span style="{{w.knob}}"></span></button>
+                        <span style="font-size: 14px">{{w.label}}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{formErr}}" hint-placeholder-val="{{false}}">
+                    <span role="alert" style="font-size: 13px; color: #E5484D">{{formErr}}</span>
+                  </sc-if>
+                  <div style="display: flex; gap: 10px; padding-top: 6px; border-top: 1px solid {{t.line}}; padding-top: 16px">
+                    <button onClick="{{saveDish}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Guardar prato</button>
+                    <button onClick="{{cancelForm}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Cancelar</button>
+                    <sc-if value="{{form.canDelete}}" hint-placeholder-val="{{true}}">
+                      <button onClick="{{deleteDish}}" style="margin-left: auto; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid #E5484D; background: {{form.delBg}}; color: {{form.delColor}}; font-size: 14px; font-weight: 500">{{form.delLabel}}</button>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{secCats}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; align-items: flex-start; gap: 16px">
+              <div style="flex: 1">
+                <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Separadores e categorias</h3>
+                <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">Os separadores são os botões do topo da carta (Carta, Vinhos, Bebidas…). Dentro de cada um, as categorias aparecem no menu lateral. Escreva o nome em português e, se quiser, as traduções. Uma categoria só aparece na carta quando tem pratos.</p>
+              </div>
+              <button onClick="{{addTab}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Novo separador</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 18px">
+              <sc-for list="{{tabCfgRows}}" as="tb" hint-placeholder-count="3">
+                <div style="border-radius: 18px; border: 1px solid {{t.line}}; background: {{t.surface}}; overflow: hidden">
+                  <div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid {{t.line}}">
+                    <span style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: {{accent}}; width: 86px">SEPARADOR</span>
+                    <input value="{{tb.pt}}" onChange="{{tb.onPT}}" aria-label="Nome do separador em português" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; flex: 1; font-weight: 600">
+                    <sc-for list="{{tb.trs}}" as="x" hint-placeholder-count="3">
+                      <input value="{{x.value}}" onChange="{{x.onChange}}" placeholder="{{x.ph}}" aria-label="{{x.aria}}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; width: 120px">
+                    </sc-for>
+                    <button onClick="{{tb.remove}}" aria-label="Eliminar separador" style="{{tb.delStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+                  </div>
+                  <div style="padding: 6px 16px 14px">
+                    <sc-for list="{{tb.cats}}" as="c" hint-placeholder-count="3">
+                      <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0">
+                        <span style="width: 86px; font-size: 12px; color: {{t.muted}}">{{c.count}}</span>
+                        <input value="{{c.pt}}" onChange="{{c.onPT}}" aria-label="Nome da categoria em português" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; flex: 1">
+                        <sc-for list="{{c.trs}}" as="x" hint-placeholder-count="3">
+                          <input value="{{x.value}}" onChange="{{x.onChange}}" placeholder="{{x.ph}}" aria-label="{{x.aria}}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; width: 120px">
+                        </sc-for>
+                        <sc-if value="{{c.showBrunch}}" hint-placeholder-val="{{false}}">
+                          <button onClick="{{c.toggleBrunch}}" style="{{c.brunchStyle}}">Brunch</button>
+                        </sc-if>
+                        <button onClick="{{c.remove}}" aria-label="Eliminar categoria" style="{{c.delStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+                      </div>
+                    </sc-for>
+                    <button onClick="{{tb.addCat}}" style="BTN2; margin-top: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar categoria</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{catMsg}}" hint-placeholder-val="{{false}}">
+              <p role="alert" style="margin: 14px 0 0; font-size: 13px; color: #E5484D">{{catMsg}}</p>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{secHours}}" hint-placeholder-val="{{true}}">
+            <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Horários da carta</h3>
+            <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">A carta muda sozinha conforme a hora: brunch, almoço e jantar mostram pratos diferentes. Pode também fixar um serviço, por exemplo num evento.</p>
+            <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap">
+              <sc-for list="{{modeChips}}" as="m" hint-placeholder-count="4">
+                <button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <sc-for list="{{hourRows}}" as="h" hint-placeholder-count="3">
+                <div style="{{h.box}}">
+                  <span style="width: 40px; height: 40px; border-radius: 999px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: {{t.bg}}; color: {{accent}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"></path></svg></span>
+                  <div style="width: 170px; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 16px; font-weight: 600">{{h.name}}</span>
+                    <span style="font-size: 12px; color: {{h.stateColor}}">{{h.state}}</span>
+                  </div>
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{t.muted}}">Das <input type="time" value="{{h.from}}" onChange="{{h.onFrom}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}"></label>
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{t.muted}}">às <input type="time" value="{{h.to}}" onChange="{{h.onTo}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}"></label>
+                  <button onClick="{{h.toggle}}" role="switch" aria-checked="{{h.on}}" aria-label="Ativar {{h.name}}" style="{{h.sw}}"><span style="{{h.knob}}"></span></button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{secSug}}" hint-placeholder-val="{{false}}">
+            <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Sugestão do dia</h3>
+            <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">Escolha um prato por dia da semana em cada serviço. A sugestão aparece em destaque no topo da carta e muda sozinha à meia-noite.</p>
+            <div style="display: flex; gap: 8px; margin-bottom: 18px">
+              <sc-for list="{{sugSvcChips}}" as="m" hint-placeholder-count="3">
+                <button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px">
+              <sc-for list="{{sugRows}}" as="r" hint-placeholder-count="7">
+                <div style="{{r.box}}">
+                  <span style="width: 150px; font-size: 14px; font-weight: 600; text-transform: capitalize">{{r.day}}</span>
+                  <div style="position: relative; width: 72px; height: 46px; flex-shrink: 0; border-radius: 8px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                  <select value="{{r.value}}" onChange="{{r.onChange}}" aria-label="Prato de {{r.day}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; flex: 1; height: 44px">
+                    <sc-for list="{{r.options}}" as="o" hint-placeholder-count="5">
+                      <option value="{{o.id}}">{{o.name}}</option>
+                    </sc-for>
+                  </select>
+                  <sc-if value="{{r.today}}" hint-placeholder-val="{{false}}">
+                    <span style="font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: {{accent}}; color: {{t.onAccent}}">HOJE</span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{secTr}}" hint-placeholder-val="{{false}}">
+            <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Traduções</h3>
+            <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">Cada prato é traduzido automaticamente ao ser guardado. Reveja as traduções e corrija à mão o que quiser: as suas correções nunca são substituídas pela tradução automática.</p>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap">
+              <sc-for list="{{trLangs}}" as="lg" hint-placeholder-count="3">
+                <button onClick="{{lg.pick}}" style="{{lg.style}}"><span aria-hidden="true" style="{{lg.flag}}"></span>{{lg.label}}</button>
+              </sc-for>
+              <span style="margin-left: 12px; font-size: 13px; color: {{t.muted}}">{{trProgress}}</span>
+              <div style="margin-left: auto; display: flex; gap: 6px">
+                <sc-for list="{{trFilters}}" as="f" hint-placeholder-count="3">
+                  <button onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="height: 6px; border-radius: 999px; background: {{t.surface}}; overflow: hidden; margin-bottom: 8px"><div style="{{trBar}}"></div></div>
+            <sc-for list="{{trRows}}" as="r" hint-placeholder-count="5">
+              <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.4fr) 150px; gap: 18px; align-items: start; padding: 16px 0; border-bottom: 1px solid {{t.line}}">
+                <div style="position: relative; width: 72px; height: 54px; border-radius: 10px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                <div style="display: flex; flex-direction: column; gap: 4px">
+                  <span style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}">PORTUGUÊS</span>
+                  <span style="font-size: 15px; font-weight: 600">{{r.ptName}}</span>
+                  <span style="font-size: 13px; line-height: 1.4; color: {{t.muted}}">{{r.ptShort}}</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <input value="{{r.name}}" onChange="{{r.onName}}" aria-label="Nome traduzido de {{r.ptName}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; font-weight: 600">
+                  <textarea onChange="{{r.onShort}}" value="{{r.short}}" rows="2" aria-label="Descrição traduzida de {{r.ptName}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; height: 58px; padding: 8px 10px; resize: none; line-height: 1.4"></textarea>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+                  <span style="{{r.badgeStyle}}">{{r.badge}}</span>
+                  <sc-if value="{{r.canApprove}}" hint-placeholder-val="{{true}}">
+                    <button onClick="{{r.approve}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 13px; font-weight: 500">Marcar como revista</button>
+                  </sc-if>
+                  <sc-if value="{{r.edited}}" hint-placeholder-val="{{false}}">
+                    <button onClick="{{r.reset}}" style="height: 36px; padding: 0 14px; border: none; background: transparent; color: {{t.muted}}; font-size: 13px; text-decoration: underline">Repor automática</button>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <sc-if value="{{secTablet}}" hint-placeholder-val="{{false}}">
+            <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Este tablet</h3>
+            <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">Cada tablet fica associado a uma mesa. O número não aparece ao cliente: serve para a equipa saber de onde vem cada chamada.</p>
+            <div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+              <div style="display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.line}}">
+                <label style="flex: 1; display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 600">Número da mesa<input value="{{tableNo}}" onChange="{{fTable}}" inputMode="numeric" aria-label="Número da mesa" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; width: 110px; text-align: center; font-size: 18px; font-weight: 600"></label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.line}}">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+                  <span style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600">Botão "Chamar funcionário"<span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; border: 1px solid {{accent}}; color: {{accent}}">EM BREVE</span></span>
+                  <span style="font-size: 13px; color: {{t.muted}}">Disponível numa próxima versão. Vai permitir aos clientes chamar a equipa, pedir a conta ou pedir ajuda a partir da mesa.</span>
+                </div>
+                <button onClick="{{toggleCallEnabled}}" role="switch" aria-checked="{{callEnabledTxt}}" aria-disabled="true" disabled aria-label="Botão chamar funcionário (em breve)" style="{{callSw}}"><span style="width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3)"></span></button>
+              </div>
+              <div style="padding: 18px 20px; border-radius: 16px; background: {{t.surface}}; border: 1px solid {{kioskBorder}}; display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; align-items: center; gap: 16px">
+                  <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{kioskIconBg}}; color: {{kioskIconColor}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+                  <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+                    <span style="font-size: 15px; font-weight: 600">Modo quiosque</span>
+                    <span style="font-size: 13px; line-height: 1.45; color: {{t.muted}}">Prende o tablet a esta app: o cliente não consegue sair, abrir outras apps nem mexer nas definições do Android. Para sair é preciso o PIN.</span>
+                  </div>
+                  <button onClick="{{toggleKiosk}}" role="switch" aria-checked="{{kioskTxt}}" aria-label="Modo quiosque" style="{{kioskSw}}"><span style="width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3)"></span></button>
+                </div>
+                <sc-if value="{{kiosk}}" hint-placeholder-val="{{false}}">
+                  <div style="margin: 12px 0 0 56px; display: flex; flex-direction: column">
+                    <sc-for list="{{kioskOpts}}" as="ko" hint-placeholder-count="5">
+                      <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid {{t.line}}">
+                        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+                          <span style="font-size: 14px; font-weight: 500">{{ko.label}}</span>
+                          <span style="font-size: 12px; color: {{t.muted}}">{{ko.hint}}</span>
+                        </div>
+                        <button onClick="{{ko.toggle}}" role="switch" aria-checked="{{ko.on}}" aria-label="{{ko.label}}" style="{{ko.sw}}"><span style="width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3)"></span></button>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="padding: 16px 20px; border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; flex-direction: column; gap: 3px">
+                  <span style="font-size: 15px; font-weight: 600">PIN das definições</span>
+                  <span style="font-size: 13px; color: {{t.muted}}">É pedido ao tocar na engrenagem e para sair do modo quiosque. Use 4 algarismos.</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <input value="{{pinNew}}" onChange="{{fPinNew}}" type="password" inputMode="numeric" maxLength="4" placeholder="Novo PIN" aria-label="Novo PIN" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; width: 140px; letter-spacing: .3em; text-align: center">
+                  <input value="{{pinNew2}}" onChange="{{fPinNew2}}" type="password" inputMode="numeric" maxLength="4" placeholder="Repetir" aria-label="Repetir o novo PIN" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; width: 140px; letter-spacing: .3em; text-align: center">
+                  <button onClick="{{savePin}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600">Guardar PIN</button>
+                  <span style="font-size: 13px; color: {{pinSaveColor}}">{{pinSaveMsg}}</span>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{secLook}}" hint-placeholder-val="{{false}}">
+            <h3 style="margin: 0 0 6px; font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600">Aparência</h3>
+            <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: {{t.muted}}; max-width: 640px">Escolha o tema, a cor de destaque e o tipo de letra da carta.</p>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">IDENTIDADE</div>
+            <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 26px; max-width: 820px">
+              <div style="width: 96px; height: 96px; flex-shrink: 0; border-radius: 16px; border: 1px dashed {{t.muted}}; background: {{t.surface}}; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; color: {{t.muted}}">
+                <sc-if value="{{logo}}" hint-placeholder-val="{{false}}"><img src="{{logo}}" alt="Logótipo" style="width: 100%; height: 100%; object-fit: contain"></sc-if>
+                <sc-if value="{{noLogo}}" hint-placeholder-val="{{true}}"><span>Logótipo</span></sc-if>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <label style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Carregar logótipo<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" onChange="{{onLogo}}" style="display: none"></label>
+                  <sc-if value="{{logo}}" hint-placeholder-val="{{false}}"><button onClick="{{clearLogo}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Remover</button></sc-if>
+                  <span style="font-size: 12px; color: {{t.muted}}">PNG transparente ou SVG · máximo 1 MB</span>
+                </div>
+                <sc-if value="{{logoErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #E5484D">{{logoErr}}</span></sc-if>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.muted}}">Nome do restaurante<input value="{{restName}}" onChange="{{fRestName}}" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}"></label>
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.muted}}">Subtítulo<input value="{{restSub}}" onChange="{{fRestSub}}" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}"></label>
+                </div>
+              </div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">IMAGEM DE FUNDO</div>
+            <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 26px">
+              <div style="{{bgPreview}}"><sc-if value="{{noBg}}" hint-placeholder-val="{{true}}"><span>Sem imagem</span></sc-if></div>
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <label style="height: 42px; padding: 0 18px; border-radius: 999px; border: none; background: {{accent}}; color: {{t.onAccent}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Carregar imagem<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{onBg}}" style="display: none"></label>
+                  <sc-if value="{{hasBg}}" hint-placeholder-val="{{false}}"><button onClick="{{clearBg}}" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Remover</button></sc-if>
+                </div>
+                <span style="font-size: 12px; color: {{t.muted}}">JPG, PNG ou WebP · máximo 3 MB · recomendado 2560 × 1600 px</span>
+                <sc-if value="{{bgErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #E5484D">{{bgErr}}</span></sc-if>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <span style="font-size: 13px; color: {{t.muted}}; margin-right: 4px">Escurecer para leitura</span>
+                  <sc-for list="{{overlayChips}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+                </div>
+              </div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">TEMA</div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 720px; margin-bottom: 26px">
+              <sc-for list="{{themeCards}}" as="tc" hint-placeholder-count="3">
+                <button onClick="{{tc.pick}}" style="{{tc.box}}">
+                  <div style="{{tc.preview}}">
+                    <span style="{{tc.bar1}}"></span><span style="{{tc.bar2}}"></span><span style="{{tc.bar3}}"></span>
+                  </div>
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600">{{tc.name}}<sc-if value="{{tc.hasBadge}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: {{accent}}; color: {{t.onAccent}}">{{tc.badge}}</span></sc-if></span>
+                </button>
+              </sc-for>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">COR DE DESTAQUE</div>
+            <div style="display: flex; gap: 12px; margin-bottom: 26px">
+              <sc-for list="{{accentSw}}" as="a" hint-placeholder-count="4">
+                <button onClick="{{a.pick}}" aria-label="Cor {{a.hex}}" style="{{a.style}}"></button>
+              </sc-for>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">TIPO DE LETRA DOS TÍTULOS</div>
+            <div style="display: flex; gap: 10px; margin-bottom: 22px">
+              <sc-for list="{{typeChips}}" as="ty" hint-placeholder-count="3">
+                <button onClick="{{ty.pick}}" style="{{ty.style}}">{{ty.label}}</button>
+              </sc-for>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">TIPO DE LETRA DO TEXTO</div>
+            <div style="display: flex; gap: 10px; margin-bottom: 22px">
+              <sc-for list="{{bodyChips}}" as="ty" hint-placeholder-count="2">
+                <button onClick="{{ty.pick}}" style="{{ty.style}}">{{ty.label}}</button>
+              </sc-for>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">TAMANHO DO TEXTO NA CARTA</div>
+            <div style="display: flex; gap: 10px">
+              <sc-for list="{{sizeChips}}" as="ty" hint-placeholder-count="4">
+                <button onClick="{{ty.pick}}" style="{{ty.style}}">{{ty.label}}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{false}}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 68px; transform: translateX(-50%); padding: 14px 22px; border-radius: 999px; background: {{t.text}}; color: {{t.bg}}; font-size: 14px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.25)">{{toast}}</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Noite","Linho","Oliva","Revista","Galeria"],"default":"Noite","section":"Aspeto"},"accent":{"editor":"color","options":["#E0A43A","#D9654B","#7BA05B","#5B8DEF"],"default":"#E0A43A","section":"Aspeto"},"typeface":{"editor":"enum","options":["Clássica","Moderna"],"default":"Clássica","section":"Aspeto"},"servico":{"editor":"enum","options":["Automático","Brunch","Almoço","Jantar"],"default":"Automático","section":"Horário"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'carta', cat: 'entradas', sel: 'polvo', lang: 'PT', diets: [], opt: 0, toast: '', battery: 1, charging: true, syncing: false, lastSync: new Date(), pinOpen: false, pin: '', pinErr: false, setOpen: false, setTab: 'pratos', mode: null, hours: { brunch: { from: '09:00', to: '12:00', on: true }, almoco: { from: '12:00', to: '17:00', on: true }, jantar: { from: '19:00', to: '23:00', on: true } }, sugPlan: null, sugSvc: 'almoco', trLang: 'EN', trFilter: 'all', trEdits: {}, reviewed: {}, themeO: null, accentO: null, typeO: null, bodyO: null, sizeO: 1, logo: '', logoErr: '', restName: 'Casa do Largo', restSub: 'Cozinha de autor', bgImg: '', bgErr: '', overlay: 0.82, dishEdits: {}, extra: [], deleted: [], callOpen: false, call: null, tableNo: '12', callEnabled: false, kiosk: false, kioskOpts: { lockNav: true, autostart: true, screenOn: true, hideBars: true, idleReset: true }, pinCode: '1234', pinNew: '', pinNew2: '', pinSaveMsg: '', pinSaveOk: false, dishTab: 'carta', tabsCfg: null, catMsg: '', form: null, formErr: '', photoErr: '', confirmDel: '' };
+  }
+  componentDidMount() {
+    try {
+      if (navigator.getBattery) navigator.getBattery().then((b) => {
+        const upd = () => this.setState({ battery: b.level, charging: b.charging });
+        upd(); b.addEventListener('levelchange', upd); b.addEventListener('chargingchange', upd);
+      }).catch(() => {});
+    } catch (e) {}
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._r); clearTimeout(this._c1); clearTimeout(this._c2); }
+  flash(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2200);
+  }
+  renderVals() {
+    const s = this.state;
+    const accent = s.accentO || (this.props.accent ?? '#E0A43A');
+    const themes = {
+      Noite: { scheme: 'dark', bg: '#15130F', surface: '#1F1C17', text: '#F4EFE6', muted: '#B3AA9B', line: '#332E26', tileL: 24, onAccent: '#15130F' },
+      Linho: { scheme: 'light', bg: '#F7F3EC', surface: '#FFFFFF', text: '#221E18', muted: '#6B6255', line: '#E4DCCF', tileL: 86, onAccent: '#15130F' },
+      Oliva: { scheme: 'dark', bg: '#1B211A', surface: '#232B21', text: '#EEF0E6', muted: '#AEB5A3', line: '#344032', tileL: 26, onAccent: '#15130F' },
+      Revista: { layout: 'revista', font: 'Elegante', scheme: 'light', bg: '#F3EEE4', surface: '#FBF8F2', text: '#1B1A17', muted: '#5C574D', line: '#D8CFBF', tileL: 82, onAccent: '#15130F' },
+      Galeria: { layout: 'galeria', font: 'Moderna', scheme: 'dark', bg: '#0D0D0D', surface: '#171717', text: '#F5F5F5', muted: '#A3A3A3', line: '#2A2A2A', tileL: 20, onAccent: '#15130F' }
+    };
+    const themeName = s.themeO || (this.props.theme ?? 'Noite');
+    const t = themes[themeName] || themes.Noite;
+    const layout = t.layout || 'classico';
+    const typeName = s.typeO || t.font || (this.props.typeface ?? 'Clássica');
+    const classic = typeName === 'Clássica';
+    const TITLE_FONTS = { 'Clássica': "'Fraunces', Georgia, serif", 'Elegante': "'Playfair Display', Georgia, serif", 'Moderna': "'Space Grotesk', 'Inter', sans-serif" };
+    const BODY_FONTS = { 'Inter': "'Inter', system-ui, sans-serif", 'DM Sans': "'DM Sans', system-ui, sans-serif" };
+    const fontDisplay = TITLE_FONTS[typeName] || TITLE_FONTS['Clássica'];
+    const fontBody = BODY_FONTS[s.bodyO || 'Inter'];
+    const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ');
+    const rootBg = s.bgImg ? 'linear-gradient(rgba(' + hexRgb(t.bg) + ', ' + s.overlay + '), rgba(' + hexRgb(t.bg) + ', ' + s.overlay + ')), url("' + s.bgImg + '") center / cover no-repeat' : t.bg;
+
+    const I18N = {
+      PT: { carta: 'Carta', vinhos: 'Vinhos', bebidas: 'Bebidas', sobremesas: 'Sobremesas', waiter: 'Chamar empregado', order: 'Pedido', table: 'Mesa', guests: 'pessoas', allergyNote: 'Tem alergias? Fale connosco antes de pedir.', show: 'Mostrar só', empty: 'Nenhum prato corresponde aos filtros.', chef: 'SUGESTÃO DO CHEF', photo: 'Foto do prato', allergens: 'Alergénios', pairing: 'Combina com', add: 'Adicionar', yourOrder: 'O seu pedido', cartEmpty: 'Ainda não escolheu nada.', total: 'Total', send: 'Enviar para a cozinha', sent: 'Pedido enviado para a cozinha', called: 'Um empregado vem já à sua mesa', added: 'Adicionado ao pedido', veg: 'Vegetariano', vegan: 'Vegano', gf: 'Sem glúten', lf: 'Sem lactose', entradas: 'Entradas', peixe: 'Peixe', carne: 'Carne', vegetal: 'Vegetariano', tintos: 'Tintos', brancos: 'Brancos e espumantes', frescas: 'Frescas', quentes: 'Quentes' },
+      EN: { carta: 'Menu', vinhos: 'Wines', bebidas: 'Drinks', sobremesas: 'Desserts', waiter: 'Call waiter', order: 'Order', table: 'Table', guests: 'guests', allergyNote: 'Allergies? Please ask us before ordering.', show: 'Show only', empty: 'No dishes match the filters.', chef: "CHEF'S PICK", photo: 'Dish photo', allergens: 'Allergens', pairing: 'Pairs with', add: 'Add', yourOrder: 'Your order', cartEmpty: 'Nothing chosen yet.', total: 'Total', send: 'Send to kitchen', sent: 'Order sent to the kitchen', called: 'A waiter is on the way', added: 'Added to order', veg: 'Vegetarian', vegan: 'Vegan', gf: 'Gluten-free', lf: 'Lactose-free', entradas: 'Starters', peixe: 'Fish', carne: 'Meat', vegetal: 'Vegetarian', tintos: 'Reds', brancos: 'Whites & sparkling', frescas: 'Cold', quentes: 'Hot' },
+      FR: { carta: 'La carte', vinhos: 'Vins', bebidas: 'Boissons', sobremesas: 'Desserts', waiter: 'Appeler un serveur', order: 'Commande', table: 'Table', guests: 'couverts', allergyNote: 'Allergies ? Parlez-nous-en avant de commander.', show: 'Afficher', empty: 'Aucun plat ne correspond.', chef: 'SUGGESTION DU CHEF', photo: 'Photo du plat', allergens: 'Allergènes', pairing: 'Accord', add: 'Ajouter', yourOrder: 'Votre commande', cartEmpty: 'Rien de choisi pour le moment.', total: 'Total', send: 'Envoyer en cuisine', sent: 'Commande envoyée en cuisine', called: 'Un serveur arrive', added: 'Ajouté à la commande', veg: 'Végétarien', vegan: 'Végan', gf: 'Sans gluten', lf: 'Sans lactose', entradas: 'Entrées', peixe: 'Poissons', carne: 'Viandes', vegetal: 'Végétarien', tintos: 'Rouges', brancos: 'Blancs et bulles', frescas: 'Fraîches', quentes: 'Chaudes' },
+      ES: { carta: 'Carta', vinhos: 'Vinos', bebidas: 'Bebidas', sobremesas: 'Postres', waiter: 'Llamar camarero', order: 'Pedido', table: 'Mesa', guests: 'personas', allergyNote: '¿Alergias? Pregúntenos antes de pedir.', show: 'Mostrar solo', empty: 'Ningún plato coincide.', chef: 'SUGERENCIA DEL CHEF', photo: 'Foto del plato', allergens: 'Alérgenos', pairing: 'Marida con', add: 'Añadir', yourOrder: 'Su pedido', cartEmpty: 'Aún no ha elegido nada.', total: 'Total', send: 'Enviar a cocina', sent: 'Pedido enviado a cocina', called: 'Un camarero va enseguida', added: 'Añadido al pedido', veg: 'Vegetariano', vegan: 'Vegano', gf: 'Sin gluten', lf: 'Sin lactosa', entradas: 'Entrantes', peixe: 'Pescado', carne: 'Carne', vegetal: 'Vegetariano', tintos: 'Tintos', brancos: 'Blancos y espumosos', frescas: 'Frías', quentes: 'Calientes' }
+    };
+    const SVL = {
+      PT: { sold: 'ESGOTADO', salgados: 'Salgados', doces: 'Doces', brunch: 'Brunch', almoco: 'Almoço', jantar: 'Jantar', sug: 'SUGESTÃO DO DIA', see: 'Ver prato', until: 'até às' },
+      EN: { sold: 'SOLD OUT', salgados: 'Savoury', doces: 'Sweet', brunch: 'Brunch', almoco: 'Lunch', jantar: 'Dinner', sug: 'DISH OF THE DAY', see: 'See dish', until: 'until' },
+      FR: { sold: 'ÉPUISÉ', salgados: 'Salé', doces: 'Sucré', brunch: 'Brunch', almoco: 'Déjeuner', jantar: 'Dîner', sug: 'SUGGESTION DU JOUR', see: 'Voir le plat', until: "jusqu'à" },
+      ES: { sold: 'AGOTADO', salgados: 'Salados', doces: 'Dulces', brunch: 'Brunch', almoco: 'Almuerzo', jantar: 'Cena', sug: 'SUGERENCIA DEL DÍA', see: 'Ver plato', until: 'hasta las' }
+    };
+    const L = Object.assign({}, I18N[s.lang], SVL[s.lang]);
+    const SERVICES = {
+      brunch: { icon: 'M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2' },
+      almoco: { icon: 'M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z' },
+      jantar: { icon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' }
+    };
+    const forced = { 'Brunch': 'brunch', 'Almoço': 'almoco', 'Jantar': 'jantar' }[this.props.servico ?? 'Automático'];
+    const mins = (hm) => { const [h, m] = (hm || '00:00').split(':').map(Number); return h * 60 + m; };
+    const nowD = new Date(); const nowM = nowD.getHours() * 60 + nowD.getMinutes();
+    const order = ['brunch', 'almoco', 'jantar'];
+    const activeSv = order.filter((k) => s.hours[k].on);
+    const autoSv = activeSv.find((k) => nowM >= mins(s.hours[k].from) && nowM < mins(s.hours[k].to)) || activeSv.find((k) => mins(s.hours[k].from) > nowM) || activeSv[activeSv.length - 1] || 'almoco';
+    const modeNow = s.mode || (forced ? forced : 'auto');
+    const service = modeNow === 'auto' ? autoSv : modeNow;
+    const SV = Object.assign({}, SERVICES[service], s.hours[service]);
+    const locale = { PT: 'pt-PT', EN: 'en-GB', FR: 'fr-FR', ES: 'es-ES' }[s.lang];
+    const weekday = new Date().toLocaleDateString(locale, { weekday: 'long' });
+    const svc = { name: L[service], hours: SV.from + ' – ' + SV.to, icon: SV.icon };
+    const CT = {
+      PT: { btn: 'Chamar funcionário', title: 'Como podemos ajudar?', call: 'Chamar um funcionário', bill: 'Pedir a conta', help: 'Ajuda com a carta', waiting: 'A aguardar', onway: 'A caminho', cancel: 'Cancelar chamada', sentT: 'Pedido enviado', sentS: 'A equipa já foi avisada.', ackT: 'Um funcionário vem a caminho', ackS: 'Obrigado pela paciência.', sent: 'Pedido enviado à equipa', cancelled: 'Chamada cancelada' },
+      EN: { btn: 'Call staff', title: 'How can we help?', call: 'Call a member of staff', bill: 'Ask for the bill', help: 'Help with the menu', waiting: 'Waiting', onway: 'On the way', cancel: 'Cancel request', sentT: 'Request sent', sentS: 'The team has been notified.', ackT: 'Someone is on the way', ackS: 'Thank you for your patience.', sent: 'Request sent to the team', cancelled: 'Request cancelled' },
+      FR: { btn: 'Appeler le personnel', title: 'Comment pouvons-nous aider ?', call: 'Appeler un serveur', bill: "Demander l'addition", help: 'Aide avec la carte', waiting: 'En attente', onway: 'En route', cancel: "Annuler l'appel", sentT: 'Demande envoyée', sentS: "L'équipe a été prévenue.", ackT: 'Un serveur arrive', ackS: 'Merci de votre patience.', sent: "Demande envoyée à l'équipe", cancelled: 'Appel annulé' },
+      ES: { btn: 'Llamar al personal', title: '¿Cómo podemos ayudar?', call: 'Llamar a un camarero', bill: 'Pedir la cuenta', help: 'Ayuda con la carta', waiting: 'Esperando', onway: 'En camino', cancel: 'Cancelar llamada', sentT: 'Solicitud enviada', sentS: 'El equipo ya está avisado.', ackT: 'Un camarero va en camino', ackS: 'Gracias por su paciencia.', sent: 'Solicitud enviada al equipo', cancelled: 'Llamada cancelada' }
+    };
+    const C = CT[s.lang];
+    const R = { PT: ['Atualizar', 'A atualizar…', 'Carta atualizada', 'Atualizada às', 'Bateria'], EN: ['Refresh', 'Refreshing…', 'Menu updated', 'Updated at', 'Battery'], FR: ['Actualiser', 'Actualisation…', 'Carte à jour', 'Mise à jour à', 'Batterie'], ES: ['Actualizar', 'Actualizando…', 'Carta actualizada', 'Actualizada a las', 'Batería'] }[s.lang];
+    const hhmm = (d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    const pct = Math.round(s.battery * 100);
+    const battColor = pct <= 20 ? '#E5484D' : (s.charging ? accent : t.text);
+
+    const BASE = [
+      { id: 'polvo', tab: 'carta', cat: 'entradas', name: 'Polvo braseado', price: 14.5, hue: 18, short: 'Batata-doce fumada, azeite de pimentão.', desc: 'Polvo cozido lentamente e braseado na grelha, sobre puré de batata-doce fumada e azeite de pimentão da casa.', flags: ['gf', 'lf'], allergens: ['Moluscos'], pairing: 'Alvarinho Monção 2023 · copo 6,00 €', chef: true },
+      { id: 'burrata', tab: 'carta', cat: 'entradas', name: 'Burrata e tomate antigo', price: 12, hue: 95, short: 'Tomate da época, manjericão, pão de fermentação lenta.', desc: 'Burrata cremosa com tomate antigo da época, manjericão fresco e pão de fermentação lenta.', flags: ['veg'], allergens: ['Leite', 'Glúten'], pairing: 'Espumante Bairrada Bruto · copo 5,50 €' },
+      { id: 'croquete', tab: 'carta', cat: 'entradas', name: 'Croquetes de alheira', price: 8.5, hue: 35, short: 'Quatro unidades, maionese de mostarda antiga.', desc: 'Croquetes estaladiços de alheira com maionese de mostarda antiga.', flags: [], allergens: ['Glúten', 'Ovo', 'Mostarda'], pairing: 'Douro Tinto Reserva 2020 · copo 6,50 €' },
+      { id: 'robalo', tab: 'carta', cat: 'peixe', name: 'Robalo do mar grelhado', price: 24, hue: 200, short: 'Legumes da horta, molho de manteiga e limão.', desc: 'Robalo de mar grelhado inteiro ou em filete, com legumes da horta e molho de manteiga e limão.', flags: ['gf'], allergens: ['Peixe', 'Leite'], pairing: 'Alvarinho Monção 2023 · copo 6,00 €' },
+      { id: 'lingueirao', tab: 'carta', cat: 'peixe', name: 'Arroz de lingueirão', price: 22, hue: 30, short: 'Malandrinho, coentros, para partilhar a dois.', desc: 'Arroz malandrinho de lingueirão com coentros frescos. Serve duas pessoas.', flags: ['gf', 'lf'], allergens: ['Moluscos', 'Aipo'], pairing: 'Espumante Bairrada Bruto · copo 5,50 €', chef: true },
+      { id: 'bochecha', tab: 'carta', cat: 'carne', name: 'Bochecha de porco preto', price: 21, hue: 12, short: 'Estufada em vinho tinto, puré de castanha.', desc: 'Bochecha de porco preto estufada oito horas em vinho tinto, com puré de castanha e grelos salteados.', flags: ['gf'], allergens: ['Leite', 'Sulfitos'], pairing: 'Douro Tinto Reserva 2020 · copo 6,50 €' },
+      { id: 'vitela', tab: 'carta', cat: 'carne', name: 'Lombo de vitela maturado', price: 28.5, hue: 5, short: '300 g, batata a murro, esparregado.', desc: 'Lombo de vitela maturado 30 dias, grelhado na brasa, com batata a murro e esparregado.', flags: ['gf'], allergens: ['Leite'], pairing: 'Douro Tinto Reserva 2020 · copo 6,50 €', options: ['Mal passado', 'Médio', 'Bem passado'], optTitle: 'Ponto da carne' },
+      { id: 'risotto', tab: 'carta', cat: 'vegetal', name: 'Risotto de cogumelos', price: 18, hue: 45, short: 'Cogumelos silvestres, parmesão, tomilho-limão.', desc: 'Risotto cremoso de cogumelos silvestres, parmesão curado e tomilho-limão.', flags: ['veg', 'gf'], allergens: ['Leite', 'Sulfitos'], pairing: 'Alvarinho Monção 2023 · copo 6,00 €' },
+      { id: 'caril', tab: 'carta', cat: 'vegetal', name: 'Caril de grão e abóbora', price: 16, hue: 38, short: 'Leite de coco, arroz basmati, coentros. Picante.', desc: 'Caril suave-picante de grão e abóbora assada com leite de coco, arroz basmati e coentros.', flags: ['veg', 'vegan', 'gf', 'lf'], allergens: [] },
+      { id: 'nata', tab: 'carta', cat: 'sobremesas', name: 'Pastel de nata da casa', price: 4.5, hue: 42, short: 'Saído do forno, canela à parte.', desc: 'Pastel de nata feito todas as manhãs, servido morno com canela à parte.', flags: ['veg'], allergens: ['Glúten', 'Ovo', 'Leite'], pairing: 'Porto Tawny 10 anos · copo 5,00 €' },
+      { id: 'mousse', tab: 'carta', cat: 'sobremesas', name: 'Mousse de chocolate 70%', price: 6.5, hue: 20, short: 'Flor de sal, azeite virgem extra.', desc: 'Mousse de chocolate negro 70% com flor de sal e um fio de azeite virgem extra.', flags: ['veg', 'gf'], allergens: ['Ovo', 'Leite'], pairing: 'Porto Tawny 10 anos · copo 5,00 €', chef: true },
+      { id: 'douro', tab: 'vinhos', cat: 'tintos', name: 'Douro Tinto Reserva 2020', price: 28, hue: 345, short: 'Touriga Nacional e Touriga Franca, 14 meses em barrica.', desc: 'Tinto do Douro de Touriga Nacional e Touriga Franca, estagiado 14 meses em barrica de carvalho francês.', sizes: [{ kind: 'garrafa', cl: 75, price: 28 }, { kind: 'copo_vinho', cl: 15, price: 6.5 }], flags: ['veg', 'gf'], allergens: ['Sulfitos'] },
+      { id: 'alvarinho', tab: 'vinhos', cat: 'brancos', name: 'Alvarinho Monção 2023', price: 24, hue: 60, short: 'Fresco, mineral e cítrico.', desc: 'Alvarinho de Monção e Melgaço, fresco, mineral e com notas cítricas.', sizes: [{ kind: 'garrafa', cl: 75, price: 24 }, { kind: 'copo_vinho', cl: 15, price: 6 }], flags: ['veg', 'gf'], allergens: ['Sulfitos'] },
+      { id: 'espumante', tab: 'vinhos', cat: 'brancos', name: 'Espumante Bairrada Bruto', price: 26, hue: 50, short: 'Baga e Bical, método clássico.', desc: 'Espumante bruto da Bairrada, de Baga e Bical, feito pelo método clássico.', sizes: [{ kind: 'garrafa', cl: 75, price: 26 }, { kind: 'flute', cl: 12, price: 5.5 }], flags: ['veg', 'gf'], allergens: ['Sulfitos'] },
+      { id: 'limonada', tab: 'bebidas', cat: 'frescas', name: 'Limonada de hortelã', price: 4, hue: 110, short: 'Feita na hora, pouco açúcar.', desc: 'Limonada feita na hora com hortelã fresca e pouco açúcar.', sizes: [{ kind: 'copo', cl: 40, price: 4 }, { kind: 'jarro', cl: 100, price: 9 }], flags: ['veg', 'vegan', 'gf', 'lf'], allergens: [] },
+      { id: 'agua', tab: 'bebidas', cat: 'frescas', name: 'Água com gás', price: 2.5, hue: 190, short: 'Natural ou fresca.', desc: 'Água mineral gaseificada.', sizes: [{ kind: 'garrafa', cl: 50, price: 2.5 }, { kind: 'garrafa', cl: 100, price: 4 }], flags: ['veg', 'vegan', 'gf', 'lf'], allergens: [] },
+      { id: 'cafe', tab: 'bebidas', cat: 'quentes', name: 'Café', price: 1.2, hue: 25, short: 'Lote da casa.', desc: 'Café expresso de lote da casa.', sizes: [{ kind: 'chavena', cl: 3, price: 1.2 }], flags: ['veg', 'vegan', 'gf', 'lf'], allergens: [] },
+      { id: 'ovos', tab: 'carta', cat: 'salgados', svc: ['brunch'], name: 'Ovos Benedict', price: 11.5, hue: 45, short: 'Ovos escalfados, molho holandês, muffin inglês.', desc: 'Dois ovos escalfados sobre muffin inglês tostado, com molho holandês e cebolinho.', flags: ['veg'], allergens: ['Ovo', 'Glúten', 'Leite'], pairing: 'Limonada de hortelã · 4,00 €', chef: true },
+      { id: 'abacate', tab: 'carta', cat: 'salgados', svc: ['brunch'], name: 'Tosta de abacate', price: 9.5, hue: 90, short: 'Pão de fermentação lenta, sementes de sésamo, lima.', desc: 'Abacate laminado sobre pão de fermentação lenta tostado, sementes de sésamo, lima e malagueta.', flags: ['veg', 'vegan', 'lf'], allergens: ['Glúten', 'Sésamo'], pairing: 'Limonada de hortelã · 4,00 €' },
+      { id: 'panquecas', tab: 'carta', cat: 'doces', svc: ['brunch'], name: 'Panquecas de frutos vermelhos', price: 8.5, hue: 30, short: 'Xarope de ácer, natas batidas.', desc: 'Três panquecas fofas com frutos vermelhos, xarope de ácer e natas batidas.', flags: ['veg'], allergens: ['Glúten', 'Ovo', 'Leite'], pairing: 'Café · 1,20 €' },
+      { id: 'granola', tab: 'carta', cat: 'doces', svc: ['brunch'], name: 'Iogurte, granola e mel', price: 6.5, hue: 200, short: 'Granola da casa, mel de rosmaninho.', desc: 'Iogurte grego com granola da casa, frutos vermelhos e mel de rosmaninho.', flags: ['veg'], allergens: ['Leite', 'Frutos de casca rija', 'Glúten'], pairing: 'Café · 1,20 €' }
+    ];
+    const DATA = BASE.filter((d) => !s.deleted.includes(d.id)).map((d) => s.dishEdits[d.id] ? Object.assign({}, d, s.dishEdits[d.id]) : d).concat(s.extra.filter((d) => !s.deleted.includes(d.id)));
+    const TR = {
+      polvo: { EN: ['Chargrilled octopus', 'Smoked sweet potato, paprika oil.'], FR: ['Poulpe braisé', 'Patate douce fumée, huile au paprika.'], ES: ['Pulpo a la brasa', 'Boniato ahumado, aceite de pimentón.'] },
+      burrata: { EN: ['Burrata and heirloom tomato', 'Seasonal tomato, basil, sourdough bread.'], FR: ['Burrata et tomate ancienne', 'Tomate de saison, basilic, pain au levain.'], ES: ['Burrata y tomate antiguo', 'Tomate de temporada, albahaca, pan de masa madre.'] },
+      croquete: { EN: ['Alheira croquettes', 'Four pieces, wholegrain mustard mayo.'], FR: ["Croquettes d'alheira", "Quatre pièces, mayonnaise à la moutarde à l'ancienne."], ES: ['Croquetas de alheira', 'Cuatro unidades, mayonesa de mostaza antigua.'] },
+      robalo: { EN: ['Grilled wild sea bass', 'Garden vegetables, lemon butter sauce.'], FR: ['Bar de ligne grillé', 'Légumes du potager, beurre citronné.'], ES: ['Lubina salvaje a la parrilla', 'Verduras de la huerta, mantequilla y limón.'] },
+      lingueirao: { EN: ['Razor clam rice', 'Soupy rice, coriander, for two.'], FR: ['Riz aux couteaux', 'Riz crémeux, coriandre, pour deux.'], ES: ['Arroz de navajas', 'Arroz meloso, cilantro, para dos.'] },
+      bochecha: { EN: ['Black pork cheek', 'Braised in red wine, chestnut purée.'], FR: ['Joue de porc noir', 'Braisée au vin rouge, purée de châtaigne.'], ES: ['Carrillera de cerdo ibérico', 'Guisada en vino tinto, puré de castaña.'] },
+      vitela: { EN: ['Dry-aged veal loin', '300 g, crushed potatoes, creamed greens.'], FR: ['Longe de veau maturée', '300 g, pommes écrasées, épinards.'], ES: ['Lomo de ternera madurado', '300 g, patatas al puño, espinacas.'] },
+      risotto: { EN: ['Wild mushroom risotto', 'Parmesan, lemon thyme.'], FR: ['Risotto aux champignons', 'Champignons des bois, parmesan, thym citron.'], ES: ['Risotto de setas', 'Setas silvestres, parmesano, tomillo limón.'] },
+      caril: { EN: ['Chickpea and pumpkin curry', 'Coconut milk, basmati rice, coriander. Spicy.'], FR: ['Curry de pois chiches et courge', 'Lait de coco, riz basmati, coriandre. Épicé.'], ES: ['Curry de garbanzos y calabaza', 'Leche de coco, arroz basmati, cilantro. Picante.'] },
+      nata: { EN: ['House custard tart', 'Fresh from the oven, cinnamon on the side.'], FR: ['Pastel de nata maison', 'Sorti du four, cannelle à part.'], ES: ['Pastel de nata de la casa', 'Recién horneado, canela aparte.'] },
+      mousse: { EN: ['70% chocolate mousse', 'Sea salt flakes, extra virgin olive oil.'], FR: ['Mousse au chocolat 70 %', "Fleur de sel, huile d'olive vierge extra."], ES: ['Mousse de chocolate 70 %', 'Flor de sal, aceite de oliva virgen extra.'] },
+      douro: { EN: ['Douro Red Reserva 2020', 'Touriga Nacional and Touriga Franca, 14 months in oak.'], FR: ['Douro Rouge Reserva 2020', 'Touriga Nacional et Touriga Franca, 14 mois en fût.'], ES: ['Douro Tinto Reserva 2020', 'Touriga Nacional y Touriga Franca, 14 meses en barrica.'] },
+      alvarinho: { EN: ['Alvarinho Monção 2023', 'Fresh, mineral and citrus.'], FR: ['Alvarinho Monção 2023', 'Frais, minéral et agrumes.'], ES: ['Alvarinho Monção 2023', 'Fresco, mineral y cítrico.'] },
+      espumante: { EN: ['Bairrada Brut sparkling', 'Baga and Bical, traditional method.'], FR: ['Mousseux Bairrada Brut', 'Baga et Bical, méthode traditionnelle.'], ES: ['Espumoso Bairrada Brut', 'Baga y Bical, método tradicional.'] },
+      limonada: { EN: ['Mint lemonade', 'Freshly made, low sugar.'], FR: ['Citronnade à la menthe', 'Faite minute, peu sucrée.'], ES: ['Limonada de hierbabuena', 'Recién hecha, poco azúcar.'] },
+      agua: { EN: ['Sparkling water', 'Room temperature or chilled.'], FR: ['Eau gazeuse', 'Nature ou fraîche.'], ES: ['Agua con gas', 'Natural o fría.'] },
+      cafe: { EN: ['Espresso', 'House blend.'], FR: ['Café', 'Mélange maison.'], ES: ['Café', 'Mezcla de la casa.'] },
+      ovos: { EN: ['Eggs Benedict', 'Poached eggs, hollandaise, English muffin.'], FR: ['Œufs Bénédicte', 'Œufs pochés, sauce hollandaise, muffin anglais.'], ES: ['Huevos Benedict', 'Huevos escalfados, holandesa, muffin inglés.'] },
+      abacate: { EN: ['Avocado toast', 'Sourdough, sesame seeds, lime.'], FR: ["Tartine d'avocat", 'Pain au levain, graines de sésame, citron vert.'], ES: ['Tostada de aguacate', 'Pan de masa madre, sésamo, lima.'] },
+      panquecas: { EN: ['Berry pancakes', 'Maple syrup, whipped cream.'], FR: ['Pancakes aux fruits rouges', "Sirop d'érable, crème fouettée."], ES: ['Tortitas de frutos rojos', 'Sirope de arce, nata montada.'] },
+      granola: { EN: ['Yoghurt, granola and honey', 'House granola, rosemary honey.'], FR: ['Yaourt, granola et miel', 'Granola maison, miel de romarin.'], ES: ['Yogur, granola y miel', 'Granola casera, miel de romero.'] }
+    };
+    const trOf = (id, lg) => ((s.trEdits[id] || {})[lg]) || (TR[id] ? TR[id][lg] : null);
+    const tr = (d) => (s.lang !== 'PT' && trOf(d.id, s.lang)) ? { name: trOf(d.id, s.lang)[0], short: trOf(d.id, s.lang)[1], desc: trOf(d.id, s.lang)[1] } : { name: d.name, short: d.short, desc: d.desc };
+    const DINNER_ONLY = ['vitela', 'lingueirao'];
+    const svcOf = (d) => d.svc || (d.tab !== 'carta' ? ['brunch', 'almoco', 'jantar'] : (DINNER_ONLY.includes(d.id) ? ['jantar'] : ['almoco', 'jantar']));
+    const avail = DATA.filter((d) => svcOf(d).includes(service));
+    const IMG0 = { ovos: '/_blob/106eabbe5e51a13e51969688d273121d', abacate: '/_blob/7a1cd315344a047c36a1ffeb0f083e67', panquecas: '/_blob/922e6fadda695a5e3c7eb3922eb685dc', granola: '/_blob/a3822b4c75d6f5efbadc57a2b7a318c4', polvo: '/_blob/0fd9bf53966be782210c510b8354eec5', burrata: '/_blob/351fe41f0c03c0819e2ac2d80fa98814', croquete: '/_blob/38d27ae0904a0575b11eb1884ed7f3d0', robalo: '/_blob/d74a14df99af15317b444326d9ad3f29', lingueirao: '/_blob/acf8cc7d31d8f1113e17385dcbb46fc2', bochecha: '/_blob/1cf9a7fc6b96524f780dead3224eb5ae', vitela: '/_blob/7bbcc80fbe702c0e28351078a322dbee', risotto: '/_blob/c184d188ddd17e327f4d6a04e64be386', caril: '/_blob/e43b47ff1036a8a4466c12d2d3391639', nata: '/_blob/7a59428d47ab9acb082251e02344aca0', mousse: '/_blob/2eeb895457b636b4813cd0391b9cdc60', douro: '/_blob/39bfedfc5097327fee2e04a5d743f8ff', alvarinho: '/_blob/06be592b49642bd251d80d1e3895fa47', espumante: '/_blob/37cf4530488a35b8b67056c1e818c57d', limonada: '/_blob/58b048cf06871a3b41477a109d4016bb', agua: '/_blob/c186a3f6fb97bdae8ddb8c496ec0185f', cafe: '/_blob/affe8e96fe3c406b1c5f2ca9d08b3a0f' };
+    const IMG = Object.assign({}, IMG0);
+    DATA.forEach((d) => { if (d.photo !== undefined) IMG[d.id] = d.photo; });
+    const SIZEK = {
+      garrafa: { icon: 'M10 2h4M10 2v4c0 1-2 2-2 4v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V10c0-2-2-3-2-4V2M8 13h8', n: { PT: 'Garrafa', EN: 'Bottle', FR: 'Bouteille', ES: 'Botella' } },
+      meia: { icon: 'M10.5 5h3M10.5 5v3c0 1-1.5 1.5-1.5 3v9a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-9c0-1.5-1.5-2-1.5-3V5M9 14h6', n: { PT: 'Meia garrafa', EN: 'Half bottle', FR: 'Demi-bouteille', ES: 'Media botella' } },
+      copo_vinho: { icon: 'M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0zM12 13v8M8.5 21h7M8.3 7h7.4', n: { PT: 'Copo', EN: 'Glass', FR: 'Verre', ES: 'Copa' } },
+      flute: { icon: 'M10 2h4l-.4 8a1.6 1.6 0 0 1-3.2 0zM12 12v9M9.5 21h5M10.2 6h3.6', n: { PT: 'Flute', EN: 'Flute', FR: 'Flûte', ES: 'Copa de cava' } },
+      copo: { icon: 'M6 4h12l-1.5 16a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM6.6 10h10.8', n: { PT: 'Copo', EN: 'Glass', FR: 'Verre', ES: 'Vaso' } },
+      jarro: { icon: 'M7 3h8l-1 3 3 4v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l1-4zM17 12h1a2 2 0 0 1 0 4h-1M7.5 12h9', n: { PT: 'Jarro', EN: 'Jug', FR: 'Carafe', ES: 'Jarra' } },
+      chavena: { icon: 'M4 8h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M3 21h16', n: { PT: 'Chávena', EN: 'Cup', FR: 'Tasse', ES: 'Taza' } }
+    };
+    const clTxt = (cl) => String(cl).replace('.', ',') + ' cl';
+    const sizesOf = (d) => (d.sizes || []).map((z) => { const k = SIZEK[z.kind] || SIZEK.copo; return { icon: k.icon, label: k.n[s.lang] || k.n.PT, cl: clTxt(z.cl), price: eur(z.price), aria: (k.n[s.lang] || k.n.PT) + ' ' + clTxt(z.cl) + ' ' + eur(z.price) }; });
+    const LGS = ['PT', 'EN', 'FR', 'ES'];
+    const nm = (k) => { const o = {}; LGS.forEach((lg) => { o[lg] = (I18N[lg][k] || SVL[lg][k] || k); }); return o; };
+    const DEF_TABS = [
+      { id: 'carta', n: nm('carta'), cats: ['entradas', 'peixe', 'carne', 'vegetal', 'sobremesas', 'salgados', 'doces'].map((k) => ({ id: k, n: nm(k), brunch: k === 'salgados' || k === 'doces' })) },
+      { id: 'vinhos', n: nm('vinhos'), cats: ['tintos', 'brancos'].map((k) => ({ id: k, n: nm(k), brunch: false })) },
+      { id: 'bebidas', n: nm('bebidas'), cats: ['frescas', 'quentes'].map((k) => ({ id: k, n: nm(k), brunch: false })) }
+    ];
+    const TCFG = s.tabsCfg || DEF_TABS;
+    const nameOf = (o) => (o.n[s.lang] || '').trim() || o.n.PT;
+    const CATN = {}; const CATB = {}; TCFG.forEach((tb) => tb.cats.forEach((c) => { CATN[c.id] = c; CATB[c.id] = tb.id; }));
+    const CATS = {}; TCFG.forEach((tb) => { CATS[tb.id] = tb.cats.filter((c) => avail.some((d) => d.cat === c.id && d.tab === tb.id)).map((c) => c.id); });
+    const visTabs = TCFG.filter((tb) => CATS[tb.id].length > 0);
+    const curTab = visTabs.some((tb) => tb.id === s.tab) ? s.tab : (visTabs[0] || TCFG[0]).id;
+    const CATS_OLD = { carta: service === 'brunch' ? ['salgados', 'doces'] : ['entradas', 'peixe', 'carne', 'vegetal', 'sobremesas'], vinhos: ['tintos', 'brancos'], bebidas: ['frescas', 'quentes'] };
+    const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
+    const tile = (h, big) => 'position: relative; height: ' + (big ? 260 : 150) + 'px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: hsla(' + h + ', 30%, ' + (t.tileL > 50 ? 30 : 80) + '%, .55); background: hsl(' + h + ', 24%, ' + t.tileL + '%)';
+    const pill = (on, extra) => 'height: 44px; padding: 0 18px; border-radius: 999px; border: none; font-size: 15px; font-weight: 500; ' + (on ? 'background: ' + t.text + '; color: ' + t.bg : 'background: transparent; color: ' + t.muted) + (extra || '');
+
+    const tabs = visTabs.map((tb) => tb.id).map((k) => ({ label: nameOf(TCFG.find((x) => x.id === k)), style: pill(curTab === k), pick: () => this.setState({ tab: k, cat: CATS[k][0], sel: (avail.find((d) => d.cat === CATS[k][0]) || avail[0]).id, opt: 0 }) }));
+    const FLAG = {
+      PT: { main: '#046A38', bg: 'linear-gradient(90deg, #046A38 0 40%, #DA291C 40% 100%)' },
+      EN: { main: '#012169', bg: 'linear-gradient(0deg, transparent 0 38%, #FFFFFF 38% 42%, #C8102E 42% 58%, #FFFFFF 58% 62%, transparent 62% 100%), linear-gradient(90deg, #012169 0 38%, #FFFFFF 38% 42%, #C8102E 42% 58%, #FFFFFF 58% 62%, #012169 62% 100%)' },
+      FR: { main: '#0055A4', bg: 'linear-gradient(90deg, #0055A4 0 33.3%, #FFFFFF 33.3% 66.6%, #EF4135 66.6% 100%)' },
+      ES: { main: '#AA151B', bg: 'linear-gradient(180deg, #AA151B 0 25%, #F1BF00 25% 75%, #AA151B 75% 100%)' }
+    };
+    const langs = ['PT', 'EN', 'FR', 'ES'].map((c) => ({ code: c, name: { PT: 'Português', EN: 'English', FR: 'Français', ES: 'Español' }[c], style: 'height: 36px; padding: 0 12px 0 8px; display: flex; align-items: center; gap: 7px; border-radius: 999px; font-size: 12px; font-weight: 600; ' + (s.lang === c ? 'border: none; background: ' + FLAG[c].main + '; color: #FFFFFF' : 'border: none; background: transparent; color: ' + t.muted), flag: 'width: 18px; height: 18px; border-radius: 999px; flex-shrink: 0; box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); background: ' + FLAG[c].bg, pick: () => this.setState({ lang: c }) }));
+
+    const passes = (d) => s.diets.every((f) => d.flags.includes(f));
+    const curCat = (CATS[curTab] || []).includes(s.cat) ? s.cat : (CATS[curTab] || [])[0];
+    const curSel = avail.some((d) => d.id === s.sel && d.tab === curTab) ? s.sel : (avail.find((d) => d.cat === curCat) || avail[0]).id;
+    const cats = (CATS[curTab] || []).map((k) => ({ pillStyle: 'height: 40px; padding: 0 18px; border-radius: 999px; white-space: nowrap; font-size: 14px; font-weight: 500; ' + (curCat === k ? 'border: 1px solid ' + t.text + '; background: ' + t.text + '; color: ' + t.bg : 'border: 1px solid ' + t.line + '; background: transparent; color: ' + t.text), railStyle: 'min-height: 68px; padding: 8px 6px; border-radius: 14px; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; font-size: 13px; line-height: 1.2; ' + (curCat === k ? 'background: ' + accent + '; color: ' + t.onAccent + '; font-weight: 600' : 'background: transparent; color: ' + t.muted), label: nameOf(CATN[k]), count: avail.filter((d) => d.cat === k && passes(d)).length, style: 'min-height: 48px; display: flex; justify-content: space-between; align-items: center; padding: 0 14px; border-radius: 12px; border: none; text-align: left; font-size: 15px; ' + (curCat === k ? 'background: ' + t.surface + '; color: ' + t.text + '; font-weight: 600; box-shadow: inset 3px 0 0 ' + accent : 'background: transparent; color: ' + t.muted), pick: () => this.setState({ cat: k }) }));
+    const diets = ['veg', 'vegan', 'gf', 'lf'].map((f) => { const on = s.diets.includes(f); return { label: L[f], style: 'height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; ' + (on ? 'border: 1px solid ' + accent + '; background: ' + accent + '; color: ' + t.onAccent : 'border: 1px solid ' + t.line + '; background: transparent; color: ' + t.text), pick: () => this.setState({ diets: on ? s.diets.filter((x) => x !== f) : s.diets.concat(f) }) }; });
+
+    const list = avail.filter((d) => d.cat === curCat && passes(d));
+    const items = list.map((d) => ({ sizes: sizesOf(d), hasSizes: !!(d.sizes && d.sizes.length), noSizes: !(d.sizes && d.sizes.length), soldOut: !!d.soldOut, name: tr(d).name, short: tr(d).short, priceTxt: eur(d.price), chef: !!d.chef, tags: d.flags.map((f) => L[f]).slice(0, 3), photo: tile(d.hue) + '; overflow: hidden', img: IMG[d.id] || '', galSub: (d.sizes && d.sizes.length) ? sizesOf(d).map((z) => z.label + ' ' + z.cl).join(' · ') : tr(d).short, galPrice: (d.sizes && d.sizes.length > 1) ? sizesOf(d).map((z) => z.price).join(' / ') : eur(d.price), gal: (d.soldOut ? 'opacity: .55; ' : '') + 'position: relative; display: block; width: 100%; height: 240px; padding: 0; border: none; border-radius: 18px; overflow: hidden; text-align: left; color: #FFFFFF; background: hsl(' + d.hue + ', 24%, 22%)', mag: (d.soldOut ? 'opacity: .55; ' : '') + 'display: flex; gap: 18px; align-items: flex-start; width: 100%; padding: 20px 0; border: none; border-bottom: 1px solid ' + t.line + '; background: transparent; color: ' + t.text + '; text-align: left', card: (d.soldOut ? 'opacity: .55; ' : '') + 'padding: 0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; color: ' + t.text + '; background: ' + t.surface + '; border: 1px solid ' + (curSel === d.id ? accent : t.line) + (curSel === d.id ? '; box-shadow: 0 0 0 2px ' + accent : ''), pick: () => this.setState({ sel: d.id, opt: 0, detail: true }) }));
+
+    const ci = (x, y, r) => 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
+    const ALG = {
+      'Glúten': { c: '#B7791F', n: ['Glúten', 'Gluten', 'Gluten', 'Gluten'], p: 'M12 21V7M12 8c-2-1-3-3-3-5 2 1 3 3 3 5zM12 8c2-1 3-3 3-5-2 1-3 3-3 5zM12 13c-2-1-3.5-2.5-3.5-4.5 2 .5 3.5 2.5 3.5 4.5zM12 13c2-1 3.5-2.5 3.5-4.5-2 .5-3.5 2.5-3.5 4.5zM12 18c-2-1-3.5-2.5-3.5-4.5 2 .5 3.5 2.5 3.5 4.5zM12 18c2-1 3.5-2.5 3.5-4.5-2 .5-3.5 2.5-3.5 4.5z' },
+      'Crustáceos': { c: '#C2410C', n: ['Crustáceos', 'Crustaceans', 'Crustacés', 'Crustáceos'], p: 'M7 14a5 3.5 0 1 0 10 0a5 3.5 0 1 0-10 0M7 14l-3 1.5M7.5 16l-2.5 2.5M17 14l3 1.5M16.5 16l2.5 2.5M9.5 11 7.5 6.5 5 7.5M14.5 11l2-4.5 2.5 1' },
+      'Ovo': { c: '#CA8A04', n: ['Ovos', 'Eggs', 'Œufs', 'Huevos'], p: 'M12 3c3.5 0 6 6 6 10a6 6 0 0 1-12 0c0-4 2.5-10 6-10z' },
+      'Peixe': { c: '#1D4ED8', n: ['Peixe', 'Fish', 'Poisson', 'Pescado'], p: 'M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z' + ci(8, 11.5, 0.6) },
+      'Amendoins': { c: '#92400E', n: ['Amendoins', 'Peanuts', 'Arachides', 'Cacahuetes'], p: 'M9 4a4 4 0 0 1 4 4c0 1.5 1 2 2 2.5a4.5 4.5 0 1 1-6 6c-.5-1-1-2-2.5-2A4 4 0 0 1 9 4z' },
+      'Soja': { c: '#15803D', n: ['Soja', 'Soy', 'Soja', 'Soja'], p: 'M5 19c0-8 6-14 14-14 0 8-6 14-14 14z' + ci(9.5, 14.5, 1.5) + ci(12.5, 11.5, 1.5) + ci(15.5, 8.5, 1.5) },
+      'Leite': { c: '#0369A1', n: ['Leite', 'Milk', 'Lait', 'Leche'], p: 'M9 3h6M10 3v3L8 9v12h8V9l-2-3V3M8 13h8' },
+      'Frutos de casca rija': { c: '#9A3412', n: ['Frutos de casca rija', 'Tree nuts', 'Fruits à coque', 'Frutos de cáscara'], p: 'M5 10h14M6 10c0-3 3-5 6-5s6 2 6 5M7 10c0 5 2 9 5 11 3-2 5-6 5-11M12 5V3' },
+      'Aipo': { c: '#4D7C0F', n: ['Aipo', 'Celery', 'Céleri', 'Apio'], p: 'M9 21V10M12 21V9M15 21V10M9 10c-2-1-3-3-2-5 2 0 3 2 2 5zM15 10c2-1 3-3 2-5-2 0-3 2-2 5zM12 9c-1-2-1-4 0-6 1 2 1 4 0 6z' },
+      'Mostarda': { c: '#A16207', n: ['Mostarda', 'Mustard', 'Moutarde', 'Mostaza'], p: 'M10 3h4l1 4H9zM8 7h8l-1 14H9zM10 12h4' },
+      'Sésamo': { c: '#78716C', n: ['Sésamo', 'Sesame', 'Sésame', 'Sésamo'], p: ci(9, 8, 2) + ci(15, 10, 2) + ci(10, 15, 2) + ci(15.5, 17, 1.6) },
+      'Sulfitos': { c: '#7E22CE', n: ['Sulfitos', 'Sulphites', 'Sulfites', 'Sulfitos'], p: 'M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0zM12 13v8M8.5 21h7' },
+      'Tremoço': { c: '#B45309', n: ['Tremoço', 'Lupin', 'Lupin', 'Altramuz'], p: ci(12, 7, 2.2) + ci(8, 11, 2.2) + ci(16, 11, 2.2) + 'M12 13v8M12 17l-3-2M12 17l3-2' },
+      'Moluscos': { c: '#0F766E', n: ['Moluscos', 'Molluscs', 'Mollusques', 'Moluscos'], p: 'M12 20 4 10a8 8 0 0 1 16 0zM12 20V6M12 20 7.5 7.5M12 20l4.5-12.5' }
+    };
+    const li = ['PT', 'EN', 'FR', 'ES'].indexOf(s.lang);
+    const alg = (name) => { const a = ALG[name] || { c: t.muted, n: [name, name, name, name], p: ci(12, 12, 6) }; return { label: a.n[li], path: a.p, circle: 'width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: ' + a.c }; };
+    const sd = DATA.find((d) => d.id === curSel) || avail[0];
+    const SUG0 = { brunch: ['ovos', 'panquecas', 'abacate', 'granola', 'ovos', 'panquecas', 'abacate'], almoco: ['bochecha', 'robalo', 'risotto', 'caril', 'polvo', 'burrata', 'bochecha'], jantar: ['vitela', 'lingueirao', 'polvo', 'robalo', 'bochecha', 'risotto', 'lingueirao'] };
+    const SUG = s.sugPlan || SUG0;
+    const sgd = DATA.find((d) => d.id === SUG[service][new Date().getDay()]) || avail[0];
+    const sug = { show: curTab === 'carta' && !!sgd && svcOf(sgd).includes(service), kicker: L.sug + ' · ' + weekday.toUpperCase(), name: tr(sgd).name, short: tr(sgd).short, price: eur(sgd.price), img: IMG[sgd.id] || '', cta: L.see, pick: () => this.setState({ cat: sgd.cat, sel: sgd.id, opt: 0, detail: true }) };
+    const sel = { priceTxt: eur(sd.price), noSizes: !(sd.sizes && sd.sizes.length), sizes: sizesOf(sd), hasSizes: !!(sd.sizes && sd.sizes.length), soldOut: !!sd.soldOut, name: tr(sd).name, desc: tr(sd).desc, hero: tile(sd.hue, true) + '; overflow: hidden', img: IMG[sd.id] || '', allergens: sd.allergens.map(alg), hasAllergens: sd.allergens.length > 0, pairing: sd.pairing || '', hasPairing: !!sd.pairing, hasOptions: !!sd.options, optTitle: sd.optTitle || '', options: (sd.options || []).map((o, i) => ({ label: o, style: 'height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13px; ' + (s.opt === i ? 'border: 1px solid ' + accent + '; background: transparent; color: ' + t.text + '; font-weight: 600' : 'border: 1px solid ' + t.line + '; background: transparent; color: ' + t.muted), pick: () => this.setState({ opt: i }) })) };
+
+    // ---------- settings (behind PIN) ----------
+    const PIN = s.pinCode;
+    const chip = (on) => 'height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; ' + (on ? 'border: 1px solid ' + accent + '; background: ' + accent + '; color: ' + t.onAccent : 'border: 1px solid ' + t.line + '; background: transparent; color: ' + t.text);
+    const press = (k) => () => {
+      if (k === 'C') return this.setState({ pin: '', pinErr: false });
+      if (k === 'del') return this.setState({ pin: s.pin.slice(0, -1), pinErr: false });
+      const next = (s.pin + k).slice(0, 4);
+      if (next.length < 4) return this.setState({ pin: next, pinErr: false });
+      if (next === PIN) this.setState({ pin: '', pinErr: false, pinOpen: false, setOpen: true });
+      else this.setState({ pin: '', pinErr: true });
+    };
+    const keyStyle = 'height: 60px; border-radius: 16px; border: 1px solid ' + t.line + '; background: ' + t.surface + '; color: ' + t.text + '; font-size: 24px; font-weight: 500';
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'del'].map((k) => ({ label: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'Apagar' : (k === 'C' ? 'Limpar' : k), press: press(k), style: keyStyle + (k === 'C' || k === 'del' ? '; font-size: 18px; color: ' + t.muted : '') }));
+    const pinDots = [0, 1, 2, 3].map((i) => ({ style: 'width: 16px; height: 16px; border-radius: 999px; ' + (i < s.pin.length ? 'background: ' + accent : 'border: 2px solid ' + (s.pinErr ? '#E5484D' : t.line)) }));
+    const svName = { brunch: 'Brunch', almoco: 'Almoço', jantar: 'Jantar' };
+    const setTabs = [['pratos', 'Pratos'], ['categorias', 'Separadores e categorias'], ['horarios', 'Horários da carta'], ['sugestao', 'Sugestão do dia'], ['traducoes', 'Traduções'], ['tablet', 'Este tablet'], ['aparencia', 'Aparência']].map(([k, label]) => ({ label, style: 'min-height: 48px; padding: 0 14px; border-radius: 12px; border: none; text-align: left; font-size: 15px; ' + (s.setTab === k ? 'background: ' + t.surface + '; color: ' + t.text + '; font-weight: 600; box-shadow: inset 3px 0 0 ' + accent : 'background: transparent; color: ' + t.muted), pick: () => this.setState({ setTab: k }) }));
+    const modeChips = [['auto', 'Automático (pela hora)'], ['brunch', 'Só brunch'], ['almoco', 'Só almoço'], ['jantar', 'Só jantar']].map(([k, label]) => ({ label, style: chip(modeNow === k), pick: () => this.setState({ mode: k }) }));
+    const setHour = (k, field, v) => this.setState({ hours: Object.assign({}, s.hours, { [k]: Object.assign({}, s.hours[k], { [field]: v }) }) });
+    const hourRows = order.map((k) => {
+      const h = s.hours[k]; const live = k === service;
+      return { name: svName[k], icon: SERVICES[k].icon, from: h.from, to: h.to, on: h.on ? 'true' : 'false',
+        state: !h.on ? 'Desativado' : (live ? 'Em curso agora na carta' : 'Agendado'), stateColor: live && h.on ? accent : t.muted,
+        box: 'display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 16px; background: ' + t.surface + '; border: 1px solid ' + (live && h.on ? accent : t.line) + (h.on ? '' : '; opacity: .6'),
+        onFrom: (e) => setHour(k, 'from', e.target.value), onTo: (e) => setHour(k, 'to', e.target.value), toggle: () => setHour(k, 'on', !h.on),
+        sw: 'margin-left: auto; width: 52px; height: 30px; border-radius: 999px; border: none; padding: 3px; display: flex; ' + (h.on ? 'justify-content: flex-end; background: ' + accent : 'justify-content: flex-start; background: ' + t.line),
+        knob: 'width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3)' };
+    });
+    const plan = s.sugPlan || SUG0;
+    const sugSvcChips = order.map((k) => ({ label: svName[k], style: chip(s.sugSvc === k), pick: () => this.setState({ sugSvc: k }) }));
+    const sugOptions = DATA.filter((d) => d.tab === 'carta' && svcOf(d).includes(s.sugSvc)).map((d) => ({ id: d.id, name: d.name + ' · ' + eur(d.price) }));
+    const todayIdx = new Date().getDay();
+    const sugRows = [1, 2, 3, 4, 5, 6, 0].map((di) => {
+      const v = plan[s.sugSvc][di];
+      const dname = new Date(2026, 10, 1 + di).toLocaleDateString('pt-PT', { weekday: 'long' });
+      return { day: dname, value: v, img: IMG[v] || '', options: sugOptions, today: di === todayIdx,
+        box: 'display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; background: ' + t.surface + '; border: 1px solid ' + (di === todayIdx ? accent : t.line),
+        onChange: (e) => { const np = { brunch: plan.brunch.slice(), almoco: plan.almoco.slice(), jantar: plan.jantar.slice() }; np[s.sugSvc][di] = e.target.value; this.setState({ sugPlan: np }); } };
+    });
+    const trList = DATA.filter((d) => TR[d.id] || d.custom);
+    const keyOf = (id) => id + ':' + s.trLang;
+    const statusOf = (id) => ((s.trEdits[id] || {})[s.trLang]) ? 'edited' : (!TR[id] ? 'missing' : (s.reviewed[keyOf(id)] ? 'reviewed' : 'auto'));
+    const doneCount = trList.filter((d) => ['reviewed', 'edited'].includes(statusOf(d.id))).length;
+    const trLangs = ['EN', 'FR', 'ES'].map((c) => ({ label: { EN: 'Inglês', FR: 'Francês', ES: 'Espanhol' }[c], style: chip(s.trLang === c), flag: 'width: 16px; height: 16px; border-radius: 999px; flex-shrink: 0; box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); background: ' + FLAG[c].bg, pick: () => this.setState({ trLang: c }) }));
+    const trFilters = [['all', 'Todas'], ['todo', 'Por rever'], ['done', 'Revistas']].map(([k, label]) => ({ label, style: chip(s.trFilter === k).replace('height: 40px', 'height: 34px').replace('font-size: 14px', 'font-size: 13px'), pick: () => this.setState({ trFilter: k }) }));
+    const setEdit = (id, idx, v) => { const dd = DATA.find((x) => x.id === id); const cur = (trOf(id, s.trLang) || [dd.name, dd.short]).slice(); cur[idx] = v; const per = Object.assign({}, s.trEdits[id] || {}, { [s.trLang]: cur }); this.setState({ trEdits: Object.assign({}, s.trEdits, { [id]: per }) }); };
+    const BADGE = { auto: ['Tradução automática', '#B7791F'], reviewed: ['Revista', '#2F855A'], edited: ['Corrigida à mão', '#2B6CB0'], missing: ['Por traduzir', '#718096'] };
+    const trRows = trList.filter((d) => s.trFilter === 'all' || (s.trFilter === 'todo' ? ['auto', 'missing'].includes(statusOf(d.id)) : ['reviewed', 'edited'].includes(statusOf(d.id)))).map((d) => {
+      const st = statusOf(d.id); const v = trOf(d.id, s.trLang) || [d.name, d.short];
+      return { img: IMG[d.id] || '', ptName: d.name, ptShort: d.short, name: v[0], short: v[1], badge: BADGE[st][0],
+        badgeStyle: 'font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; color: #FFFFFF; background: ' + BADGE[st][1],
+        canApprove: st === 'auto', edited: st === 'edited',
+        onName: (e) => setEdit(d.id, 0, e.target.value), onShort: (e) => setEdit(d.id, 1, e.target.value),
+        approve: () => this.setState({ reviewed: Object.assign({}, s.reviewed, { [keyOf(d.id)]: true }) }),
+        reset: () => { const per = Object.assign({}, s.trEdits[d.id] || {}); delete per[s.trLang]; this.setState({ trEdits: Object.assign({}, s.trEdits, { [d.id]: per }), reviewed: Object.assign({}, s.reviewed, { [keyOf(d.id)]: false }) }); } };
+    });
+    const themeCards = Object.keys(themes).map((k) => { const th = themes[k]; const on = themeName === k; return { name: k,
+      box: 'padding: 12px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; color: ' + t.text + '; background: ' + t.surface + '; border: 2px solid ' + (on ? accent : t.line),
+      preview: 'height: 90px; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: ' + th.bg + '; border: 1px solid ' + th.line,
+      bar1: 'width: 60%; height: 10px; border-radius: 4px; background: ' + th.text, bar2: 'width: 85%; height: 8px; border-radius: 4px; background: ' + th.muted, bar3: 'width: 40%; height: 18px; border-radius: 999px; background: ' + accent,
+      hasBadge: !!th.layout, badge: 'Layout próprio', pick: () => this.setState(th.font ? { themeO: k, typeO: th.font } : { themeO: k }) }; });
+    const accentSw = ['#E0A43A', '#D9654B', '#7BA05B', '#5B8DEF', '#C77DBA'].map((hex) => ({ hex, style: 'width: 48px; height: 48px; border-radius: 999px; background: ' + hex + '; border: 3px solid ' + (accent === hex ? t.text : 'transparent') + '; box-shadow: inset 0 0 0 3px ' + t.bg, pick: () => this.setState({ accentO: hex }) }));
+    const typeChips = Object.keys(TITLE_FONTS).map((k) => ({ label: k + ' · Aa', style: chip(typeName === k) + '; font-size: 16px; font-family: ' + TITLE_FONTS[k], pick: () => this.setState({ typeO: k }) }));
+    const bodyChips = Object.keys(BODY_FONTS).map((k) => ({ label: k, style: chip((s.bodyO || 'Inter') === k) + '; font-family: ' + BODY_FONTS[k], pick: () => this.setState({ bodyO: k }) }));
+    const sizeChips = [[0.9, 'Pequeno'], [1, 'Normal'], [1.12, 'Grande'], [1.25, 'Muito grande']].map(([v, label]) => ({ label, style: chip(s.sizeO === v), pick: () => this.setState({ sizeO: v }) }));
+    const overlayChips = [[0.6, 'Pouco'], [0.82, 'Médio'], [0.92, 'Muito']].map(([v, label]) => ({ label, style: chip(s.overlay === v).replace('height: 40px', 'height: 34px'), pick: () => this.setState({ overlay: v }) }));
+    const MB = 1024 * 1024;
+    const readImg = (e, limit, types, errKey, done) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      if (!types.includes(file.type)) return this.setState({ [errKey]: 'Formato não suportado (' + (file.type || 'desconhecido') + '). Use ' + types.map((x) => x.split('/')[1].replace('svg+xml', 'SVG').toUpperCase()).join(', ') + '.' });
+      if (file.size > limit * MB) return this.setState({ [errKey]: 'A imagem tem ' + (file.size / MB).toFixed(1).replace('.', ',') + ' MB e o máximo é ' + limit + ' MB. Reduza-a e tente de novo.' });
+      const r = new FileReader();
+      r.onload = () => { this.setState({ [errKey]: '' }); done(r.result); };
+      r.readAsDataURL(file);
+    };
+    const bgPreview = 'width: 200px; height: 125px; flex-shrink: 0; border-radius: 14px; border: 1px dashed ' + t.muted + '; display: flex; align-items: center; justify-content: center; font-size: 12px; color: ' + t.muted + '; background: ' + (s.bgImg ? 'url("' + s.bgImg + '") center / cover no-repeat' : t.surface);
+
+    // ---------- dishes editor ----------
+    const CATLAB_OLD = { entradas: 'Entradas', peixe: 'Peixe', carne: 'Carne', vegetal: 'Vegetariano', sobremesas: 'Sobremesas', salgados: 'Brunch · Salgados', doces: 'Brunch · Doces', tintos: 'Vinhos tintos', brancos: 'Brancos e espumantes', frescas: 'Bebidas frescas', quentes: 'Bebidas quentes' };
+    const TABCATS_OLD = { carta: ['entradas', 'peixe', 'carne', 'vegetal', 'sobremesas', 'salgados', 'doces'], vinhos: ['tintos', 'brancos'], bebidas: ['frescas', 'quentes'] };
+    const TABLAB = {}; const TABCATS = {}; const CATLAB = {};
+    TCFG.forEach((tb) => { TABLAB[tb.id] = tb.n.PT; TABCATS[tb.id] = tb.cats.map((c) => c.id); tb.cats.forEach((c) => { CATLAB[c.id] = c.n.PT + (c.brunch ? ' (brunch)' : ''); }); });
+    const swStyle = (on) => 'width: 52px; height: 30px; flex-shrink: 0; border-radius: 999px; border: none; padding: 3px; display: flex; ' + (on ? 'justify-content: flex-end; background: ' + accent : 'justify-content: flex-start; background: ' + t.line);
+    const knob = 'width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3)';
+    const patchDish = (id, o) => {
+      if (s.extra.some((d) => d.id === id)) this.setState({ extra: s.extra.map((d) => d.id === id ? Object.assign({}, d, o) : d) });
+      else this.setState({ dishEdits: Object.assign({}, s.dishEdits, { [id]: Object.assign({}, s.dishEdits[id] || {}, o) }) });
+    };
+    const dishTabs = TCFG.map((tb) => tb.id).map((k) => ({ label: TABLAB[k] + ' · ' + DATA.filter((d) => d.tab === k).length, style: chip(s.dishTab === k), pick: () => this.setState({ dishTab: k }) }));
+    const dishRows = DATA.filter((d) => d.tab === s.dishTab).map((d) => ({ img: IMG[d.id] || '', name: d.name, short: d.short, cat: CATLAB[d.cat] || d.cat, price: eur(d.price),
+      avail: d.soldOut ? 'Esgotado' : 'Disponível', availColor: d.soldOut ? '#E5484D' : t.muted, on: d.soldOut ? 'false' : 'true',
+      sw: swStyle(!d.soldOut), knob, toggle: () => patchDish(d.id, { soldOut: !d.soldOut }),
+      box: 'display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid ' + t.line,
+      edit: () => this.setState({ formErr: '', photoErr: '', confirmDel: '', form: { isNew: false, id: d.id, name: d.name, short: d.short || '', desc: d.desc || '', price: String(d.price).replace('.', ','), tab: d.tab, cat: d.cat, svc: svcOf(d).slice(), allergens: d.allergens.slice(), flags: d.flags.slice(), sizes: (d.sizes || []).map((z) => ({ kind: z.kind, cl: String(z.cl).replace('.', ','), price: String(z.price).replace('.', ',') })), chef: !!d.chef, soldOut: !!d.soldOut, photo: IMG[d.id] || '' } }) }));
+    const f = s.form || { name: '', short: '', desc: '', price: '', tab: 'carta', cat: 'entradas', svc: [], allergens: [], flags: [], sizes: [], chef: false, soldOut: false, photo: '', isNew: true };
+    const setForm = (o) => this.setState({ form: Object.assign({}, s.form, o) });
+    const toggleIn = (arr, v) => arr.includes(v) ? arr.filter((x) => x !== v) : arr.concat(v);
+    const isBrunchCat = (c) => !!(CATN[c] && CATN[c].brunch);
+    const form = { title: f.isNew ? 'Novo prato' : 'Editar · ' + f.name, name: f.name, short: f.short, desc: f.desc, price: f.price, tab: f.tab, cat: f.cat, photo: f.photo, hasPhoto: !!f.photo, noPhoto: !f.photo,
+      isDrink: f.tab !== 'carta', showSvc: f.tab === 'carta' && !isBrunchCat(f.cat), canDelete: !f.isNew, priceLabel: (f.sizes || []).length ? 'Preço base (€) — usa o 1.º formato' : 'Preço (€) *',
+      delLabel: s.confirmDel === f.id ? 'Confirmar eliminação' : 'Eliminar prato', delBg: s.confirmDel === f.id ? '#E5484D' : 'transparent', delColor: s.confirmDel === f.id ? '#FFFFFF' : '#E5484D' };
+    const formTabs = TCFG.map((tb) => ({ id: tb.id, name: tb.n.PT }));
+    const formCats = (TABCATS[f.tab] || []).map((k) => ({ id: k, name: CATLAB[k] }));
+    const fz = f.sizes || [];
+    const setSize = (i, o) => setForm({ sizes: fz.map((z, j) => j === i ? Object.assign({}, z, o) : z) });
+    const formSizes = fz.map((z, i) => ({ kind: z.kind, cl: z.cl, price: z.price, icon: (SIZEK[z.kind] || SIZEK.copo).icon,
+      onKind: (e) => setSize(i, { kind: e.target.value }), onCl: (e) => setSize(i, { cl: e.target.value }), onPrice: (e) => setSize(i, { price: e.target.value }),
+      remove: () => setForm({ sizes: fz.filter((_, j) => j !== i) }) }));
+    const BOTTLES = ['garrafa', 'meia']; const GLASSES = ['copo_vinho', 'flute', 'copo'];
+    const hasB = fz.some((z) => BOTTLES.includes(z.kind)); const hasG = fz.some((z) => GLASSES.includes(z.kind));
+    const glassKind = f.tab === 'vinhos' ? 'copo_vinho' : 'copo';
+    const applyServe = (wantB, wantG) => {
+      let nz = fz.filter((z) => (wantB || !BOTTLES.includes(z.kind)) && (wantG || !GLASSES.includes(z.kind)));
+      if (wantB && !nz.some((z) => BOTTLES.includes(z.kind))) nz = [{ kind: 'garrafa', cl: '75', price: '' }].concat(nz);
+      if (wantG && !nz.some((z) => GLASSES.includes(z.kind))) nz = nz.concat({ kind: glassKind, cl: f.tab === 'vinhos' ? '15' : '33', price: '' });
+      setForm({ sizes: nz });
+    };
+    const servePresets = [['Só garrafa', true, false], ['Só copo', false, true], ['Garrafa e copo', true, true]].map(([label, b, g]) => { const on = hasB === b && hasG === g; return { label, on: on ? 'true' : 'false', icons: [b ? SIZEK.garrafa.icon : null, g ? SIZEK[glassKind].icon : null].filter(Boolean), style: chip(on), pick: () => applyServe(b, g) }; });
+    const sizeKinds = Object.keys(SIZEK).map((k) => ({ id: k, name: SIZEK[k].n.PT + (k === 'copo_vinho' ? ' de vinho' : k === 'copo' ? ' (água, sumos)' : '') }));
+    const formSvc = [['brunch', 'Brunch'], ['almoco', 'Almoço'], ['jantar', 'Jantar']].map(([k, label]) => ({ label, style: chip(f.svc.includes(k)), pick: () => setForm({ svc: toggleIn(f.svc, k) }) }));
+    const formFlags = [['veg', 'Vegetariano'], ['vegan', 'Vegano'], ['gf', 'Sem glúten'], ['lf', 'Sem lactose']].map(([k, label]) => ({ label, style: chip(f.flags.includes(k)), pick: () => setForm({ flags: toggleIn(f.flags, k) }) }));
+    const formAlg = Object.keys(ALG).map((k) => { const on = f.allergens.includes(k); return { label: ALG[k].n[0], path: ALG[k].p, on: on ? 'true' : 'false', stroke: on ? '#FFFFFF' : t.muted, labelColor: on ? t.text : t.muted,
+      circle: 'width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + ALG[k].c : 'border: 1.5px dashed ' + t.line),
+      pick: () => setForm({ allergens: toggleIn(f.allergens, k) }) }; });
+    const formSwitches = [['chef', 'Sugestão do chef'], ['soldOut', 'Esgotado']].map(([k, label]) => ({ label, on: f[k] ? 'true' : 'false', sw: swStyle(!!f[k]), knob, toggle: () => setForm({ [k]: !f[k] }) }));
+    const saveDish = () => {
+      const num = (x) => parseFloat(String(x).replace(',', '.'));
+      const sizes = (f.sizes || []).map((z) => ({ kind: z.kind, cl: num(z.cl), price: num(z.price) }));
+      if (!f.name.trim()) return this.setState({ formErr: 'Escreva o nome do prato.' });
+      if (sizes.some((z) => !(z.cl > 0) || !(z.price >= 0))) return this.setState({ formErr: 'Cada formato precisa da quantidade em cl e do preço, por exemplo 75 e 28,00.' });
+      const price = sizes.length ? sizes[0].price : num(f.price);
+      if (!(price >= 0)) return this.setState({ formErr: 'Indique um preço válido, por exemplo 12,50.' });
+      const o = { sizes, name: f.name.trim(), short: f.short.trim(), desc: f.desc.trim() || f.short.trim(), price, tab: f.tab, cat: f.cat, allergens: f.allergens, flags: f.flags, chef: f.chef, soldOut: f.soldOut, photo: f.photo,
+        svc: f.tab !== 'carta' ? ['brunch', 'almoco', 'jantar'] : (isBrunchCat(f.cat) ? ['brunch'] : (f.svc.length ? f.svc : ['almoco', 'jantar'])) };
+      if (f.isNew) this.setState({ extra: s.extra.concat(Object.assign({ id: f.id, hue: 30, custom: true }, o)), form: null, formErr: '', dishTab: f.tab });
+      else { patchDish(f.id, o); this.setState({ form: null, formErr: '' }); }
+      this.flash('Prato guardado');
+    };
+    const deleteDish = () => {
+      if (s.confirmDel !== f.id) return this.setState({ confirmDel: f.id });
+      this.setState({ deleted: s.deleted.concat(f.id), form: null, confirmDel: '' });
+      this.flash('Prato eliminado');
+    };
+
+    // ---------- tabs & categories editor ----------
+    const cfgSet = (fn) => { const cfg = JSON.parse(JSON.stringify(TCFG)); fn(cfg); this.setState({ tabsCfg: cfg, catMsg: '' }); };
+    const dishCount = (catId) => DATA.filter((d) => d.cat === catId).length;
+    const trInputs = (obj, path) => ['EN', 'FR', 'ES'].map((lg) => ({ value: obj.n[lg] || '', ph: lg, aria: 'Tradução ' + lg,
+      onChange: (e) => cfgSet((cfg) => { const o = path(cfg); o.n[lg] = e.target.value; }) }));
+    const delBtn = (enabled) => 'width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; color: ' + (enabled ? '#E5484D' : t.line);
+    const tabCfgRows = TCFG.map((tb, ti) => {
+      const n = tb.cats.reduce((a, c) => a + dishCount(c.id), 0);
+      return { pt: tb.n.PT, onPT: (e) => cfgSet((cfg) => { cfg[ti].n.PT = e.target.value; }), trs: trInputs(tb, (cfg) => cfg[ti]),
+        delStyle: delBtn(n === 0),
+        remove: () => n > 0 ? this.setState({ catMsg: 'O separador "' + tb.n.PT + '" tem ' + n + (n === 1 ? ' prato' : ' pratos') + '. Mude-os de categoria ou elimine-os primeiro.' }) : cfgSet((cfg) => { cfg.splice(ti, 1); }),
+        addCat: () => cfgSet((cfg) => { cfg[ti].cats.push({ id: 'c' + Date.now(), n: { PT: 'Nova categoria', EN: '', FR: '', ES: '' }, brunch: false }); }),
+        cats: tb.cats.map((c, ci) => { const k = dishCount(c.id); return { pt: c.n.PT, count: k + (k === 1 ? ' prato' : ' pratos'),
+          onPT: (e) => cfgSet((cfg) => { cfg[ti].cats[ci].n.PT = e.target.value; }), trs: trInputs(c, (cfg) => cfg[ti].cats[ci]),
+          showBrunch: tb.id === 'carta', brunchStyle: chip(!!c.brunch).replace('height: 40px', 'height: 36px').replace('font-size: 14px', 'font-size: 13px'),
+          toggleBrunch: () => cfgSet((cfg) => { cfg[ti].cats[ci].brunch = !c.brunch; }),
+          delStyle: delBtn(k === 0),
+          remove: () => k > 0 ? this.setState({ catMsg: 'A categoria "' + c.n.PT + '" tem ' + k + (k === 1 ? ' prato' : ' pratos') + '. Mude-os de categoria ou elimine-os primeiro.' }) : cfgSet((cfg) => { cfg[ti].cats.splice(ci, 1); }) }; }) };
+    });
+
+    // ---------- call staff ----------
+    const BELL = 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0';
+    const CHECK = 'M20 6 9 17l-5-5';
+    const CALL_ICONS = { call: BELL, bill: 'M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4', help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01' };
+    const placeCall = (type) => () => {
+      const id = Date.now();
+      this.setState({ call: { id, type, ack: false }, callOpen: false });
+      this.flash(C.sent);
+      clearTimeout(this._c1); clearTimeout(this._c2);
+      this._c1 = setTimeout(() => { if (this.state.call && this.state.call.id === id) this.setState({ call: Object.assign({}, this.state.call, { ack: true }) }); }, 5000);
+      this._c2 = setTimeout(() => { if (this.state.call && this.state.call.id === id) this.setState({ call: null }); }, 45000);
+    };
+    const callOptions = ['call', 'bill', 'help'].map((k) => ({ label: C[k], icon: CALL_ICONS[k], pick: placeCall(k) }));
+    const cl = s.call;
+    const callBtn = !cl
+      ? { label: C.btn, icon: BELL, style: 'margin-left: auto; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; border: none; background: ' + accent + '; color: ' + t.onAccent + '; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600' }
+      : (cl.ack
+        ? { label: C.onway, icon: CHECK, style: 'margin-left: auto; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; border: none; background: #2F855A; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600' }
+        : { label: C.waiting + '…', icon: BELL, style: 'margin-left: auto; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; border: 2px solid ' + accent + '; background: transparent; color: ' + t.text + '; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600' });
+    const callStatus = !cl ? { title: '', sub: '', dot: '' } : { title: cl.ack ? C.ackT : C.sentT, sub: (cl.ack ? C.ackS : C.sentS) + ' · ' + C[cl.type],
+      dot: 'width: 14px; height: 14px; flex-shrink: 0; border-radius: 999px; background: ' + (cl.ack ? '#2F855A' : accent) + '; box-shadow: 0 0 0 6px ' + (cl.ack ? 'rgba(47,133,90,.25)' : 'rgba(224,164,58,.25)') };
+
+    // ---------- kiosk ----------
+    const KOPTS = [
+      ['lockNav', 'Bloquear botões Voltar e Início', 'O cliente não sai da carta nem vê as outras apps.'],
+      ['hideBars', 'Esconder barras do sistema', 'Sem barra de notificações nem de navegação do Android.'],
+      ['autostart', 'Abrir a carta ao ligar o tablet', 'Depois de um corte de luz, a carta volta sozinha.'],
+      ['screenOn', 'Manter o ecrã sempre ligado', 'O tablet não adormece durante o serviço.'],
+      ['idleReset', 'Voltar ao início após 2 min sem uso', 'Repõe a língua e a categoria para o cliente seguinte.']
+    ];
+    const smallSw = (on) => 'width: 44px; height: 26px; flex-shrink: 0; border-radius: 999px; border: none; padding: 3px; display: flex; ' + (on ? 'justify-content: flex-end; background: ' + accent : 'justify-content: flex-start; background: ' + t.line);
+    const kioskOpts = KOPTS.map(([k, label, hint]) => ({ label, hint, on: s.kioskOpts[k] ? 'true' : 'false', sw: smallSw(!!s.kioskOpts[k]), toggle: () => this.setState({ kioskOpts: Object.assign({}, s.kioskOpts, { [k]: !s.kioskOpts[k] }) }) }));
+
+    return {
+      t, accent, fontDisplay, fontBody, L, tabs, langs, cats, diets, items,
+      catTitle: CATN[curCat] ? nameOf(CATN[curCat]) : '', svc, sug, empty: items.length === 0, sel,
+      toast: s.toast, C, callEnabled: s.callEnabled, callOpen: s.callOpen, callIdle: !cl, callActive: !!cl, callOptions, callBtn, callStatus,
+      toggleCall: () => this.setState({ callOpen: !s.callOpen }), closeCall: () => this.setState({ callOpen: false }),
+      cancelCall: () => { clearTimeout(this._c1); clearTimeout(this._c2); this.setState({ call: null, callOpen: false }); this.flash(C.cancelled); },
+      secTablet: s.setTab === 'tablet', tableNo: s.tableNo, fTable: (e) => this.setState({ tableNo: e.target.value.replace(/[^0-9A-Za-z-]/g, '').slice(0, 6) }),
+      kiosk: s.kiosk, kioskTxt: s.kiosk ? 'true' : 'false', kioskOpts,
+      kioskBorder: s.kiosk ? accent : t.line, kioskIconBg: s.kiosk ? accent : t.bg, kioskIconColor: s.kiosk ? t.onAccent : t.muted,
+      kioskSw: 'width: 52px; height: 30px; flex-shrink: 0; border-radius: 999px; border: none; padding: 3px; display: flex; ' + (s.kiosk ? 'justify-content: flex-end; background: ' + accent : 'justify-content: flex-start; background: ' + t.line),
+      toggleKiosk: () => { const on = !s.kiosk; this.setState({ kiosk: on }); this.flash(on ? 'Modo quiosque ligado' : 'Modo quiosque desligado'); },
+      pinNew: s.pinNew, pinNew2: s.pinNew2, pinSaveMsg: s.pinSaveMsg, pinSaveColor: s.pinSaveOk ? '#2F855A' : '#E5484D',
+      fPinNew: (e) => this.setState({ pinNew: e.target.value.replace(/[^0-9]/g, '').slice(0, 4), pinSaveMsg: '' }),
+      fPinNew2: (e) => this.setState({ pinNew2: e.target.value.replace(/[^0-9]/g, '').slice(0, 4), pinSaveMsg: '' }),
+      savePin: () => {
+        if (s.pinNew.length !== 4) return this.setState({ pinSaveMsg: 'O PIN tem de ter 4 algarismos.', pinSaveOk: false });
+        if (s.pinNew !== s.pinNew2) return this.setState({ pinSaveMsg: 'Os dois PIN não coincidem.', pinSaveOk: false });
+        this.setState({ pinCode: s.pinNew, pinNew: '', pinNew2: '', pinSaveMsg: 'PIN guardado.', pinSaveOk: true });
+      },
+      callEnabledTxt: s.callEnabled ? 'true' : 'false', toggleCallEnabled: () => {},
+      callSw: 'opacity: .45; cursor: not-allowed; width: 52px; height: 30px; flex-shrink: 0; border-radius: 999px; border: none; padding: 3px; display: flex; ' + (s.callEnabled ? 'justify-content: flex-end; background: ' + accent : 'justify-content: flex-start; background: ' + t.line), layClassic: layout === 'classico', layMag: layout === 'revista', layGal: layout === 'galeria', detailModal: layout !== 'classico' && !!s.detail, closeDetail: () => this.setState({ detail: false }),
+      pinOpen: s.pinOpen, setOpen: s.setOpen, keys, pinDots, pinMsg: s.pinErr ? 'PIN incorreto. Tente outra vez.' : (s.pinCode === '1234' ? 'Introduza o PIN · demonstração: 1234' : 'Introduza o PIN'), pinMsgColor: s.pinErr ? '#E5484D' : t.muted,
+      openPin: () => this.setState({ pinOpen: true, pin: '', pinErr: false }), closePin: () => this.setState({ pinOpen: false, pin: '' }),
+      closeSettings: () => { this.setState({ setOpen: false }); this.flash(R[2]); },
+      setTabs, secHours: s.setTab === 'horarios', secSug: s.setTab === 'sugestao', secTr: s.setTab === 'traducoes', secLook: s.setTab === 'aparencia',
+      modeChips, hourRows, sugSvcChips, sugRows, trLangs, trFilters, trRows, trProgress: doneCount + ' de ' + trList.length + ' revistas',
+      trBar: 'height: 100%; border-radius: 999px; background: ' + accent + '; width: ' + Math.round(100 * doneCount / trList.length) + '%',
+      themeCards, accentSw, typeChips, bodyChips, sizeChips, overlayChips, bgPreview, rootBg, scale: s.sizeO,
+      logo: s.logo, noLogo: !s.logo, logoErr: s.logoErr, restName: s.restName, restSub: s.restSub, hasBg: !!s.bgImg, noBg: !s.bgImg, bgErr: s.bgErr,
+      onLogo: (e) => readImg(e, 1, ['image/png', 'image/svg+xml', 'image/jpeg', 'image/webp'], 'logoErr', (url) => this.setState({ logo: url })), clearLogo: () => this.setState({ logo: '' }),
+      onBg: (e) => readImg(e, 3, ['image/jpeg', 'image/png', 'image/webp'], 'bgErr', (url) => this.setState({ bgImg: url })), clearBg: () => this.setState({ bgImg: '' }),
+      fRestName: (e) => this.setState({ restName: e.target.value }), fRestSub: (e) => this.setState({ restSub: e.target.value }),
+      secDishes: s.setTab === 'pratos', noForm: !s.form, hasForm: !!s.form, dishTabs, dishRows, form, formTabs, formCats, formSvc, formFlags, formAlg, formSwitches, formErr: s.formErr, photoErr: s.photoErr,
+      newDish: () => this.setState({ formErr: '', photoErr: '', confirmDel: '', form: { isNew: true, id: 'n' + Date.now(), name: '', short: '', desc: '', price: '', tab: s.dishTab, cat: (TABCATS[s.dishTab] || [])[0], svc: ['almoco', 'jantar'], allergens: [], flags: [], sizes: [], chef: false, soldOut: false, photo: '' } }),
+      cancelForm: () => this.setState({ form: null, formErr: '', photoErr: '', confirmDel: '' }),
+      fName: (e) => setForm({ name: e.target.value }), fShort: (e) => setForm({ short: e.target.value }), fDesc: (e) => setForm({ desc: e.target.value }), fPrice: (e) => setForm({ price: e.target.value }),
+      fTab: (e) => setForm({ tab: e.target.value, cat: (TABCATS[e.target.value] || [])[0] }), fCat: (e) => setForm({ cat: e.target.value }),
+      onPhoto: (e) => readImg(e, 2, ['image/jpeg', 'image/png', 'image/webp'], 'photoErr', (url) => setForm({ photo: url })), clearPhoto: () => setForm({ photo: '' }),
+      saveDish, deleteDish, formSizes, sizeKinds, servePresets, addSize: () => setForm({ sizes: fz.concat({ kind: f.tab === 'vinhos' ? (fz.length ? 'copo_vinho' : 'garrafa') : 'copo', cl: '', price: '' }) }),
+      secCats: s.setTab === 'categorias', tabCfgRows, catMsg: s.catMsg || '', addTab: () => cfgSet((cfg) => { cfg.push({ id: 't' + Date.now(), n: { PT: 'Novo separador', EN: '', FR: '', ES: '' }, cats: [{ id: 'c' + Date.now(), n: { PT: 'Nova categoria', EN: '', FR: '', ES: '' }, brunch: false }] }); }),
+      batteryPct: pct + '%', charging: s.charging, batteryLabel: R[4] + ' ' + pct + '%',
+      batteryFill: 'height: 100%; border-radius: 1px; width: ' + Math.max(6, pct) + '%; background: ' + battColor,
+      refreshLabel: s.syncing ? R[1] : R[0], syncInfo: R[3] + ' ' + hhmm(s.lastSync),
+      spinStyle: s.syncing ? 'transform: rotate(180deg); transition: transform .6s' : 'transition: transform .6s',
+      refresh: () => { if (s.syncing) return; this.setState({ syncing: true }); clearTimeout(this._r); this._r = setTimeout(() => { this.setState({ syncing: false, lastSync: new Date() }); this.flash(R[2]); }, 1200); }
+    };
+  }
+}
+</script>
+</body>
+</html>
