@@ -194,6 +194,7 @@
     mount: function (templateEl, el, Comp, props, hooks) {
       tree = compile(templateEl.content);
       mountEl = el;
+      el.innerHTML = '';
       instance = new Comp(props);
       if (!instance.state) instance.state = {};
       if (hooks && hooks.init) hooks.init(instance);

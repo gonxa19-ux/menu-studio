@@ -41,8 +41,10 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        getWindow().getDecorView().setBackgroundColor(0xFF15130F);
         web = new WebView(this);
-        web.setBackgroundColor(0xFF000000);
+        web.setBackgroundColor(0xFF15130F);
+        if (Build.VERSION.SDK_INT >= 26) web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -50,8 +52,9 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setLoadWithOverviewMode(false);
+        if (Build.VERSION.SDK_INT >= 23) s.setOffscreenPreRaster(true); // smoother scrolling
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE); // everything is local: skip the HTTP cache
         s.setUseWideViewPort(true);
-        WebView.setWebContentsDebuggingEnabled(true);
 
         web.setWebViewClient(new WebViewClient() {
             @Override

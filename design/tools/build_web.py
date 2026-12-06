@@ -30,9 +30,10 @@ assert not re.search(r'inset:\s', root + code)
 os.makedirs(os.path.join(out, 'img'), exist_ok=True)
 blob_names = dict((b, n) for n, b in re.findall(r"(\w+): '/_blob/([0-9a-f]{32})'", code))
 for b, n in blob_names.items():
-    shutil.copyfile(os.path.join(dishes, n + '.svg'), os.path.join(out, 'img', n + '.svg'))
-    code = code.replace('/_blob/' + b, 'img/' + n + '.svg')
-    root = root.replace('/_blob/' + b, 'img/' + n + '.svg')
+    ext = '.jpg' if os.path.exists(os.path.join(dishes, n + '.jpg')) else '.svg'
+    shutil.copyfile(os.path.join(dishes, n + ext), os.path.join(out, 'img', n + ext))
+    code = code.replace('/_blob/' + b, 'img/' + n + ext)
+    root = root.replace('/_blob/' + b, 'img/' + n + ext)
 assert '/_blob/' not in code and '/_blob/' not in root, 'unmapped blob url'
 
 # uploaded photos are shrunk before being stored on the tablet
@@ -56,11 +57,19 @@ assert '??' not in code, 'nullish operator left'
 fonts_src = os.path.join(tools, '..', 'fonts')
 if os.path.isdir(fonts_src):
     shutil.copytree(fonts_src, os.path.join(out, 'fonts'), dirs_exist_ok=True)
-FONT_CSS = '''@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-600-normal.woff2) format('woff2'); font-weight: 400 700; font-style: normal; }
-@font-face { font-family: 'Inter'; src: url(fonts/Inter-Regular.otf) format('opentype'); font-weight: 400; }
-@font-face { font-family: 'Inter'; src: url(fonts/Inter-Medium.otf) format('opentype'); font-weight: 500; }
-@font-face { font-family: 'Inter'; src: url(fonts/Inter-SemiBold.otf) format('opentype'); font-weight: 600 700; }
-@font-face { font-family: 'DM Sans'; src: url(fonts/DMSans.ttf) format('truetype'); font-weight: 100 900; }'''
+FONT_CSS = '''@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-600-normal.woff2) format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-Regular.woff) format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-Medium.woff) format('woff'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-SemiBold.woff) format('woff'); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(fonts/DMSans.woff) format('woff'); font-weight: 100 900; font-display: swap; }'''
+
+# Google Fonts (Playfair, Space Grotesk) only as a bonus: loaded without ever blocking the menu
+helmet = re.sub(r'<link rel="preconnect"[^>]*>\s*', '', helmet)
+# no internet request at start-up: every font the menu needs is bundled (Playfair / Space Grotesk fall back to Georgia / Inter)
+helmet = re.sub(r'<link href="https://fonts\.googleapis\.com/[^"]+" rel="stylesheet">\s*', '', helmet)
+assert 'googleapis' not in helmet
+# images: decode off the main thread, load only when needed
+root = root.replace('<img src=', '<img decoding="async" src=')
 
 compat = open(os.path.join(tools, 'compat.js'), encoding='utf-8').read()
 runtime = open(os.path.join(tools, 'runtime.js'), encoding='utf-8').read()
@@ -87,7 +96,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 <script type="application/json" id="carta-props">''' + json.dumps(defaults, ensure_ascii=False) + '''</script>
 </head>
 <body>
-<div id="stage"></div>
+<div id="stage"><div style="position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:#15130F;color:#B3AA9B;font:16px sans-serif">A carregar a carta…</div></div>
 <template id="carta-template">''' + root + '''</template>
 </body>
 </html>

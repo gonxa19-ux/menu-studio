@@ -9,14 +9,12 @@
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 input, textarea, select { -webkit-user-select: text; user-select: text; }
 #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; -webkit-transform-origin: 0 0; transform-origin: 0 0; overflow: hidden; }
-@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-600-normal.woff2) format('woff2'); font-weight: 400 700; font-style: normal; }
-@font-face { font-family: 'Inter'; src: url(fonts/Inter-Regular.otf) format('opentype'); font-weight: 400; }
-@font-face { font-family: 'Inter'; src: url(fonts/Inter-Medium.otf) format('opentype'); font-weight: 500; }
-@font-face { font-family: 'Inter'; src: url(fonts/Inter-SemiBold.otf) format('opentype'); font-weight: 600 700; }
-@font-face { font-family: 'DM Sans'; src: url(fonts/DMSans.ttf) format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-600-normal.woff2) format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-Regular.woff) format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-Medium.woff) format('woff'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-SemiBold.woff) format('woff'); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(fonts/DMSans.woff) format('woff'); font-weight: 100 900; font-display: swap; }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;family=Playfair+Display:wght@500;600&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:inherit}a:hover{color:inherit}
@@ -266,6 +264,7 @@ button{font:inherit;cursor:pointer}
     mount: function (templateEl, el, Comp, props, hooks) {
       tree = compile(templateEl.content);
       mountEl = el;
+      el.innerHTML = '';
       instance = new Comp(props);
       if (!instance.state) instance.state = {};
       if (hooks && hooks.init) hooks.init(instance);
@@ -315,8 +314,12 @@ button{font:inherit;cursor:pointer}
   };
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
-  var saveTimer = null, lastSaved = '';
+  var saveTimer = null, lastSaved = '', lastRefs = null;
   function save(state) {
+    // only serialise when a saved setting actually changed (photos make this JSON large)
+    var refs = PERSIST.map(function (k) { return state[k]; });
+    if (lastRefs && refs.every(function (v, i) { return v === lastRefs[i]; })) return;
+    lastRefs = refs;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       var o = {}; PERSIST.forEach(function (k) { if (state[k] !== undefined) o[k] = state[k]; });
@@ -502,7 +505,7 @@ window.Component = class Component extends DCLogic {
         const DINNER_ONLY = ['vitela', 'lingueirao'];
         const svcOf = (d) => d.svc || (d.tab !== 'carta' ? ['brunch', 'almoco', 'jantar'] : (DINNER_ONLY.includes(d.id) ? ['jantar'] : ['almoco', 'jantar']));
         const avail = DATA.filter((d) => svcOf(d).includes(service));
-        const IMG0 = { ovos: 'img/ovos.svg', abacate: 'img/abacate.svg', panquecas: 'img/panquecas.svg', granola: 'img/granola.svg', polvo: 'img/polvo.svg', burrata: 'img/burrata.svg', croquete: 'img/croquete.svg', robalo: 'img/robalo.svg', lingueirao: 'img/lingueirao.svg', bochecha: 'img/bochecha.svg', vitela: 'img/vitela.svg', risotto: 'img/risotto.svg', caril: 'img/caril.svg', nata: 'img/nata.svg', mousse: 'img/mousse.svg', douro: 'img/douro.svg', alvarinho: 'img/alvarinho.svg', espumante: 'img/espumante.svg', limonada: 'img/limonada.svg', agua: 'img/agua.svg', cafe: 'img/cafe.svg' };
+        const IMG0 = { ovos: 'img/ovos.jpg', abacate: 'img/abacate.jpg', panquecas: 'img/panquecas.jpg', granola: 'img/granola.jpg', polvo: 'img/polvo.jpg', burrata: 'img/burrata.jpg', croquete: 'img/croquete.jpg', robalo: 'img/robalo.jpg', lingueirao: 'img/lingueirao.jpg', bochecha: 'img/bochecha.jpg', vitela: 'img/vitela.jpg', risotto: 'img/risotto.jpg', caril: 'img/caril.jpg', nata: 'img/nata.jpg', mousse: 'img/mousse.jpg', douro: 'img/douro.jpg', alvarinho: 'img/alvarinho.jpg', espumante: 'img/espumante.jpg', limonada: 'img/limonada.jpg', agua: 'img/agua.jpg', cafe: 'img/cafe.jpg' };
         const IMG = Object.assign({}, IMG0);
         DATA.forEach((d) => { if (d.photo !== undefined)
             IMG[d.id] = d.photo; });
@@ -864,14 +867,14 @@ window.Component = class Component extends DCLogic {
 <script type="application/json" id="carta-props">{"theme": "Noite", "accent": "#E0A43A", "typeface": "Clássica", "servico": "Automático"}</script>
 </head>
 <body>
-<div id="stage"></div>
+<div id="stage"><div style="position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:#15130F;color:#B3AA9B;font:16px sans-serif">A carregar a carta…</div></div>
 <template id="carta-template">
 <div style="width: 100%; height: 100%; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: {{rootBg}}; color: {{t.text}}; font-family: {{fontBody}}">
 
   <header style="height: 76px; flex-shrink: 0; display: flex; align-items: center; gap: 20px; padding: 0 24px; border-bottom: 1px solid {{t.line}}">
     <div style="display: flex; align-items: center; gap: 12px; width: 196px">
       <template data-sc="if" value="{{logo}}" hint-placeholder-val="{{false}}">
-        <img src="{{logo}}" alt="{{restName}}" style="width: 48px; height: 48px; object-fit: contain; border-radius: 10px">
+        <img decoding="async" src="{{logo}}" alt="{{restName}}" style="width: 48px; height: 48px; object-fit: contain; border-radius: 10px">
       </template>
       <template data-sc="if" value="{{noLogo}}" hint-placeholder-val="{{true}}">
       <div style="width: 40px; height: 40px; border-radius: 12px; background: {{accent}}; display: flex; align-items: center; justify-content: center; color: {{t.onAccent}}">
@@ -922,7 +925,7 @@ window.Component = class Component extends DCLogic {
         <template data-sc="if" value="{{sug.show}}" hint-placeholder-val="{{true}}">
           <button onClick="{{sug.pick}}" style="width: 100%; display: flex; gap: 16px; align-items: center; padding: 12px; margin-bottom: 22px; border-radius: 18px; border: 1px solid {{accent}}; background: {{t.surface}}; color: {{t.text}}; text-align: left">
             <div style="position: relative; width: 150px; height: 96px; flex-shrink: 0; border-radius: 12px; overflow: hidden; background: #2A241D">
-              <img src="{{sug.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+              <img decoding="async" src="{{sug.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
             </div>
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
               <span style="font-size: 11px; font-weight: 600; letter-spacing: .08em; color: {{accent}}">{{sug.kicker}}</span>
@@ -943,7 +946,7 @@ window.Component = class Component extends DCLogic {
           <template data-sc="for" list="{{items}}" as="it" hint-placeholder-count="4">
             <button onClick="{{it.pick}}" style="{{it.card}}">
               <div style="{{it.photo}}">
-                <img src="{{it.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+                <img decoding="async" src="{{it.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
                 <template data-sc="if" value="{{it.soldOut}}" hint-placeholder-val="{{false}}">
                   <span style="position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.sold}}</span>
                 </template>
@@ -983,7 +986,7 @@ window.Component = class Component extends DCLogic {
 
     <section class="scroll" style="width: 400px; flex-shrink: 0; border-left: 1px solid {{t.line}}; background: {{t.surface}}; overflow-y: auto; display: flex; flex-direction: column">
       <div style="{{sel.hero}}">
-        <img src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+        <img decoding="async" src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
       </div>
       <div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; zoom: {{scale}}">
         <div>
@@ -1053,7 +1056,7 @@ window.Component = class Component extends DCLogic {
       <div style="zoom: {{scale}}">
         <template data-sc="if" value="{{sug.show}}" hint-placeholder-val="{{true}}">
           <button onClick="{{sug.pick}}" style="width: 100%; display: flex; align-items: stretch; margin-bottom: 36px; padding: 0; border: none; border-radius: 4px; overflow: hidden; background: {{t.surface}}; color: {{t.text}}; text-align: left; box-shadow: 0 1px 0 {{t.line}}">
-            <div style="position: relative; width: 56%; height: 300px; flex-shrink: 0; background: #2A241D"><img src="{{sug.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
+            <div style="position: relative; width: 56%; height: 300px; flex-shrink: 0; background: #2A241D"><img decoding="async" src="{{sug.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
             <div style="flex: 1; padding: 34px 36px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
               <span style="font-size: 12px; font-weight: 600; letter-spacing: .14em; color: {{accent}}">{{sug.kicker}}</span>
               <span style="font-family: {{fontDisplay}}; font-size: 40px; line-height: 1.05; font-weight: 600">{{sug.name}}</span>
@@ -1073,7 +1076,7 @@ window.Component = class Component extends DCLogic {
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px">
           <template data-sc="for" list="{{items}}" as="it" hint-placeholder-count="4">
             <button onClick="{{it.pick}}" style="{{it.mag}}">
-              <div style="position: relative; width: 132px; height: 100px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: #2A241D"><img src="{{it.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
+              <div style="position: relative; width: 132px; height: 100px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: #2A241D"><img decoding="async" src="{{it.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
               <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
                 <div style="display: flex; align-items: baseline; gap: 10px">
                   <span style="font-family: {{fontDisplay}}; font-size: 21px; font-weight: 600; line-height: 1.2">{{it.name}}</span>
@@ -1120,7 +1123,7 @@ window.Component = class Component extends DCLogic {
         </div>
         <template data-sc="if" value="{{sug.show}}" hint-placeholder-val="{{true}}">
           <button onClick="{{sug.pick}}" style="position: relative; display: block; width: 100%; height: 230px; margin-bottom: 16px; padding: 0; border: none; border-radius: 20px; overflow: hidden; background: #2A241D; color: #FFFFFF; text-align: left">
-            <img src="{{sug.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+            <img decoding="async" src="{{sug.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
             <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%)"></div>
             <div style="position: absolute; left: 28px; top: 0; bottom: 0; width: 46%; display: flex; flex-direction: column; justify-content: center; gap: 8px">
               <span style="font-size: 11px; font-weight: 600; letter-spacing: .14em; color: {{accent}}">{{sug.kicker}}</span>
@@ -1134,7 +1137,7 @@ window.Component = class Component extends DCLogic {
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
           <template data-sc="for" list="{{items}}" as="it" hint-placeholder-count="6">
             <button onClick="{{it.pick}}" style="{{it.gal}}">
-              <img src="{{it.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+              <img decoding="async" src="{{it.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
               <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.85) 100%)"></div>
                 <template data-sc="if" value="{{it.chef}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: {{accent}}; color: {{t.onAccent}}; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.chef}}</span></template>
                 <template data-sc="if" value="{{it.soldOut}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .04em">{{L.sold}}</span></template>
@@ -1212,7 +1215,7 @@ window.Component = class Component extends DCLogic {
     <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,.62); display: flex; align-items: center; justify-content: center">
       <button onClick="{{closeDetail}}" aria-label="Fechar" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; border: none; background: transparent"></button>
       <div style="position: relative; width: 1040px; height: 620px; display: flex; border-radius: 24px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: 0 40px 80px rgba(0,0,0,.45)">
-        <div style="position: relative; width: 52%; flex-shrink: 0; background: #2A241D"><img src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
+        <div style="position: relative; width: 52%; flex-shrink: 0; background: #2A241D"><img decoding="async" src="{{sel.img}}" alt="{{sel.name}}" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
         <div class="scroll" style="flex: 1; min-width: 0; overflow-y: auto; padding: 34px 34px 30px; display: flex; flex-direction: column; gap: 14px">
           <div style="display: flex; justify-content: space-between; align-items: center">
             <template data-sc="if" value="{{sel.noSizes}}" hint-placeholder-val="{{true}}"><span style="font-family: {{fontDisplay}}; font-size: 26px; font-weight: 600; color: {{accent}}">{{sel.priceTxt}}</span></template>
@@ -1327,7 +1330,7 @@ window.Component = class Component extends DCLogic {
               </div>
               <template data-sc="for" list="{{dishRows}}" as="r" hint-placeholder-count="6">
                 <div style="{{r.box}}">
-                  <div style="position: relative; width: 76px; height: 56px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                  <div style="position: relative; width: 76px; height: 56px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #2A241D"><img decoding="async" src="{{r.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
                   <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
                     <span style="font-size: 15px; font-weight: 600">{{r.name}}</span>
                     <span style="font-size: 13px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.short}}</span>
@@ -1352,7 +1355,7 @@ window.Component = class Component extends DCLogic {
                 <div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px">
                   <div style="position: relative; width: 300px; height: 190px; border-radius: 16px; overflow: hidden; background: {{t.surface}}; border: 1px dashed {{t.muted}}; display: flex; align-items: center; justify-content: center; color: {{t.muted}}; font-size: 13px">
                     <template data-sc="if" value="{{form.hasPhoto}}" hint-placeholder-val="{{true}}">
-                      <img src="{{form.photo}}" alt="Foto do prato" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+                      <img decoding="async" src="{{form.photo}}" alt="Foto do prato" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
                     </template>
                     <template data-sc="if" value="{{form.noPhoto}}" hint-placeholder-val="{{false}}">
                       <span>Sem foto</span>
@@ -1538,7 +1541,7 @@ window.Component = class Component extends DCLogic {
               <template data-sc="for" list="{{sugRows}}" as="r" hint-placeholder-count="7">
                 <div style="{{r.box}}">
                   <span style="width: 150px; font-size: 14px; font-weight: 600; text-transform: capitalize">{{r.day}}</span>
-                  <div style="position: relative; width: 72px; height: 46px; flex-shrink: 0; border-radius: 8px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                  <div style="position: relative; width: 72px; height: 46px; flex-shrink: 0; border-radius: 8px; overflow: hidden; background: #2A241D"><img decoding="async" src="{{r.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
                   <select value="{{r.value}}" onChange="{{r.onChange}}" aria-label="Prato de {{r.day}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.text}}; font: inherit; font-size: 14px; color-scheme: {{t.scheme}}; flex: 1; height: 44px">
                     <template data-sc="for" list="{{r.options}}" as="o" hint-placeholder-count="5">
                       <option value="{{o.id}}">{{o.name}}</option>
@@ -1569,7 +1572,7 @@ window.Component = class Component extends DCLogic {
             <div style="height: 6px; border-radius: 999px; background: {{t.surface}}; overflow: hidden; margin-bottom: 8px"><div style="{{trBar}}"></div></div>
             <template data-sc="for" list="{{trRows}}" as="r" hint-placeholder-count="5">
               <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.4fr) 150px; gap: 18px; align-items: start; padding: 16px 0; border-bottom: 1px solid {{t.line}}">
-                <div style="position: relative; width: 72px; height: 54px; border-radius: 10px; overflow: hidden; background: #2A241D"><img src="{{r.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
+                <div style="position: relative; width: 72px; height: 54px; border-radius: 10px; overflow: hidden; background: #2A241D"><img decoding="async" src="{{r.img}}" alt="" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></div>
                 <div style="display: flex; flex-direction: column; gap: 4px">
                   <span style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}">PORTUGUÊS</span>
                   <span style="font-size: 15px; font-weight: 600">{{r.ptName}}</span>
@@ -1650,7 +1653,7 @@ window.Component = class Component extends DCLogic {
             <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: {{t.muted}}; margin-bottom: 10px">IDENTIDADE</div>
             <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 26px; max-width: 820px">
               <div style="width: 96px; height: 96px; flex-shrink: 0; border-radius: 16px; border: 1px dashed {{t.muted}}; background: {{t.surface}}; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; color: {{t.muted}}">
-                <template data-sc="if" value="{{logo}}" hint-placeholder-val="{{false}}"><img src="{{logo}}" alt="Logótipo" style="width: 100%; height: 100%; object-fit: contain"></template>
+                <template data-sc="if" value="{{logo}}" hint-placeholder-val="{{false}}"><img decoding="async" src="{{logo}}" alt="Logótipo" style="width: 100%; height: 100%; object-fit: contain"></template>
                 <template data-sc="if" value="{{noLogo}}" hint-placeholder-val="{{true}}"><span>Logótipo</span></template>
               </div>
               <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">

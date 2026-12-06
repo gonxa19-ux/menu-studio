@@ -36,8 +36,12 @@
   };
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
-  var saveTimer = null, lastSaved = '';
+  var saveTimer = null, lastSaved = '', lastRefs = null;
   function save(state) {
+    // only serialise when a saved setting actually changed (photos make this JSON large)
+    var refs = PERSIST.map(function (k) { return state[k]; });
+    if (lastRefs && refs.every(function (v, i) { return v === lastRefs[i]; })) return;
+    lastRefs = refs;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       var o = {}; PERSIST.forEach(function (k) { if (state[k] !== undefined) o[k] = state[k]; });
