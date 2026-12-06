@@ -31,7 +31,7 @@
   // ---------- compile template DOM into descriptors ----------
   function compile(node) {
     var out = [];
-    node.childNodes.forEach(function (n) {
+    Array.prototype.forEach.call(node.childNodes, function (n) {
       if (n.nodeType === 3) {
         if (!n.nodeValue) return;
         out.push({ t: 'text', raw: n.nodeValue, hasHole: n.nodeValue.indexOf('{{') >= 0 });
@@ -145,9 +145,40 @@
     scheduled = true;
     (window.requestAnimationFrame || setTimeout)(function () { scheduled = false; doRender(); });
   }
+  // Older WebViews (before Chrome 84) ignore "gap" on flex boxes: space the children with margins instead.
+  function px(v) { var m = /([\d.]+)px/.exec(v || ''); return m ? parseFloat(m[1]) : 0; }
+  function fixFlexGaps(root) {
+    if (window.CartaFlexGap !== false) return;
+    var els = root.querySelectorAll('[style*="gap"]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], css = el.getAttribute('style') || '';
+      if (!/display:\s*(inline-)?flex/.test(css)) continue;
+      var g = /(?:^|;)\s*gap:\s*([\d.]+px)(?:\s+([\d.]+px))?/.exec(css);
+      var rg = g ? px(g[1]) : px((/row-gap:\s*([\d.]+px)/.exec(css) || [])[1]);
+      var cg = g ? px(g[2] || g[1]) : px((/column-gap:\s*([\d.]+px)/.exec(css) || [])[1]);
+      var col = /flex-direction:\s*column/.test(css), wrap = /flex-wrap:\s*wrap/.test(css);
+      var first = true, prevEl = null;
+      for (var c = el.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) {
+          // text next to an icon: push the icon away from the text
+          if (/\S/.test(c.nodeValue) && prevEl && !wrap) { if (col) prevEl.style.marginBottom = rg + 'px'; else prevEl.style.marginRight = cg + 'px'; }
+          if (/\S/.test(c.nodeValue)) { first = false; prevEl = null; }
+          continue;
+        }
+        if (c.nodeType !== 1) continue;
+        var cs = c.getAttribute('style') || '';
+        if (c.tagName === 'TEMPLATE' || /position:\s*absolute/.test(cs)) continue;
+        var autoM = /margin-(left|top):\s*auto/.test(cs);
+        if (wrap) { c.style.marginRight = cg + 'px'; c.style.marginBottom = rg + 'px'; }
+        else if (!first && !autoM) { if (col) c.style.marginTop = rg + 'px'; else c.style.marginLeft = cg + 'px'; }
+        first = false; prevEl = c;
+      }
+    }
+  }
   function doRender() {
     var vals = instance.renderVals();
     patch(mountEl, render(tree, vals, []));
+    try { fixFlexGaps(mountEl); } catch (e) { console.error(e); }
     afterRender.forEach(function (fn) { try { fn(instance); } catch (e) { console.error(e); } });
   }
   window.DCLogic = function (props) { this.props = props || {}; this.state = {}; };

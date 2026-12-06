@@ -17,6 +17,11 @@ root = re.sub(r'<sc-for\b', '<template data-sc="for"', root)
 root = re.sub(r'<sc-if\b', '<template data-sc="if"', root)
 root = root.replace('</sc-for>', '</template>').replace('</sc-if>', '</template>')
 
+# 'inset: 0' needs Chrome 87; spell out the four sides
+root = re.sub(r'\binset:\s*0(?=[;"])', 'top: 0; right: 0; bottom: 0; left: 0', root)
+code = re.sub(r'\binset:\s*0(?=[;\'"])', 'top: 0; right: 0; bottom: 0; left: 0', code)
+assert not re.search(r'inset:\s', root + code)
+
 # images: /_blob/<id> -> img/<name>.svg
 os.makedirs(os.path.join(out, 'img'), exist_ok=True)
 blob_names = dict((b, n) for n, b in re.findall(r"(\w+): '/_blob/([0-9a-f]{32})'", code))
@@ -32,6 +37,28 @@ assert code.count(old) == 1
 code = code.replace(old, "r.onload = () => { this.setState({ [errKey]: '' }); (window.CartaShrink ? window.CartaShrink(r.result, file.type) : Promise.resolve(r.result)).then(done); };")
 code = code.replace('class Component extends DCLogic', 'window.Component = class Component extends DCLogic', 1)
 
+import subprocess, tempfile
+tsc = os.environ.get('TSC', '/opt/native-tsc/node_modules/.bin/tsc')
+with tempfile.TemporaryDirectory() as td:
+    src_js = os.path.join(td, 'component.js')
+    open(src_js, 'w', encoding='utf-8').write(code)
+    subprocess.run([tsc, '--allowJs', '--target', 'es2015', '--lib', 'es2020,dom', '--outDir', os.path.join(td, 'out'), '--skipLibCheck', '--noEmitOnError', 'false', '--checkJs', 'false', src_js], check=False, capture_output=True)
+    out_js = os.path.join(td, 'out', 'component.js')
+    assert os.path.exists(out_js), 'tsc failed'
+    code = open(out_js, encoding='utf-8').read()
+assert '??' not in code, 'nullish operator left'
+
+# fonts bundled so the app looks the same offline
+fonts_src = os.path.join(tools, '..', 'fonts')
+if os.path.isdir(fonts_src):
+    shutil.copytree(fonts_src, os.path.join(out, 'fonts'), dirs_exist_ok=True)
+FONT_CSS = '''@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-600-normal.woff2) format('woff2'); font-weight: 400 700; font-style: normal; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-Regular.otf) format('opentype'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-Medium.otf) format('opentype'); font-weight: 500; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-SemiBold.otf) format('opentype'); font-weight: 600 700; }
+@font-face { font-family: 'DM Sans'; src: url(fonts/DMSans.ttf) format('truetype'); font-weight: 100 900; }'''
+
+compat = open(os.path.join(tools, 'compat.js'), encoding='utf-8').read()
 runtime = open(os.path.join(tools, 'runtime.js'), encoding='utf-8').read()
 shell = open(os.path.join(tools, 'shell.js'), encoding='utf-8').read()
 
@@ -45,9 +72,11 @@ html = '''<!doctype html>
 <style>
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 input, textarea, select { -webkit-user-select: text; user-select: text; }
-#stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; -webkit-transform-origin: 0 0; transform-origin: 0 0; overflow: hidden; }
+''' + FONT_CSS + '''
 </style>
 ''' + helmet.strip() + '''
+<script>''' + compat + '''</script>
 <script>''' + runtime + '''</script>
 <script>''' + shell + '''</script>
 <script>''' + code + '''</script>

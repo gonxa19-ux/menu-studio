@@ -1,7 +1,10 @@
 # Carta Digital — app Android para tablet
 
 Carta digital de restaurante para tablets Android (horizontal), com modo quiosque.
-Funciona sem internet: a carta, as fotos e as definições ficam guardadas no tablet.
+Funciona sem internet: a carta, as fotos, os tipos de letra e as definições ficam guardados no tablet.
+Compatível com Android 5.0 ou mais recente, incluindo tablets sem serviços Google e com o WebView desatualizado.
+
+Se alguma coisa falhar, a app mostra no ecrã um aviso vermelho com o erro e as versões do Android e do WebView: envie uma fotografia desse aviso.
 
 ## Descarregar o APK
 
@@ -67,4 +70,5 @@ Para regenerar a carta depois de mudar o protótipo:
 
 ```
 python3 design/tools/build_web.py design/Main.dc.html design/img design/tools app/src/main/assets/www
+# precisa do TypeScript (npm i -g typescript) para tornar o código compatível com WebViews antigos; indique o caminho em TSC=...
 ```
